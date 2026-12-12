@@ -105,6 +105,13 @@ $sistemas = [];
 $origens = [];
 $eventos = 0;
 $ultimo = null;
+$ultimos = [];
+$rotulosEvento = [
+    'gift_open' => 'Abertura do presente',
+    'view_instructions' => 'Viu o tutorial',
+    'click_cta' => 'Clicou “Ver o presente”',
+    'open_troubleshooting' => 'Abriu “Não deu certo?”',
+];
 
 if ($logado && $arquivo !== null) {
     $fuso = new DateTimeZone(TZ_NAME);
@@ -132,6 +139,22 @@ if ($logado && $arquivo !== null) {
                 $ultimo = $quando;
             }
 
+            $osLinha = (string) ($row['os'] ?? 'other');
+            $origemBruta = (string) ($row['utm']['utm_source'] ?? '');
+            $tagLinha = (string) ($row['tag'] ?? '');
+
+            $ultimos[] = [
+                'quando' => $quando,
+                'evento' => $ev,
+                'os' => $osLinha,
+                'origem' => $origemBruta,
+                'tag' => $tagLinha,
+                'path' => (string) ($row['path'] ?? ''),
+            ];
+            if (count($ultimos) > 12) {
+                array_shift($ultimos);
+            }
+
             if ($ev !== 'gift_open') {
                 continue;
             }
@@ -139,21 +162,18 @@ if ($logado && $arquivo !== null) {
             $dia = $quando->format('Y-m-d');
             $dias[$dia] = ($dias[$dia] ?? 0) + 1;
 
-            $os = (string) ($row['os'] ?? 'other');
-            $sistemas[$os] = ($sistemas[$os] ?? 0) + 1;
+            $sistemas[$osLinha] = ($sistemas[$osLinha] ?? 0) + 1;
 
-            $origem = (string) ($row['utm']['utm_source'] ?? '');
-            $origem = $origem === '' ? 'direto' : $origem;
+            $origem = $origemBruta === '' ? 'direto' : $origemBruta;
             $origens[$origem] = ($origens[$origem] ?? 0) + 1;
 
-            $tag = (string) ($row['tag'] ?? '');
-            if ($tag !== '') {
-                if (!isset($tags[$tag])) {
-                    $tags[$tag] = ['n' => 0, 'ultimo' => $quando];
+            if ($tagLinha !== '') {
+                if (!isset($tags[$tagLinha])) {
+                    $tags[$tagLinha] = ['n' => 0, 'ultimo' => $quando];
                 }
-                $tags[$tag]['n']++;
-                if ($quando > $tags[$tag]['ultimo']) {
-                    $tags[$tag]['ultimo'] = $quando;
+                $tags[$tagLinha]['n']++;
+                if ($quando > $tags[$tagLinha]['ultimo']) {
+                    $tags[$tagLinha]['ultimo'] = $quando;
                 }
             }
         }
@@ -405,6 +425,44 @@ $nomeMes = static function (string $ym) use ($meses): string {
       margin: 0;
       font-size: .8rem;
       line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .feed {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feed__row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feed__row:last-child { border-bottom: 0; }
+
+    .feed__time {
+      padding-top: 2px;
+      font-size: .66rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+    }
+
+    .feed__event {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .feed__meta {
+      display: block;
+      margin-top: 3px;
+      font-size: .66rem;
       color: var(--ink-soft);
     }
 
@@ -671,6 +729,39 @@ $nomeMes = static function (string $ym) use ($meses): string {
           <?php endif; ?>
         </section>
       </div>
+
+      <section class="panel">
+        <h2>Últimos eventos <span>mais recente primeiro</span></h2>
+        <?php if ($ultimos === []): ?>
+          <p class="empty">Nada registrado neste mês.</p>
+        <?php else: ?>
+          <ul class="feed">
+            <?php foreach (array_reverse($ultimos) as $item): ?>
+              <?php
+                $meta = [];
+                if ($item['evento'] === 'gift_open') {
+                    $meta[] = $abreviado[$item['origem'] === '' ? 'direto' : $item['origem']] ?? $item['origem'];
+                } elseif ($item['origem'] !== '') {
+                    $meta[] = $item['origem'];
+                }
+                if ($item['tag'] !== '') {
+                    $meta[] = $item['tag'];
+                }
+                $meta[] = $item['os'] === 'ios' ? 'iPhone' : ($item['os'] === 'android' ? 'Android' : 'Outro');
+              ?>
+              <li class="feed__row">
+                <time class="feed__time" datetime="<?= h($item['quando']->format('c')) ?>">
+                  <?= h($item['quando']->format('d/m H\hi')) ?>
+                </time>
+                <span class="feed__body">
+                  <span class="feed__event"><?= h($rotulosEvento[$item['evento']] ?? $item['evento']) ?></span>
+                  <span class="feed__meta"><?= h(implode(' · ', $meta)) ?></span>
+                </span>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </section>
 
       <footer class="foot">
         <p>
