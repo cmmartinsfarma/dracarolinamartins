@@ -1,0 +1,46 @@
+# /painel — leitura da medição
+
+Painel de leitura **somente leitura** dos eventos anônimos do presente do Quebra-Nozes.
+Substitui o download manual do `.jsonl`: mostra aberturas por dia, por chip, por sistema
+e por origem, além do funil do tutorial.
+
+- **URL:** `https://dracarolinamartins.com/painel/`
+- **Login:** senha única, verificada contra o hash em `PAINEL_HASH` (topo de `index.php`).
+  A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/`.
+- **Sem senha não há dado:** a página entrega só o formulário; o log não é lido nem citado.
+- **`noindex,nofollow`** por meta tag e por `X-Robots-Tag`, com `Cache-Control: no-store`.
+
+## De onde vêm os números
+
+Lê `linktree/data/events-AAAA-MM.jsonl` (o mesmo arquivo que o `/q` e o `/api/track`
+escrevem). Nunca escreve nada e não tem acesso a IP, cookie de convidado ou referrer.
+
+| Card | Evento |
+| --- | --- |
+| Aberturas do presente | `gift_open` (primeira abertura de cada aparelho) |
+| Viram o tutorial | `view_instructions` |
+| Precisaram da ajuda | `click_cta` |
+| Abriram “Não deu certo?” | `open_troubleshooting` |
+
+“Chaveiro (NFC)” e “Tutorial (ajuda)” saem do `utm_source` gravado no `gift_open`.
+Sem UTM entra como “Direto, sem UTM”.
+
+## Trocar a senha
+
+```powershell
+php -r "echo password_hash('NOVA-SENHA', PASSWORD_DEFAULT), PHP_EOL;"
+```
+
+Cole o resultado em `PAINEL_HASH` e faça deploy. Sessões já abertas continuam válidas
+até expirarem; para derrubar todas, apague os arquivos de sessão do PHP no servidor.
+
+## Baixar o log
+
+O botão **Baixar .jsonl** exige sessão e serve o arquivo do mês selecionado com
+`Content-Disposition: attachment`. O arquivo continua fora do docroot — não existe URL
+pública para ele.
+
+## Estrutura
+
+- `index.php` — login, leitura e renderização (sem dependências, sem JavaScript).
+- `.htaccess` — `DirectoryIndex index.php` (o global aponta para `index.html`).

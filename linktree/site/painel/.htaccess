@@ -1,0 +1,3 @@
+# /painel — leitura da medição anônima.
+# Sem index.html nesta pasta, então o DirectoryIndex global não serve.
+DirectoryIndex index.php
