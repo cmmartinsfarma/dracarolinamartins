@@ -7,7 +7,7 @@ tutorial de uso do chaveiro NFC, que depois abre o presente.
 
 `https://dracarolinamartins.com/q/como-usar`
 
-Página: `linktree/site/q/como-usar.html` (fora do gate de ativação; não pede cookie).
+Página: `q/como-usar.html` (fora do gate de ativação; não pede cookie).
 
 ## Arquivos
 

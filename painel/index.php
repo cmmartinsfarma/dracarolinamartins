@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Painel de leitura da medição anônima do presente.
  *
- * Lê os arquivos `linktree/data/events-AAAA-MM.jsonl` (fora do docroot) e mostra
+ * Lê os arquivos `data/events-AAAA-MM.jsonl` (bloqueados pelo .htaccess) e mostra
  * contagens por evento, origem, dia, chip e sistema. Não grava nada, não lê IP
  * nem cookie de convidado: é só leitura do log que o /q e o /api/track escrevem.
  *
@@ -12,7 +12,7 @@ declare(strict_types=1);
  */
 
 const PAINEL_HASH  = '$2y$10$.fKKGa87250lMU7oW089fOcrUtknSal6W/z..WAxzqQ55dId4z/fG';
-const EVENTS_DIR   = __DIR__ . '/../../data';
+const EVENTS_DIR   = __DIR__ . '/../data';
 const TZ_NAME      = 'America/Sao_Paulo';
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -771,7 +771,7 @@ $nomeMes = static function (string $ym) use ($meses): string {
           <?php endif; ?>
           <br>
           Abertura do presente é contada uma vez por aparelho (cookie de 60 dias). O arquivo
-          fica fora do site, em <span class="mono">linktree/data/events-<?= h($mesSel) ?>.jsonl</span>.
+          fica em <span class="mono">data/events-<?= h($mesSel) ?>.jsonl</span>, bloqueado pelo .htaccess.
         </p>
         <?php if ($arquivo !== null): ?>
           <a class="download" href="/painel/?mes=<?= h($mesSel) ?>&amp;baixar=1">Baixar .jsonl</a>

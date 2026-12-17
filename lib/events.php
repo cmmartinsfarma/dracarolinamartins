@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Sem cookie, sem IP e sem referrer: só evento, caminho, SO, UTM e tag.
  */
 
-const EVENTS_DIR = __DIR__ . '/../../data';
+const EVENTS_DIR = __DIR__ . '/../data';
 const EVENTS_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const EVENTS_BOT_RE = '/bot|crawler|spider|preview|facebookexternalhit|whatsapp|slack|telegram/i';
 

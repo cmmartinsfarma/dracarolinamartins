@@ -4,7 +4,7 @@ Primeira versão da página que abre quando o chaveiro é aproximado do celular.
 
 ## Prévia
 
-A página é publicada em `linktree/site/q/` (domínio `dracarolinamartins.com`, na Hostinger).
+A página é publicada em `q/` (domínio `dracarolinamartins.com`, na Hostinger).
 Como a ativação é controlada pelo servidor, a prévia usa o app Node, não um servidor
 estático qualquer:
 
@@ -131,7 +131,7 @@ presente. O fluxo fica: **NFC do chaveiro → `/q`** e **QR do papel → `/q/com
   abre a lista e, no fim, o link **“Ver o presente”**. A CTA não fica exposta antes disso —
   quem sabe usar o chaveiro vai direto ao NFC.
 - Impressão abre o bloco automaticamente (`beforeprint`), mostra os dois painéis e esconde o botão.
-- QR do tutorial em `linktree/print/qr-tutorial/`: 30 mm, 33 módulos, correção Q, flocos de
+- QR do tutorial em `print/qr-tutorial/`: 30 mm, 33 módulos, correção Q, flocos de
   neve e medalhão. Testado em 20–30 mm, 150/300 dpi, desfoque e JPEG.
 
 ## Medição sem cookies (`/api/track` e `gift_open`)
@@ -141,7 +141,7 @@ A página envia três eventos anônimos por `navigator.sendBeacon`: `view_instru
 abertura do presente (quando grava o cookie), com a UTM da URL.
 
 - Endpoint `POST /api/track` no `server.js`: aceita JSON até 4 KB, valida o evento e grava
-  uma linha por evento em `linktree/data/events-AAAA-MM.jsonl` (fora do docroot, no `.gitignore`).
+  uma linha por evento em `data/events-AAAA-MM.jsonl` (bloqueado pelo `.htaccess`, no `.gitignore`).
 - Guarda só **evento, caminho, SO (`ios`/`android`/`other`) e UTM**. Sem cookie, sem IP e
   sem referrer — a nota “Esta página não coleta dados pessoais” continua válida.
 - Em produção o endpoint é PHP (`api/track.php`); na staging é o `server.js`. Se o host
@@ -213,16 +213,16 @@ Existem **duas implementações do mesmo gate**, porque os hosts são diferentes
 
 ## Deploy
 
-A pasta `linktree/site` é o **docroot** do domínio. O Git deploy da Hostinger publica o
+a raiz do repositório é o **docroot** do domínio. O Git deploy da Hostinger publica o
 repositório e o site responde de duas formas:
 
 - **Produção:** estático + **PHP 8.3**. Não precisa de app Node.
   - `/q` → 301 → `/q/` → `q/index.php` (gate).
   - `/api/track` → `api/track.php` (via `.htaccess`).
   - `.htaccess` cuida de URL sem extensão, HTTPS/canonical, headers, cache e bloqueios
-    (`server.js`, `package.json`, `q/index.html`, `q/locked.html`, `README.md`, `.mjs`, `.tsx`,
-    `q/originkit`).
-- **Staging:** app Node (`server.js`, raiz `linktree/site`, `npm install` / `npm run build`,
+    (`server.js`, `package.json`, `vercel.json`, `config.js`, `README.md`, `.mjs`, `.tsx`,
+    `q/originkit`, `data/`, `print/`, `lib/`, `scrollcraft/`, `laser/`, `sao-joaquim/`, `reports/`).
+- **Staging:** app Node (`server.js`, raiz do repositório, `npm install` / `npm run build`,
   envs `QN_ACTIVATION_END` e `QN_PREVIEW_KEY`). O `.htaccess` não é usado quando o Node atende.
 
 Localmente, da raiz do repositório:
@@ -233,7 +233,7 @@ $env:QN_PREVIEW_KEY="teste"; npm start
 # http://localhost:3000/q
 
 # versão PHP, se tiver PHP instalado
-php -S localhost:8080 -t linktree/site
+php -S localhost:8080 -t .
 # http://localhost:8080/q/
 ```
 

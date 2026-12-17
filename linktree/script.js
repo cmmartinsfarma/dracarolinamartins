@@ -13,7 +13,7 @@ const RANGE_CONFIG = typeof CONFIG !== 'undefined' ? CONFIG.RANGE_CONFIG : 'A:B'
 const MOCK_DATA = [
   // [categoria, ordem_cat, subcategoria, ordem_subcat, nome_link, url]
   ['Atendimento', '1', '', '', 'Agendar avaliação gratuita', 'https://api.whatsapp.com/send?phone=5516992133717&text=Ol%C3%A1%2C%20Dra.%20Carolina%21%20Vim%20pelo%20link%20e%20gostaria%20de%20agendar%20minha%20avalia%C3%A7%C3%A3o%20%E2%9C%A8'],
-  ['Atendimento', '1', '', '', 'Site oficial', 'https://www.naturalmentepronta.com.br/'],
+  ['Atendimento', '1', '', '', 'Site oficial', 'https://dracarolinamartins.com/'],
 ];
 
 // ============================================================
@@ -49,10 +49,16 @@ function gvizToValues(json) {
  */
 async function fetchSheet(sheetName, range) {
   const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&range=${encodeURIComponent(range)}`;
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`Erro ao buscar planilha: ${r.status} ${r.statusText}`);
-  const text = await r.text();
-  return gvizToValues(parseGviz(text));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const r = await fetch(url, { signal: controller.signal });
+    if (!r.ok) throw new Error(`Erro ao buscar planilha: ${r.status} ${r.statusText}`);
+    const text = await r.text();
+    return gvizToValues(parseGviz(text));
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**
@@ -99,6 +105,41 @@ function converterUrlDrive(url) {
 }
 
 /**
+ * Valida e normaliza uma URL, permitindo apenas protocolos seguros/esperados
+ * (https, http, mailto e tel). Qualquer coisa fora disso retorna null.
+ */
+function sanitizeUrl(raw) {
+  if (raw === null || raw === undefined) return null;
+  const value = String(raw).trim();
+  if (!value) return null;
+
+  if (/^(mailto:|tel:)/i.test(value)) {
+    try {
+      const u = new URL(value);
+      if (u.protocol === 'mailto:' || u.protocol === 'tel:') return u.href;
+    } catch (_) { return null; }
+  }
+
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    return u.href;
+  } catch (_) {
+    return null;
+  }
+}
+
+/**
+ * Valida uma cor contra os formatos aceitos (#RGB, #RRGGBB, rgb/rgba).
+ */
+function isValidColor(value) {
+  const cor = String(value || '').trim();
+  if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(cor)) return true;
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(?:,\s*(?:0|1|0?\.\d+)\s*)?\)$/.test(cor)) return true;
+  return false;
+}
+
+/**
  * Aplica as configurações visuais no DOM.
  */
 function applyConfig(config) {
@@ -135,17 +176,19 @@ function applyConfig(config) {
     }
   }
 
-  // Instagram — só exibe se tiver URL
+  // Instagram — só exibe se tiver URL válida
   const igEl = document.getElementById('link-instagram');
-  if (igEl && config.instagram) {
-    igEl.href = config.instagram;
+  const igUrl = sanitizeUrl(config.instagram);
+  if (igEl && igUrl) {
+    igEl.href = igUrl;
     igEl.style.display = 'flex';
   }
 
-  // WhatsApp — só exibe se tiver URL
+  // WhatsApp — só exibe se tiver URL válida
   const waEl = document.getElementById('link-whatsapp');
-  if (waEl && config.whatsapp) {
-    waEl.href = config.whatsapp;
+  const waUrl = sanitizeUrl(config.whatsapp);
+  if (waEl && waUrl) {
+    waEl.href = waUrl;
     waEl.style.display = 'flex';
   }
 
@@ -164,9 +207,9 @@ function applyConfig(config) {
   }
   if (slides.length > 0) buildSlider(slides);
 
-  // Cor de fundo — degradê da cor customizada ao creme
-  if (config.cor_fundo) {
-    document.body.style.background = `linear-gradient(180deg, ${config.cor_fundo} 0%, var(--cream) 60%)`;
+  // Cor de fundo — degradê da cor customizada ao creme (valida antes de aplicar)
+  if (config.cor_fundo && isValidColor(config.cor_fundo)) {
+    document.body.style.background = `linear-gradient(180deg, ${String(config.cor_fundo).trim()} 0%, var(--cream) 60%)`;
     document.body.style.backgroundAttachment = 'fixed';
   }
 }
@@ -175,20 +218,41 @@ function applyConfig(config) {
  * Busca dados da planilha via proxy.
  * Se SHEET_ID não foi configurado, usa MOCK_DATA.
  */
+const LINKS_CACHE_KEY = 'np:links:v1';
+
 async function fetchLinks() {
   if (!SPREADSHEET_ID || SPREADSHEET_ID === 'COLE_O_ID_DA_PLANILHA_AQUI') {
     console.info('Usando dados mockados. Configure SHEET_ID no config.js.');
     return MOCK_DATA;
   }
 
-  const data = await fetchSheet(SHEET_NAME, RANGE);
-  const rows = data.values || [];
+  try {
+    const data = await fetchSheet(SHEET_NAME, RANGE);
+    const rows = data.values || [];
 
-  if (rows.length > 0 && isNaN(rows[0][1])) {
-    rows.shift();
+    if (rows.length > 0 && isNaN(rows[0][1])) {
+      rows.shift();
+    }
+
+    try {
+      localStorage.setItem(LINKS_CACHE_KEY, JSON.stringify(rows));
+    } catch (_) { /* storage indisponível: segue sem cache */ }
+
+    return rows;
+  } catch (e) {
+    // stale-while-revalidate: exibe o que já foi carregado antes, se houver.
+    try {
+      const cached = localStorage.getItem(LINKS_CACHE_KEY);
+      if (cached) {
+        const rows = JSON.parse(cached);
+        if (Array.isArray(rows) && rows.length > 0) {
+          console.warn('Planilha indisponível; exibindo links do cache.', e);
+          return rows;
+        }
+      }
+    } catch (_) { /* cache corrompido: segue para o fallback */ }
+    throw e;
   }
-
-  return rows;
 }
 
 /**
@@ -230,9 +294,11 @@ function agruparDados(rows) {
  * Cria um link (âncora) no estilo de botão.
  */
 function makeAnchor(link) {
+  const url = sanitizeUrl(link.url);
+  if (!url) return null;
   const a = document.createElement('a');
   a.className = 'linksgerais';
-  a.href = link.url;
+  a.href = url;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
   a.textContent = link.nome;
@@ -261,9 +327,11 @@ function buildAccordions(categorias) {
     if (!temSubcategorias) {
       subcatsOrdenadas.forEach(([, dadosSubcat]) => {
         dadosSubcat.links.forEach(link => {
+          const a = makeAnchor(link);
+          if (!a) return;
           const li = document.createElement('li');
           li.className = 'lista';
-          li.appendChild(makeAnchor(link));
+          li.appendChild(a);
           lista.appendChild(li);
         });
       });
@@ -275,28 +343,40 @@ function buildAccordions(categorias) {
     li.className = 'lista';
 
     const botao = document.createElement('button');
+    botao.type = 'button';
     botao.className = 'accordion';
-    botao.innerHTML = `<big><b>${nomeCategoria}</b></big>`;
+    botao.textContent = nomeCategoria;
+    botao.setAttribute('aria-expanded', 'false');
 
     const painel = document.createElement('div');
     painel.className = 'panel';
 
     subcatsOrdenadas.forEach(([chave, dadosSubcat]) => {
       if (chave === '__sem_subcategoria__') {
-        dadosSubcat.links.forEach(link => painel.appendChild(makeAnchor(link)));
+        dadosSubcat.links.forEach(link => {
+          const a = makeAnchor(link);
+          if (a) painel.appendChild(a);
+        });
       } else {
         const botaoInner = document.createElement('button');
+        botaoInner.type = 'button';
         botaoInner.className = 'accordion-inner';
         botaoInner.textContent = chave;
+        botaoInner.setAttribute('aria-expanded', 'false');
 
         const painelInner = document.createElement('div');
         painelInner.className = 'panel-inner';
 
-        dadosSubcat.links.forEach(link => painelInner.appendChild(makeAnchor(link)));
+        dadosSubcat.links.forEach(link => {
+          const a = makeAnchor(link);
+          if (a) painelInner.appendChild(a);
+        });
 
         botaoInner.addEventListener('click', function () {
           this.classList.toggle('active');
-          painelInner.style.display = painelInner.style.display === 'block' ? 'none' : 'block';
+          const open = painelInner.style.display === 'block';
+          painelInner.style.display = open ? 'none' : 'block';
+          this.setAttribute('aria-expanded', String(!open));
         });
 
         painel.appendChild(botaoInner);
@@ -306,7 +386,9 @@ function buildAccordions(categorias) {
 
     botao.addEventListener('click', function () {
       this.classList.toggle('active');
-      painel.style.display = painel.style.display === 'block' ? 'none' : 'block';
+      const open = painel.style.display === 'block';
+      painel.style.display = open ? 'none' : 'block';
+      this.setAttribute('aria-expanded', String(!open));
     });
 
     li.appendChild(botao);
@@ -339,8 +421,31 @@ async function init() {
   } catch (e) {
     console.error(e);
     loading.style.display = 'none';
+    buildFallback();
+    erro.innerHTML = '<p>⚠️ Não foi possível carregar todos os links agora. Veja os canais principais abaixo.</p>';
     erro.style.display = 'block';
   }
+}
+
+/**
+ * Canais de contato estáticos, exibidos quando a planilha está fora do ar
+ * e não há cache local.
+ */
+function buildFallback() {
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  [
+    { nome: 'WhatsApp', url: 'https://api.whatsapp.com/send?phone=5516992133717' },
+    { nome: 'Instagram', url: 'https://www.instagram.com/dracarolmmartins/' },
+    { nome: 'Site oficial', url: 'https://dracarolinamartins.com/' }
+  ].forEach(link => {
+    const a = makeAnchor(link);
+    if (!a) return;
+    const li = document.createElement('li');
+    li.className = 'lista';
+    li.appendChild(a);
+    lista.appendChild(li);
+  });
 }
 
 init();
@@ -400,3 +505,7 @@ function openModal(img) {
 function closeModal() {
   document.getElementById('imageModal').style.display = 'none';
 }
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeModal();
+});

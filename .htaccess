@@ -1,6 +1,6 @@
 # ============================================================================
 # Dra. Carolina Martins — dracarolinamartins.com
-# Raiz do site: esta pasta (linktree/site). Aplica-se a Apache e LiteSpeed
+# Raiz do site: a raiz do repositório. Aplica-se a Apache e LiteSpeed
 # (Hostinger hPanel usa LiteSpeed, que lê .htaccess normalmente).
 # ============================================================================
 
@@ -41,6 +41,11 @@ ErrorDocument 404 /404.html
   RewriteRule \.tsx$ - [F,L]
   RewriteRule \.mjs$ - [F,L]
   RewriteRule ^q/originkit(/|$) - [F,L]
+  # Config do root não é pública (a do /linktree é carregada pela página)
+  RewriteRule ^config\.js$ - [F,L]
+  # Pastas fora do site: medição, impressão, includes PHP, campanhas e laboratório
+  RewriteRule ^(data|print|lib|scrollcraft|laser|sao-joaquim|reports)(/|$) - [F,L]
+  RewriteRule ^vercel\.json$ - [F,L]
   # Arquivos do app Node (quando o servidor estático responde, não devem sair)
   RewriteRule ^server\.js$ - [F,L]
   RewriteRule ^package(-lock)?\.json$ - [F,L]

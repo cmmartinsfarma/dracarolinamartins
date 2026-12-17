@@ -12,7 +12,7 @@ e por origem, além do funil do tutorial.
 
 ## De onde vêm os números
 
-Lê `linktree/data/events-AAAA-MM.jsonl` (o mesmo arquivo que o `/q` e o `/api/track`
+Lê `data/events-AAAA-MM.jsonl` (o mesmo arquivo que o `/q` e o `/api/track`
 escrevem). Nunca escreve nada e não tem acesso a IP, cookie de convidado ou referrer.
 
 | Card | Evento |
@@ -37,8 +37,8 @@ até expirarem; para derrubar todas, apague os arquivos de sessão do PHP no ser
 ## Baixar o log
 
 O botão **Baixar .jsonl** exige sessão e serve o arquivo do mês selecionado com
-`Content-Disposition: attachment`. O arquivo continua fora do docroot — não existe URL
-pública para ele.
+`Content-Disposition: attachment`. A pasta `data/` é bloqueada pelo `.htaccess` (e pelo
+`server.js`), então não existe URL pública para o arquivo.
 
 ## Estrutura
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Gate do presente do Quebra-Nozes — versão PHP.
- * Espelha a lógica de linktree/site/server.js (usada na staging, com Node).
+ * Espelha a lógica de server.js (usada na staging, com Node).
  *
  * Regras:
  *  - dentro da janela: serve o presente e grava o cookie de 60 dias;

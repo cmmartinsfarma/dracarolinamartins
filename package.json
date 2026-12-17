@@ -1,13 +1,13 @@
 {
-  "name": "dracarolinamartins-repo",
+  "name": "dracarolinamartins-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Conveniência para rodar o site (o app vive em linktree/site)",
+  "description": "Site institucional e página do presente do Quebra-Nozes 2026",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "start": "node linktree/site/server.js",
-    "build": "node linktree/site/server.js --build"
+    "build": "node server.js --build",
+    "start": "node server.js"
   }
 }

@@ -3,7 +3,7 @@
  * Dra. Carolina Martins — servidor do site institucional
  * https://dracarolinamartins.com
  *
- * A pasta `linktree/site` é, ao mesmo tempo, o docroot e a raiz do app Node
+ * A raiz do repositório é, ao mesmo tempo, o docroot e a raiz do app Node
  * na Hostinger (é onde o build roda e encontra este package.json).
  * Localmente, da raiz do repositório: `npm start`.
  *
@@ -11,11 +11,11 @@
  * presente do Quebra-Nozes 2026 na rota /q.
  *
  * - Zero dependências: só `node:*` (funciona no Node.js da Hostinger sem build).
- * - O `.htaccess` de `linktree/site` NÃO é lido quando o Node atende a requisição;
+ * - O `.htaccess` da raiz NÃO é lido quando o Node atende a requisição;
  *   por isso os headers de segurança, cache e as restrições estão aqui também.
  * - O `config.js` da planilha é gerado no boot a partir das variáveis de ambiente
  *   (a Hostinger não roda `npm run build` por padrão).
- * - Na Hostinger: diretório raiz do app = `linktree/site`, arquivo de
+ * - Na Hostinger: diretório raiz do app = raiz do repositório, arquivo de
  *   inicialização `server.js`, instalação `npm install`, build `npm run build`.
  *
  * Variáveis de ambiente:
@@ -23,6 +23,7 @@
  *   QN_ACTIVATION_END    fim da janela de ativação (ISO-8601 com offset)
  *                        padrão: 2026-12-19T23:59:59-03:00
  *   QN_PREVIEW_KEY       chave para testar ?preview_state=locked|active&key=...
+ *   QN_DATA_DIR          pasta do log de eventos (padrão: ./data)
  *   SHEET_ID             id da planilha do linktree (gera config.js)
  *   SHEET_LINKS/SHEET_CONFIG/RANGE_LINKS/RANGE_CONFIG   opcionais
  *   SITE_ROOT            docroot alternativo (padrão: a própria pasta do server)
@@ -224,8 +225,11 @@ function blockedPath(rel) {
   if (/(^|\/)readme\.md$/i.test(rel)) return true;
   if (/\.mjs$/i.test(rel) || /\.tsx$/i.test(rel)) return true;
   if (/^q\/originkit(\/|$)/i.test(rel)) return true;
-  // Arquivos do próprio app, que agora ficam dentro do docroot.
+  // Pastas que não fazem parte do site (dados, impressão, campanhas, laboratório, includes).
+  if (/^(data|print|lib|scrollcraft|laser|sao-joaquim|reports)(\/|$)/i.test(rel)) return true;
+  // Arquivos do próprio app e configs que não devem sair pelo site.
   if (rel === 'server.js' || rel === 'package.json' || rel === 'package-lock.json') return true;
+  if (rel === 'vercel.json' || rel === 'config.js') return true;
   if (/^node_modules(\/|$)/i.test(rel)) return true;
   return false;
 }
@@ -481,7 +485,7 @@ async function serveStatic(req, res, rel) {
    Endpoint de medição (sem cookies)
    ============================================================ */
 
-const TRACK_DIR = path.resolve(ROOT, '..', 'data');
+const TRACK_DIR = path.resolve(ROOT, process.env.QN_DATA_DIR || 'data');
 const TRACK_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
 function readBody(req, limit) {

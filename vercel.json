@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "site",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "redirects": [
     {

@@ -2,14 +2,14 @@
 .env*
 .DS_Store
 Thumbs.db
-reports
+reports/
 node_modules/
 
 # config gerado no boot pelo server.js (nunca commitar SHEET_ID real)
-linktree/site/config.js
+/config.js
 
-# eventos anônimos do /api/track
-linktree/data/
+# eventos anônimos do /api/track (bloqueado pelo .htaccess e pelo server.js)
+/data/
 
 # scroll-craft: builds e laboratório locais (o registro FINGERPRINTS.md fica versionável)
 scrollcraft/builds/

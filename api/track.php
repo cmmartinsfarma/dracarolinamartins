@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * POST /api/track — medição anônima do tutorial.
- * Aceita JSON até 4 KB e grava {evento, caminho, SO, UTM} em linktree/data.
+ * Aceita JSON até 4 KB e grava {evento, caminho, SO, UTM} em data/.
  */
 
 require __DIR__ . '/../lib/events.php';
