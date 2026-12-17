@@ -221,7 +221,7 @@ repositório e o site responde de duas formas:
   - `/api/track` → `api/track.php` (via `.htaccess`).
   - `.htaccess` cuida de URL sem extensão, HTTPS/canonical, headers, cache e bloqueios
     (`server.js`, `package.json`, `vercel.json`, `config.js`, `README.md`, `.mjs`, `.tsx`,
-    `q/originkit`, `data/`, `print/`, `lib/`, `scrollcraft/`, `laser/`, `sao-joaquim/`, `reports/`).
+    `q/originkit`, `data/`, `print/`, `lib/`, `scrollcraft/`, `reports/`).
 - **Staging:** app Node (`server.js`, raiz do repositório, `npm install` / `npm run build`,
   envs `QN_ACTIVATION_END` e `QN_PREVIEW_KEY`). O `.htaccess` não é usado quando o Node atende.
 

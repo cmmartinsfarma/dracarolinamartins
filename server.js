@@ -139,7 +139,7 @@ const CONFIG = {
 `;
 }
 
-const CAMPAIGN_CONFIG_DIRS = ['laser', 'sao-joaquim'];
+const CAMPAIGN_CONFIG_DIRS = ['laser', 'laser-sjb'];
 
 function readSheetId(file) {
   let raw;
@@ -266,7 +266,7 @@ function blockedPath(rel) {
   // Pastas que não fazem parte do site (dados, impressão, laboratório, includes).
   if (/^(data|print|lib|scrollcraft|reports)(\/|$)/i.test(rel)) return true;
   // Landing pages de campanha: bloqueia apenas arquivos de build/template.
-  if (/^(laser|sao-joaquim)\/template(\/|$)/i.test(rel)) return true;
+  if (/^(laser|laser-sjb)\/template(\/|$)/i.test(rel)) return true;
   if (/(^|\/)(vercel\.json|package(-lock)?\.json|build-config\.js|planilha\.md)$/i.test(rel)) return true;
   // Arquivos do próprio app e configs que não devem sair pelo site.
   if (rel === 'server.js' || rel === 'config.js') return true;
@@ -679,6 +679,14 @@ async function handle(req, res) {
     return notFound(res, req.method, true);
   }
   const rel = segments.join('/');
+
+  // URL antiga da campanha de São Joaquim -> /laser-sjb/
+  if (rel === 'sao-joaquim' || rel.startsWith('sao-joaquim/')) {
+    const rest = rel.slice('sao-joaquim'.length).replace(/^\//, '');
+    const target = `/laser-sjb/${rest}${url.search}`;
+    res.writeHead(301, { Location: target });
+    return res.end();
+  }
 
   if (blockedPath(rel)) return notFound(res, req.method, true);
 

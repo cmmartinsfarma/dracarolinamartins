@@ -13,7 +13,7 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 | `/procedimentos/...` | Páginas de cada frente de atendimento |
 | `/linktree/` | Página de links e canais de atendimento |
 | `/laser/` | Landing page do Laser Day (Ribeirão Preto) |
-| `/sao-joaquim/` | Landing page do Laser Day (São Joaquim da Barra) |
+| `/laser-sjb/` | Landing page do Laser Day (São Joaquim da Barra) |
 | `/q/` | Presente do Quebra-Nozes 2026 (gate por data/cookie — ver `q/README.md`) |
 | `/q/como-usar` | Tutorial do chaveiro NFC (fora do gate) |
 | `/painel/` | Leitura da medição anônima, protegida por senha (ver `painel/README.md`) |
@@ -34,7 +34,7 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 ├── vercel.json                           # redirect do domínio antigo *.vercel.app
 ├── data/                                 # eventos anônimos (fora do Git; bloqueado via web)
 ├── print/                                # artes de impressão dos QR codes (fora do site)
-├── laser/, sao-joaquim/                  # landing pages de campanha (Laser Day, servidas na raiz do domínio)
+├── laser/, laser-sjb/                    # landing pages de campanha (Laser Day, servidas na raiz do domínio)
 ├── scrollcraft/                          # registro de builds do scroll-craft
 └── reports/                              # auditorias locais (fora do Git)
 ```
@@ -60,7 +60,7 @@ Variáveis de ambiente opcionais:
 
 - **Hostinger (produção/staging):** diretório raiz do app = raiz do repositório; inicialização `server.js`; instalação `npm install`; build `npm run build`. Em produção o site também roda estático + PHP 8.3 usando o `.htaccess` da raiz.
 - **Vercel:** o projeto deve usar a raiz do repositório (`vercel.json` com `outputDirectory: "."`), responsável pelo redirect de `dracarolinamartins.vercel.app` para `dracarolinamartins.com`.
-- **Landing pages de campanha:** `laser/` e `sao-joaquim/` são servidas em `dracarolinamartins.com/laser/` e `dracarolinamartins.com/sao-joaquim/`; também têm `package.json` e `vercel.json` próprios e podem ser publicadas como projetos separados na Vercel, com raiz na respectiva pasta.
+- **Landing pages de campanha:** `laser/` e `laser-sjb/` são servidas em `dracarolinamartins.com/laser/` e `dracarolinamartins.com/laser-sjb/`; também têm `package.json` e `vercel.json` próprios e podem ser publicadas como projetos separados na Vercel, com raiz na respectiva pasta. A URL antiga `/sao-joaquim/` redireciona (301) para `/laser-sjb/`.
 
 O `.htaccess` e o `server.js` bloqueiam acesso público a `data/`, `print/`, `lib/`, `scrollcraft/`, `reports/`, `server.js`, `config.js` (raiz), `package*.json`, `vercel.json`, `build-config.js`, `template/` das campanhas, READMEs, `PLANILHA.md` e fontes do originkit.
 
