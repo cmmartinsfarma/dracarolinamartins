@@ -186,6 +186,11 @@
       dataIso = parsed.y + '-' + pad2(parsed.m) + '-' + pad2(parsed.d);
       dataTexto = parsed.d + ' de ' + MESES[parsed.m - 1];
     }
+    var ddmm = '';
+    if (dataIso) {
+      var isoParts = dataIso.split('-');
+      if (isoParts.length === 3) ddmm = isoParts[2] + '/' + isoParts[1];
+    }
 
     var heroDate = document.querySelector('.hero__date');
     if (heroDate && (local || dataTexto)) {
@@ -220,11 +225,8 @@
       });
     }
 
-    if (dataIso) {
-      var parts = dataIso.split('-');
-      if (parts.length === 3) {
-        var ddmm = parts[2] + '/' + parts[1];
-        var tagEl = document.querySelector('.hero__event-tag');
+    if (ddmm) {
+      var tagEl = document.querySelector('.hero__event-tag');
         if (tagEl) tagEl.textContent = tagEl.textContent.replace(/\d{2}\/\d{2}/g, ddmm);
 
         // Atualiza a data nas seções que ainda podem estar com a data fixa.
@@ -259,7 +261,6 @@
             console.warn('[dados] JSON-LD:', e);
           }
         }
-      }
     }
 
     var parcelas = (cfg.parcelas || cfg.qtd_max_parcelas || '').trim();
@@ -277,9 +278,32 @@
       }
     }
 
-    if (cfg.whatsapp) {
+    if (cfg.whatsapp || ddmm) {
       document.querySelectorAll('a[href*="whatsapp.com"]').forEach(function (a) {
-        a.href = a.href.replace(/phone=\d+/, 'phone=' + encodeURIComponent(cfg.whatsapp));
+        var href = a.getAttribute('href') || '';
+        if (!href) return;
+        if (cfg.whatsapp) {
+          href = href.replace(/phone=\d+/, 'phone=' + encodeURIComponent(cfg.whatsapp));
+        }
+        // Atualiza a data na mensagem pré-preenchida do WhatsApp.
+        if (ddmm && /[?&]text=/.test(href)) {
+          var before = href.split('text=')[0];
+          var afterAll = href.split('text=').slice(1).join('text=');
+          var amp = afterAll.indexOf('&');
+          var rawText = amp === -1 ? afterAll : afterAll.slice(0, amp);
+          var tail = amp === -1 ? '' : afterAll.slice(amp);
+          var decoded;
+          try {
+            decoded = decodeURIComponent(rawText.replace(/\+/g, ' '));
+          } catch (e) {
+            decoded = rawText;
+          }
+          if (/\b\d{2}\/\d{2}\b/.test(decoded)) {
+            decoded = decoded.replace(/\b\d{2}\/\d{2}\b/g, ddmm);
+            href = before + 'text=' + encodeURIComponent(decoded) + tail;
+          }
+        }
+        a.setAttribute('href', href);
       });
     }
   }

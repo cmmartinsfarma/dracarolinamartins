@@ -22,7 +22,7 @@ planilha existente) e compartilhe com “qualquer pessoa com o link”.
 
 | chave | Exemplo | Uso |
 | --- | --- | --- |
-| `data` | `31/10/2026` | Data do evento (DD/MM/AAAA). Atualiza hero, FAQ, contato, rodapé e JSON-LD. |
+| `data` | `19/12/2026` | Data do evento (DD/MM/AAAA). Atualiza hero, seções, FAQ, contato, rodapé, mensagem do WhatsApp e JSON-LD. |
 | `local` | `São Joaquim da Barra / SP` | Cidade exibida no hero, navbar, badge e FAQ. |
 | `endereco` | `Rua ...` | Reservado para o endereço completo. |
 | `whatsapp` | `5516992133717` | Substitui o telefone dos links do WhatsApp. |
