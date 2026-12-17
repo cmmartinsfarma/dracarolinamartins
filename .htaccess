@@ -43,12 +43,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^q/originkit(/|$) - [F,L]
   # Config do root não é pública (a do /linktree é carregada pela página)
   RewriteRule ^config\.js$ - [F,L]
-  # Pastas fora do site: medição, impressão, includes PHP, campanhas e laboratório
-  RewriteRule ^(data|print|lib|scrollcraft|laser|sao-joaquim|reports)(/|$) - [F,L]
-  RewriteRule ^vercel\.json$ - [F,L]
+  # Pastas fora do site: medição, impressão, includes PHP e laboratório
+  RewriteRule ^(data|print|lib|scrollcraft|reports)(/|$) - [F,L]
+  # Landing pages de campanha: bloqueia apenas arquivos de build/template
+  RewriteRule ^(laser|sao-joaquim)/template(/|$) - [F,L]
+  RewriteRule (^|/)(vercel\.json|package(-lock)?\.json|build-config\.js|PLANILHA\.md)$ - [F,L]
   # Arquivos do app Node (quando o servidor estático responde, não devem sair)
   RewriteRule ^server\.js$ - [F,L]
-  RewriteRule ^package(-lock)?\.json$ - [F,L]
   RewriteRule ^q/locked\.html$ - [F,L]
   RewriteRule ^q/index\.html$ - [F,L]
 </IfModule>

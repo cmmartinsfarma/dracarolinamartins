@@ -139,6 +139,43 @@ const CONFIG = {
 `;
 }
 
+const CAMPAIGN_CONFIG_DIRS = ['laser', 'sao-joaquim'];
+
+function readSheetId(file) {
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (_) {
+    return null;
+  }
+  const match = raw.match(/SHEET_ID:\s*"([^"]*)"/);
+  return match ? match[1] : null;
+}
+
+function buildCampaignConfigSource(sheetId) {
+  return `// Arquivo gerado automaticamente por server.js (Hostinger).
+// Configure SHEET_ID nas variáveis de ambiente do app Node.
+const CONFIG = {
+  SHEET_ID: ${JSON.stringify(sheetId)},
+};
+`;
+}
+
+function writeCampaignConfigFiles(sheetId) {
+  if (!sheetId) return; // sem ID, preserva o config.js versionado (fallback estático)
+  for (const dir of CAMPAIGN_CONFIG_DIRS) {
+    const target = path.join(DOCROOT, dir, 'config.js');
+    try {
+      if (readSheetId(target) === sheetId) continue;
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, buildCampaignConfigSource(sheetId), 'utf8');
+      console.log('[config] gerado:', path.relative(ROOT, target));
+    } catch (error) {
+      console.error('[config] falha ao gerar', target, '-', error.message);
+    }
+  }
+}
+
 function writeConfigFiles() {
   const values = resolveConfigValues();
   const targets = [
@@ -158,6 +195,7 @@ function writeConfigFiles() {
       console.error('[config] falha ao gerar', target, '-', error.message);
     }
   }
+  writeCampaignConfigFiles(values.SHEET_ID);
 }
 
 /* ============================================================
@@ -225,11 +263,13 @@ function blockedPath(rel) {
   if (/(^|\/)readme\.md$/i.test(rel)) return true;
   if (/\.mjs$/i.test(rel) || /\.tsx$/i.test(rel)) return true;
   if (/^q\/originkit(\/|$)/i.test(rel)) return true;
-  // Pastas que não fazem parte do site (dados, impressão, campanhas, laboratório, includes).
-  if (/^(data|print|lib|scrollcraft|laser|sao-joaquim|reports)(\/|$)/i.test(rel)) return true;
+  // Pastas que não fazem parte do site (dados, impressão, laboratório, includes).
+  if (/^(data|print|lib|scrollcraft|reports)(\/|$)/i.test(rel)) return true;
+  // Landing pages de campanha: bloqueia apenas arquivos de build/template.
+  if (/^(laser|sao-joaquim)\/template(\/|$)/i.test(rel)) return true;
+  if (/(^|\/)(vercel\.json|package(-lock)?\.json|build-config\.js|planilha\.md)$/i.test(rel)) return true;
   // Arquivos do próprio app e configs que não devem sair pelo site.
-  if (rel === 'server.js' || rel === 'package.json' || rel === 'package-lock.json') return true;
-  if (rel === 'vercel.json' || rel === 'config.js') return true;
+  if (rel === 'server.js' || rel === 'config.js') return true;
   if (/^node_modules(\/|$)/i.test(rel)) return true;
   return false;
 }
