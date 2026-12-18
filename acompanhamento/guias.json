@@ -1,0 +1,991 @@
+{
+  "versao": "2026-12-17",
+  "aviso": "Rascunhos elaborados a partir dos termos de consentimento da clínica. Só aparecem no site em produção os guias com \"revisado\": true, após revisão da Dra. Carolina Martins.",
+  "guias": [
+    {
+      "slug": "laser",
+      "titulo": "Laser Day e epilação a laser",
+      "aliases": ["Laser Day", "Epilação", "Epilação a laser", "Laser"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O laser pode causar vermelhidão, calor e leve inchaço na área tratada. A pele fica mais sensível ao sol e ao calor nos primeiros dias.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Mantenha a área limpa e seca.",
+            "Se a Dra. orientar, use compressa fria por poucos minutos para aliviar o calor.",
+            "Prefira roupas leves e evite atrito na região."
+          ],
+          "evitar": [
+            "Sol direto, calor excessivo, sauna, banho muito quente e academia.",
+            "Esfoliantes, cremes ácidos ou produtos novos sem orientação.",
+            "Cera ou pinça na área tratada."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Protetor solar FPS 30 ou mais todos os dias, inclusive em dias nublados.",
+            "Hidrate a pele com produto suave, se orientado.",
+            "Os pelos podem ficar mais aparentes e cair aos poucos — é esperado."
+          ],
+          "evitar": [
+            "Exposição solar sem proteção.",
+            "Calor excessivo e esportes de contato.",
+            "Arrancar ou espremer pelos e bolinhas."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Mantenha o protetor solar diário.",
+            "Siga o intervalo entre sessões orientado pela Dra."
+          ],
+          "evitar": [
+            "Sol sem proteção.",
+            "Outros tratamentos na área sem avisar a clínica."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Feridas abertas, processos infecciosos ativos ou herpes ativo na área.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Uso de medicamentos fotossensibilizantes ou anticoagulantes sem liberação.",
+        "Doenças não controladas (diabetes, desordens hormonais), histórico de queloides, vitiligo, psoríase, eczema ou tatuagem recente (menos de 6 meses).",
+        "Histórico de hemorragias/coagulopatias ou doenças imunossupressoras."
+      ],
+      "sinaisDeAlerta": [
+        "Bolhas, feridas ou secreção na área.",
+        "Dor intensa que não melhora, febre ou vermelhidão que aumenta após o 3º dia.",
+        "Manchas escuras ou claras persistentes."
+      ],
+      "retorno": "A próxima sessão e o intervalo são definidos na avaliação, conforme a área e a resposta da sua pele."
+    },
+    {
+      "slug": "toxina",
+      "titulo": "Toxina botulínica",
+      "aliases": ["Toxina botulínica", "Botox"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A toxina relaxa temporariamente a musculatura. O efeito começa por volta de 72 horas e fica mais evidente entre 1 e 4 semanas; costuma durar de 3 a 6 meses.",
+      "fases": [
+        {
+          "id": "primeiras-4h",
+          "rotulo": "Nas primeiras 4 horas",
+          "deHoras": 0,
+          "ateHoras": 4,
+          "fazer": [
+            "Mantenha a cabeça ereta e evite deitar.",
+            "Faça caretas leves apenas se a Dra. orientar exercícios para a região."
+          ],
+          "evitar": [
+            "Deitar, abaixar a cabeça, massagear, coçar ou pressionar a área.",
+            "Maquiagem ou produtos novos na região sem orientação."
+          ]
+        },
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 4,
+          "ateHoras": 24,
+          "fazer": [
+            "Retome a rotina leve conforme se sentir bem."
+          ],
+          "evitar": [
+            "Atividade física intensa.",
+            "Calor excessivo (sauna, banho muito quente)."
+          ]
+        },
+        {
+          "id": "primeiros-15-dias",
+          "rotulo": "Primeiros 15 dias",
+          "deHoras": 24,
+          "ateHoras": 360,
+          "fazer": [
+            "Observe a resposta ao longo dos dias e anote dúvidas para o retorno.",
+            "Fale com a clínica antes de usar medicamentos."
+          ],
+          "evitar": [
+            "Anti-inflamatórios ou relaxantes musculares sem orientação da Dra.",
+            "Massagens faciais fortes na área."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 360,
+          "ateHoras": null,
+          "fazer": [
+            "O retorno é importante para avaliar o efeito e, se necessário, fazer ajuste."
+          ],
+          "evitar": [
+            "Tratamentos faciais não combinados com a Dra."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação.",
+        "Hipersensibilidade a qualquer componente do produto.",
+        "Lesão cutânea local ou acne inflamatória na área.",
+        "Infecção no local da aplicação.",
+        "Vacina antitetânica recente (últimos 6 meses).",
+        "Medicamentos que interferem na transmissão neuromuscular.",
+        "Doenças neuromusculares ou autoimunes não controladas sem liberação médica."
+      ],
+      "sinaisDeAlerta": [
+        "Dificuldade para engolir, visão dupla, pálpebra caída fora do esperado ou fraqueza muscular fora da área tratada — procure atendimento.",
+        "Inchaço, vermelhidão ou urticária logo após a aplicação.",
+        "Assimetria intensa ou que piora após a primeira semana."
+      ],
+      "retorno": "Normalmente entre 14 e 15 dias, conforme agendado pela Dra."
+    },
+    {
+      "slug": "preenchimento",
+      "titulo": "Preenchimento com ácido hialurônico",
+      "aliases": ["Preenchimento", "Preenchimento labial", "Preenchimento com ácido hialurônico"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O preenchimento dá volume e contorno. O resultado é imediato, mas inchaço e hematomas podem se intensificar nos primeiros 3 dias e melhorar em 7 a 15 dias. O resultado final pode levar até 30 dias e dura cerca de 6 a 12 meses.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Use compressa gelada por poucos minutos se houver dor ou inchaço, como a Dra. orientar.",
+            "Durma com a cabeça elevada.",
+            "Se a área for nos lábios, prefira alimentos mornos ou frios e evite alimentos muito quentes."
+          ],
+          "evitar": [
+            "Massagear a área, exceto por orientação expressa.",
+            "Maquiagem nas primeiras 12 horas.",
+            "Sol, calor excessivo, sauna ou frio intenso."
+          ]
+        },
+        {
+          "id": "primeiras-72h",
+          "rotulo": "Primeiras 72 horas",
+          "deHoras": 24,
+          "ateHoras": 72,
+          "fazer": [
+            "Retome atividades leves conforme o conforto."
+          ],
+          "evitar": [
+            "Exercícios físicos.",
+            "Bebida alcoólica e excesso de sal (podem aumentar o inchaço)."
+          ]
+        },
+        {
+          "id": "primeiros-14-dias",
+          "rotulo": "Primeiros 14 dias",
+          "deHoras": 72,
+          "ateHoras": 336,
+          "fazer": [
+            "Mantenha protetor solar diário.",
+            "Siga as datas de retorno combinadas."
+          ],
+          "evitar": [
+            "Exposição solar e calor intenso.",
+            "Tratamentos ou massagens faciais sem liberação.",
+            "Anticoagulantes sem orientação médica."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 336,
+          "ateHoras": null,
+          "fazer": [
+            "O resultado final pode demorar até 30 dias — evite avaliações precipitadas."
+          ],
+          "evitar": [
+            "Procedimentos na área sem combinar com a Dra."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Infecção ou lesão ativa na área.",
+        "Hipersensibilidade ao ácido hialurônico ou a componentes do produto.",
+        "Doenças autoimunes ou uso de anticoagulantes sem liberação.",
+        "Histórico de herpes recorrente na área (pode exigir orientação específica)."
+      ],
+      "sinaisDeAlerta": [
+        "Palidez, mancha arroxeada/escura que não melhora, dor intensa ou calor na área (pode indicar intercorrência vascular) — procure a clínica imediatamente.",
+        "Nódulos, assimetria importante ou sinais de infecção (pus, febre).",
+        "Reação alérgica: urticária, inchaço difuso ou falta de ar — procure atendimento."
+      ],
+      "retorno": "Geralmente com 5 a 7 dias, 15 dias e 30 dias, conforme a área tratada."
+    },
+    {
+      "slug": "bioestimulador",
+      "titulo": "Bioestimuladores de colágeno",
+      "aliases": ["Bioestimulador", "Bioestimuladores", "Bioestimuladores de colágeno"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "Os bioestimuladores estimulam a produção de colágeno aos poucos; os resultados aparecem ao longo de até 6 meses. Desconforto leve, inchaço e hematomas são comuns no início e costumam regredir em cerca de uma semana.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Siga as orientações de compressa fria, se a Dra. indicar.",
+            "Durma com a cabeça levemente elevada."
+          ],
+          "evitar": [
+            "Sol, calor e sauna.",
+            "Maquiagem nas primeiras horas, se houver orientação.",
+            "Massagear ou pressionar a área."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Faça massagem suave somente se e como a Dra. orientar.",
+            "Retome exercícios leves conforme o conforto e a liberação."
+          ],
+          "evitar": [
+            "Atividade física intensa e calor excessivo.",
+            "Produtos esfoliantes ou ácidos na área."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Mantenha protetor solar diário e boa hidratação.",
+            "Entenda que o resultado é progressivo e varia de pessoa para pessoa."
+          ],
+          "evitar": [
+            "Exposição solar intensa.",
+            "Novos procedimentos na área sem combinar."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Infecção ou inflamação ativa na área.",
+        "Hipersensibilidade aos componentes do produto.",
+        "Doenças autoimunes ou uso de anticoagulantes sem liberação.",
+        "Histórico de queloides ou cicatrização problemática."
+      ],
+      "sinaisDeAlerta": [
+        "Nódulos ou pápulas que aparecem e persistem após algumas semanas.",
+        "Sinais de infecção (pus, calor, febre) ou dor intensa.",
+        "Reação alérgica ou vermelhidão extensa."
+      ],
+      "retorno": "Avaliação conforme o plano; novas aplicações costumam ser espaçadas em cerca de 90 dias."
+    },
+    {
+      "slug": "fios-pdo",
+      "titulo": "Fios de PDO",
+      "aliases": ["Fios de PDO", "Fios"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "Os fios de PDO são biocompatíveis e estimulam colágeno para firmeza e contorno. Edema é comum e pode durar em média até 30 dias; o resultado final costuma aparecer após 3 meses.",
+      "fases": [
+        {
+          "id": "primeiras-96h",
+          "rotulo": "Nas primeiras 96 horas",
+          "deHoras": 0,
+          "ateHoras": 96,
+          "fazer": [
+            "Repouse por pelo menos 96 horas, evitando esforço físico intenso.",
+            "Durma de barriga para cima, sem pressionar o rosto.",
+            "Siga as orientações de higiene e cuidados locais."
+          ],
+          "evitar": [
+            "Tocar, massagear ou manipular a região tratada.",
+            "Calor excessivo, sauna e sol direto.",
+            "Maquiagem pesada e produtos novos na área."
+          ]
+        },
+        {
+          "id": "primeiro-mes",
+          "rotulo": "Primeiro mês",
+          "deHoras": 96,
+          "ateHoras": 720,
+          "fazer": [
+            "Protetor solar diário.",
+            "Observe inchaço e sensibilidade — a melhora é gradual.",
+            "Fale com a clínica se surgirem choques leves ou fios aparentes."
+          ],
+          "evitar": [
+            "Dormir com o rosto apoiado.",
+            "Massagens faciais fortes ou tratamentos estéticos sem liberação.",
+            "Exposição solar intensa."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 720,
+          "ateHoras": null,
+          "fazer": [
+            "Compareça às consultas de avaliação.",
+            "Hidrate a pele e mantenha bons hábitos de sono e alimentação."
+          ],
+          "evitar": [
+            "Tabagismo, álcool em excesso e sol sem proteção (comprometem a durabilidade)."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação e amamentação.",
+        "Infecção ou lesão ativa na área.",
+        "Histórico de alergias graves ou hipersensibilidade aos componentes.",
+        "Distúrbio dismórfico.",
+        "Doenças autoimunes ou de coagulação sem liberação."
+      ],
+      "sinaisDeAlerta": [
+        "Mudança na coloração da pele, mancha escura ou pálida na região.",
+        "Dor intensa, febre, pus ou calor que aumenta.",
+        "Dormência persistente, assimetria importante ou fio aparente que incomoda.",
+        "Reativação de herpes (bolhas)."
+      ],
+      "retorno": "Conforme datas marcadas; o resultado final é avaliado com cerca de 3 meses."
+    },
+    {
+      "slug": "subcisao",
+      "titulo": "Subcisão",
+      "aliases": ["Subcisão"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A subcisão é um procedimento que libera aderências abaixo da pele e estimula a reorganização do tecido. Pequenos roxos, inchaço e sensibilidade são esperados nos primeiros dias.",
+      "fases": [
+        {
+          "id": "primeiras-48h",
+          "rotulo": "Nas primeiras 48 horas",
+          "deHoras": 0,
+          "ateHoras": 48,
+          "fazer": [
+            "Mantenha a área limpa e seca, seguindo a orientação de curativo, se houver.",
+            "Use compressa fria por poucos minutos se houver inchaço.",
+            "Repouse com a cabeça elevada."
+          ],
+          "evitar": [
+            "Piscina, mar ou sauna.",
+            "Maquiagem ou produtos na área tratada.",
+            "Exercícios físicos e esforço."
+          ]
+        },
+        {
+          "id": "dias-3-7",
+          "rotulo": "Dias 3 a 7",
+          "deHoras": 48,
+          "ateHoras": 168,
+          "fazer": [
+            "Retome a rotina leve conforme o conforto.",
+            "Não mexa em crostas ou pontos — eles caem naturalmente.",
+            "Mantenha protetor solar."
+          ],
+          "evitar": [
+            "Sol direto e calor excessivo.",
+            "Esfoliantes, ácidos ou massagens na área.",
+            "Exercícios intensos sem liberação."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Acompanhe a evolução das manchas e da textura no retorno.",
+            "Fotoproteção diária ajuda a evitar manchas."
+          ],
+          "evitar": [
+            "Procedimentos na área sem combinar."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Infecção ou inflamação ativa na área.",
+        "Distúrbios de coagulação ou uso de anticoagulantes sem liberação.",
+        "Gestação (avaliar com a Dra.).",
+        "Histórico de queloides ou cicatrização problemática.",
+        "Doenças autoimunes sem liberação médica."
+      ],
+      "sinaisDeAlerta": [
+        "Sangramento que não para, secreção, pus ou febre.",
+        "Dor que aumenta muito após o 2º dia ou vermelhidão crescente.",
+        "Crosta que não melhora ou ferida que não fecha em 7 a 10 dias."
+      ],
+      "retorno": "Conforme orientação da Dra.; a avaliação costuma ser feita após a cicatrização inicial."
+    },
+    {
+      "slug": "hialuronidase",
+      "titulo": "Hialuronidase",
+      "aliases": ["Hialuronidase", "Uso off-label da Hialuronidase"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A hialuronidase é aplicada para dissolver ácido hialurônico. Pode causar inchaço, vermelhidão e roxo passageiros; o efeito é gradual e exige acompanhamento próximo.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Use compressa fria por poucos minutos se houver inchaço ou desconforto.",
+            "Observe a área conforme a Dra. orientar."
+          ],
+          "evitar": [
+            "Massagear ou pressionar a área.",
+            "Sol, calor, sauna e exercícios físicos.",
+            "Maquiagem nas primeiras 12 horas."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Protetor solar diário.",
+            "Retorne conforme agendado para avaliação do resultado."
+          ],
+          "evitar": [
+            "Calor excessivo e esforço físico intenso.",
+            "Tratamentos estéticos na área sem liberação."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Siga as orientações específicas da Dra. para o seu caso."
+          ],
+          "evitar": [
+            "Novos preenchimentos ou procedimentos na área sem liberação."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Hipersensibilidade à hialuronidase ou a componentes.",
+        "Infecção ou lesão ativa na área.",
+        "Alergias graves — o teste alérgico pode ser indicado.",
+        "Uso de anticoagulantes sem liberação."
+      ],
+      "sinaisDeAlerta": [
+        "Reação alérgica: urticária, inchaço difuso, falta de ar — procure atendimento.",
+        "Mancha escura persistente, dor intensa ou sinais de infecção.",
+        "Resultado diferente do esperado — agende avaliação."
+      ],
+      "retorno": "O acompanhamento é próximo e definido pela Dra., conforme a resposta."
+    },
+    {
+      "slug": "peeling",
+      "titulo": "Peeling e peeling de ácido retinóico",
+      "aliases": ["Peeling", "Peeling de ácido retinóico"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O peeling renova a superfície da pele. É esperado que a pele fique sensível, avermelhada e descasque nos dias seguintes; a intensidade depende do ácido e da sua pele.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Mantenha a pele limpa com água e produto suave.",
+            "Use compressa fria se sentir calor.",
+            "Fique em ambientes frescos."
+          ],
+          "evitar": [
+            "Maquiagem e produtos ativos (ácidos, esfoliantes, retinoides) até liberar.",
+            "Sol, calor, sauna e exercícios com suor.",
+            "Água quente na pele."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Hidratante suave e reparador conforme orientado.",
+            "Protetor solar FPS alto, mesmo em casa.",
+            "Deixe as casquinhas cair naturalmente."
+          ],
+          "evitar": [
+            "Puxar ou esfregar a pele.",
+            "Sol sem proteção.",
+            "Outros tratamentos na área."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Mantenha a rotina simples indicada pela Dra.",
+            "Evite introduzir produtos novos sem orientação."
+          ],
+          "evitar": [
+            "Esfoliação e retinol/ácidos sem liberação.",
+            "Exposição solar intensa."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Pele com feridas, infecção ou herpes ativo.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Uso recente de isotretinoína (Roacutan) sem liberação.",
+        "Histórico de queloides, vitiligo ou melasma instável (avaliar).",
+        "Alergia a componentes do peeling.",
+        "Exposição solar intensa nos dias anteriores ou seguintes."
+      ],
+      "sinaisDeAlerta": [
+        "Bolhas, feridas ou secreção.",
+        "Vermelhidão intensa que piora após o 3º dia ou dor persistente.",
+        "Manchas escuras novas ou que aumentam.",
+        "Sinais de infecção (pus, febre)."
+      ],
+      "retorno": "O retorno avalia a descamação e o resultado; o intervalo depende do tipo de peeling."
+    },
+    {
+      "slug": "microagulhamento",
+      "titulo": "Microagulhamento",
+      "aliases": ["Microagulhamento"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O microagulhamento estimula a renovação da pele. Vermelhidão, sensibilidade e leve inchaço são esperados nas primeiras 24 a 48 horas.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Mantenha a pele limpa e hidratada com produto suave orientado.",
+            "Use compressa fria se houver calor.",
+            "Evite dormir com o rosto apoiado."
+          ],
+          "evitar": [
+            "Maquiagem nas primeiras 24 horas (ou conforme orientação).",
+            "Sol, calor, sauna e exercícios intensos.",
+            "Produtos ativos (ácidos, retinoides, esfoliantes)."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Protetor solar diário e hidratação.",
+            "Retome a rotina leve conforme o conforto."
+          ],
+          "evitar": [
+            "Esfoliação e ativos sem liberação.",
+            "Exposição solar intensa."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Siga a rotina indicada para o objetivo do tratamento."
+          ],
+          "evitar": [
+            "Novos procedimentos na área sem combinar."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Pele com feridas, infecção ou herpes ativo.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Uso de isotretinoína recente sem liberação.",
+        "Doenças autoimunes, queloides ou distúrbios de cicatrização (avaliar).",
+        "Uso de anticoagulantes sem liberação.",
+        "Alergia a componentes usados no procedimento."
+      ],
+      "sinaisDeAlerta": [
+        "Secreção, pus, feridas ou febre.",
+        "Vermelhidão ou inchaço que piora após o 3º dia.",
+        "Manchas escuras novas ou persistentes."
+      ],
+      "retorno": "Conforme o protocolo definido; o intervalo entre sessões é ajustado pela Dra."
+    },
+    {
+      "slug": "intradermoterapia",
+      "titulo": "Intradermoterapia",
+      "aliases": ["Intradermoterapia"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A intradermoterapia aplica substâncias diretamente na pele para melhorar textura, viço ou contorno. Pequenos roxos, inchaço e sensibilidade são comuns e passageiros.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Mantenha a área limpa e evite pressionar.",
+            "Use compressa fria por poucos minutos se houver desconforto.",
+            "Beba água ao longo do dia."
+          ],
+          "evitar": [
+            "Maquiagem na área nas primeiras 12 a 24 horas.",
+            "Sol, calor, sauna e exercícios físicos.",
+            "Massagens no local."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Protetor solar diário.",
+            "Hidrate a pele com produto suave."
+          ],
+          "evitar": [
+            "Esfoliantes e produtos ativos sem orientação.",
+            "Exposição solar intensa."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Mantenha os hábitos orientados até a próxima sessão."
+          ],
+          "evitar": [
+            "Novos procedimentos na área sem combinar."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Infecção ou lesão ativa na área.",
+        "Alergia a algum componente da fórmula.",
+        "Doenças autoimunes ou de coagulação sem liberação.",
+        "Uso de anticoagulantes sem liberação."
+      ],
+      "sinaisDeAlerta": [
+        "Reação alérgica (urticária, inchaço difuso, falta de ar).",
+        "Vermelhidão extensa, calor, pus ou febre.",
+        "Nódulos persistentes ou manchas escuras."
+      ],
+      "retorno": "Conforme o protocolo; o intervalo entre sessões é definido pela Dra."
+    },
+    {
+      "slug": "peim",
+      "titulo": "PEIM",
+      "aliases": ["PEIM"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "As orientações específicas deste procedimento dependem do que foi realizado na sua sessão. Em caso de dúvida, fale com a clínica antes de mudar sua rotina.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Siga exatamente as orientações dadas na clínica para este atendimento.",
+            "Mantenha a área limpa e em repouso."
+          ],
+          "evitar": [
+            "Sol, calor e esforço físico sem liberação.",
+            "Produtos ou tratamentos novos na área."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 24,
+          "ateHoras": null,
+          "fazer": [
+            "Fale com a clínica se perceber qualquer sinal diferente do combinado."
+          ],
+          "evitar": [
+            "Outros procedimentos na área sem orientação."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Infecção ou lesão ativa na área.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Alergia a componentes usados no procedimento."
+      ],
+      "sinaisDeAlerta": [
+        "Dor intensa, vermelhidão crescente, pus, febre ou bolhas.",
+        "Reação alérgica."
+      ],
+      "retorno": "Conforme orientação da Dra. na sessão."
+    },
+    {
+      "slug": "limpeza-de-pele",
+      "titulo": "Limpeza de pele",
+      "aliases": ["Limpeza de pele"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A limpeza de pele remove impurezas e comedões, com extração. Vermelhidão e sensibilidade leves são esperadas por algumas horas.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Mantenha a pele limpa com produto suave.",
+            "Use compressa fria se sentir calor.",
+            "Evite maquiagem nas primeiras horas."
+          ],
+          "evitar": [
+            "Sol, calor, sauna e exercícios com suor.",
+            "Esfoliantes, ácidos ou produtos ativos.",
+            "Manusear a pele."
+          ]
+        },
+        {
+          "id": "dias-2-7",
+          "rotulo": "Dias 2 a 7",
+          "deHoras": 24,
+          "ateHoras": 168,
+          "fazer": [
+            "Hidratante leve e protetor solar diário.",
+            "Retome a rotina aos poucos."
+          ],
+          "evitar": [
+            "Esfoliação sem liberação.",
+            "Exposição solar intensa."
+          ]
+        },
+        {
+          "id": "ate-o-retorno",
+          "rotulo": "Até o retorno",
+          "deHoras": 168,
+          "ateHoras": null,
+          "fazer": [
+            "Siga a rotina de cuidados indicada para a sua pele."
+          ],
+          "evitar": [
+            "Repetir a limpeza em casa ou em outro lugar sem orientação."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Pele com feridas, infecção ou herpes ativo.",
+        "Uso recente de isotretinoína sem liberação.",
+        "Alergia a produtos usados no procedimento."
+      ],
+      "sinaisDeAlerta": [
+        "Pus, feridas, febre ou calor que aumenta.",
+        "Vermelhidão que piora após 48 horas.",
+        "Nódulos ou manchas persistentes."
+      ],
+      "retorno": "Conforme orientação da Dra.; a limpeza costuma ser repetida apenas no intervalo indicado."
+    },
+    {
+      "slug": "gerenciamento-de-pele",
+      "titulo": "Gerenciamento de pele",
+      "aliases": ["Gerenciamento de pele"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O gerenciamento de pele é um plano de cuidado contínuo: cada sessão pode usar um procedimento diferente (limpeza, peeling, microagulhamento, intradermoterapia). Os cuidados de hoje seguem o procedimento da última sessão; mantenha a rotina que a Dra. indicou.",
+      "fases": [
+        {
+          "id": "rotina",
+          "rotulo": "Rotina de cuidado",
+          "deHoras": 0,
+          "ateHoras": null,
+          "fazer": [
+            "Siga a rotina de limpeza, hidratação e proteção solar indicada para a sua pele.",
+            "Use apenas produtos aprovados pela Dra. e introduza novidades uma de cada vez.",
+            "Anote dúvidas e mudanças na pele para levar ao retorno."
+          ],
+          "evitar": [
+            "Misturar vários ácidos ou ativos por conta própria.",
+            "Esfoliações e tratamentos caseiros.",
+            "Interromper a rotina sem orientação."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Alergia ou irritação a algum produto da rotina.",
+        "Pele em crise (feridas, infecção, herpes ativo) — avise a clínica."
+      ],
+      "sinaisDeAlerta": [
+        "Piora importante da acne, bolhas, descamação intensa ou dor.",
+        "Manchas novas ou que aumentam.",
+        "Sinais de infecção."
+      ],
+      "retorno": "As sessões e reavaliações seguem o plano combinado com a Dra."
+    },
+    {
+      "slug": "capilar",
+      "titulo": "Tratamento capilar",
+      "aliases": ["Capilar"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O plano capilar pode combinar diferentes procedimentos e sessões. Os cuidados específicos dependem do procedimento realizado em cada atendimento; siga as orientações da Dra. e acompanhe a evolução no retorno.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Siga as orientações dadas para o procedimento da sessão.",
+            "Mantenha o couro cabeludo limpo e sem atrito."
+          ],
+          "evitar": [
+            "Química, tintura ou calor (chapinha e secador quente) sem liberação.",
+            "Coçar ou esfregar a área tratada."
+          ]
+        },
+        {
+          "id": "rotina",
+          "rotulo": "Rotina",
+          "deHoras": 24,
+          "ateHoras": null,
+          "fazer": [
+            "Lave o cabelo com produtos suaves conforme a Dra. orientar.",
+            "Use protetor solar no couro cabeludo se houver exposição.",
+            "Mantenha bons hábitos de sono e alimentação."
+          ],
+          "evitar": [
+            "Tratamentos capilares novos sem combinar.",
+            "Uso de produtos irritantes sem orientação."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Feridas ou infecção no couro cabeludo.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Alergia a componentes usados na sessão."
+      ],
+      "sinaisDeAlerta": [
+        "Dor intensa, inchaço, pus ou febre.",
+        "Queda abrupta ou feridas que não melhoram.",
+        "Reação alérgica."
+      ],
+      "retorno": "As sessões e a reavaliação seguem o plano combinado com a Dra."
+    },
+    {
+      "slug": "corporal",
+      "titulo": "Tratamento corporal",
+      "aliases": ["Corporal"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "O plano corporal combina procedimentos e sessões conforme o seu objetivo. Os cuidados de cada fase dependem do procedimento realizado; em dúvida, fale com a clínica.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Siga as orientações do procedimento realizado na sessão.",
+            "Mantenha a área limpa e evite atrito."
+          ],
+          "evitar": [
+            "Sol, calor, sauna e exercício intenso sem liberação.",
+            "Massagens ou produtos novos na área."
+          ]
+        },
+        {
+          "id": "rotina",
+          "rotulo": "Rotina",
+          "deHoras": 24,
+          "ateHoras": null,
+          "fazer": [
+            "Hidrate a pele e mantenha protetor solar nas áreas expostas.",
+            "Retome exercícios conforme a liberação da Dra."
+          ],
+          "evitar": [
+            "Tratamentos novos na área sem combinar.",
+            "Interromper a rotina orientada."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Infecção ou lesão ativa na área.",
+        "Gestação ou amamentação (avaliar com a Dra.).",
+        "Doenças não controladas ou alergias aos componentes."
+      ],
+      "sinaisDeAlerta": [
+        "Dor intensa, inchaço importante, pus ou febre.",
+        "Manchas, bolhas ou reação alérgica."
+      ],
+      "retorno": "Conforme o plano definido com a Dra."
+    },
+    {
+      "slug": "drenagem",
+      "titulo": "Drenagem",
+      "aliases": ["Drenagem"],
+      "revisado": false,
+      "revisadoEm": null,
+      "resumo": "A drenagem ajuda a reduzir a retenção de líquidos e aliviar o inchaço. É um cuidado de apoio e pode ser combinada com outros tratamentos.",
+      "fases": [
+        {
+          "id": "primeiras-24h",
+          "rotulo": "Nas primeiras 24 horas",
+          "deHoras": 0,
+          "ateHoras": 24,
+          "fazer": [
+            "Beba água ao longo do dia.",
+            "Faça caminhadas leves conforme se sentir bem."
+          ],
+          "evitar": [
+            "Exercícios muito intensos sem liberação.",
+            "Excesso de sal e álcool."
+          ]
+        },
+        {
+          "id": "rotina",
+          "rotulo": "Rotina",
+          "deHoras": 24,
+          "ateHoras": null,
+          "fazer": [
+            "Mantenha hidratação e movimento leve.",
+            "Siga a frequência de sessões orientada."
+          ],
+          "evitar": [
+            "Parar a rotina de cuidados prescrita para o seu caso."
+          ]
+        }
+      ],
+      "contraindicacoes": [
+        "Infecção ou ferida na área.",
+        "Doenças cardíacas, renais ou trombose sem liberação médica.",
+        "Gestação (avaliar com a Dra.)."
+      ],
+      "sinaisDeAlerta": [
+        "Dor importante, vermelhidão ou endurecimento em uma perna (risco de trombose).",
+        "Falta de ar ou inchaço súbito."
+      ],
+      "retorno": "Conforme o plano; reavalie com a Dra. se os sintomas mudarem."
+    }
+  ]
+}

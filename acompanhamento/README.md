@@ -1,0 +1,210 @@
+# Acompanhamento pós-atendimento (`/acompanhamento`)
+
+Portal privado da paciente da Dra. Carolina Martins. Cada paciente recebe uma **tag NFC**
+(ou link) com um código único gerado no gerenciador da clínica. Ao encostar a tag, ela vê o
+resumo do seu cuidado: tratamentos em andamento, sessões realizadas, próximos atendimentos e
+orientações pós-atendimento.
+
+- **URL:** `https://dracarolinamartins.com/acompanhamento/`
+- **Aviso de Privacidade:** `https://dracarolinamartins.com/acompanhamento/privacidade`
+- **Fonte dos dados:** sistema de gestão da clínica (`~/Documents/repos/gerenciador`, Supabase)
+- **Página pública?** Não. É só acesso privado por tag; `noindex, nofollow` e `no-store`.
+
+## Como funciona
+
+```
+Tag NFC  →  /acompanhamento/#t=<token>
+              │  (o JS lê o fragmento, manda por POST e limpa a barra de endereço)
+              ▼
+        POST /acompanhamento/api  (api/acompanhamento.php ou server.js no staging)
+              │  sessão de servidor: cookie HttpOnly aleatório, 30 dias
+              │  token da tag guardado em data/portal-sessions/ (fora do Git)
+              ▼
+        POST https://gerenciadoria.vercel.app/api/acompanhamento
+              │  identify / verify / summary (chave de serviço só no servidor)
+              ▼
+        Supabase (clients, treatment_plans, plan_sessions, appointments, services, locations)
+```
+
+- **O site não guarda dado clínico.** A API do gerenciador devolve só o resumo mínimo da
+  paciente naquele momento; o histórico completo continua no gerenciador.
+- **A tag é um token aleatório de 24 caracteres** (144 bits), gerado no botão
+  **Acompanhamento → Gerar tag** do cadastro da paciente. Não usa o UID do chip: o UID não é
+  necessário e a clínica pode gerar uma tag nova (invalidando a anterior) ou revogar.
+- **URL para gravar no chip:**
+  `https://dracarolinamartins.com/acompanhamento/#t=<CODIGO>`
+  (no gerenciador, a aba **Acompanhamento** mostra a URL pronta com botão **Copiar URL**).
+- **Fragmento (`#`):** o código viaja depois do `#`, não aparece em log de acesso do
+  servidor. O JS envia por POST e imediatamente limpa o endereço com `history.replaceState`.
+- **Um aparelho, uma tag:** se outra tag for lida no mesmo navegador, a página abre a
+  confirmação daquela tag; ao confirmar, a sessão anterior do aparelho é substituída.
+
+## Primeiro acesso
+
+1. A paciente encosta a tag (ou abre o link).
+2. Se o aparelho ainda não tem sessão para aquela tag, aparece a tela de confirmação.
+3. Ela informa os **4 últimos dígitos do telefone** cadastrado na clínica, lê e marca o
+   aceite do Aviso de Privacidade e toca em **Ver meu acompanhamento**.
+4. A API do gerenciador confere os dígitos, grava `portal_consent_at` e
+   `portal_consent_version` (versão atual: `2026-12-17`), zera as tentativas e devolve o resumo.
+5. O site cria a sessão de servidor (30 dias) e a paciente entra direto nas próximas
+   aberturas naquele aparelho.
+6. **Sair deste aparelho** apaga a sessão no servidor e o cookie.
+
+**Proteção contra tentativas:** 5 erros consecutivos de telefone bloqueiam a confirmação
+daquela paciente por 15 minutos (`portal_verify_failures`, `portal_verify_locked_until`).
+Pacientes sem telefone cadastrado não conseguem confirmar: o gerenciador recusa gerar a tag
+nesse caso.
+
+## O que a API devolve
+
+Só o necessário para a tela:
+
+- primeiro nome da paciente;
+- planos ativos/concluídos: procedimento, total de sessões, sessões feitas, última sessão,
+  próxima sessão agendada e nomes dos serviços feitos no plano;
+- próximo atendimento (sessão de plano agendada ou consulta/retorno avulso confirmado):
+  procedimento/serviço, data/hora, duração e nome da unidade;
+- histórico recente (até 24 itens): data, procedimento/serviço, número da sessão;
+- data de atualização do resumo.
+
+**Nunca sai da API:** nome completo, telefone, data de nascimento, CPF, RG, endereço,
+anotações clínicas, áreas, fototipo, ponteira, fluência, valores, formas de pagamento,
+respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
+
+## Cuidados pós-atendimento (`guias.json`)
+
+- Os guias ficam em `guias.json`, um só arquivo versionado para todos os procedimentos.
+- Cada guia tem `slug`, `titulo`, `aliases` (nomes como aparecem no gerenciador), `revisado`,
+  `revisadoEm`, `resumo`, `fases` (`deHoras`/`ateHoras`, `fazer`, `evitar`),
+  `contraindicacoes`, `sinaisDeAlerta` e `retorno`.
+- **Importante:** todos os guias estão com `"revisado": false`. O site em produção
+  **só exibe guias com `"revisado": true`**. Enquanto o guia do procedimento não estiver
+  revisado pela Dra. Carolina, a paciente vê apenas o card do último atendimento com o aviso
+  de que as orientações estão em revisão e o botão de WhatsApp.
+- Depois que a Dra. revisar um guia, troque `"revisado": true` e preencha `"revisadoEm"`
+  (`AAAA-MM-DD`). A página passa a mostrar o nome dela e a data de revisão no rodapé do guia.
+- A fase exibida em “Cuidados de hoje” é calculada pelas horas desde a última sessão
+  concluída (`done_at`), comparando com `deHoras`/`ateHoras` do guia do serviço realizado.
+  O checklist de “Faça agora” fica salvo só no aparelho (`localStorage`), por guia/data/fase.
+- **Pré-visualizar rascunhos localmente:** rode o servidor Node e abra
+  `http://127.0.0.1:4173/acompanhamento/?preview=guias#t=<CODIGO>`. O parâmetro só tem efeito
+  em `localhost`/`127.0.0.1`; em produção é ignorado. Rascunhos aparecem com o selo
+  “Rascunho” e o aviso de pré-visualização local.
+- Os rascunhos foram elaborados a partir dos TCLEs já existentes no gerenciador. Pendências
+  de revisão: confirmar o significado/orientações do **PEIM**, prazos de retorno e
+  contraindicações específicas de cada procedimento.
+
+## Arquivos
+
+| Caminho | Papel |
+| --- | --- |
+| `acompanhamento/index.html` | Casca estática da página (sem dados clínicos) |
+| `acompanhamento/app.css` | Visual institucional (papel, oxblood, Cormorant + Manrope) |
+| `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, `.ics` e checklist |
+| `acompanhamento/guias.json` | Conteúdo clínico único, versionado e revisável |
+| `acompanhamento/privacidade.html` | Aviso de Privacidade (público, `noindex`) |
+| `acompanhamento/.htaccess` | `noindex`, `no-store`, `Referrer-Policy: no-referrer` |
+| `api/acompanhamento.php` | Porta de entrada POST (identify/verify/session/summary/logout) |
+| `lib/portal.php` | Cliente da API do gerenciador, sessão de servidor e constantes |
+| `server.js` | Espelho Node do endpoint para o staging (`POST /acompanhamento/api`) |
+| `data/portal-sessions/` | Sessões do servidor PHP (fora do Git, bloqueado na web) |
+| `.htaccess` (raiz) | Rota `/acompanhamento/api` → `api/acompanhamento.php` |
+
+## API do site (contrato)
+
+`POST /acompanhamento/api` — JSON, `Content-Type: application/json`, corpo até 8 KB.
+Respostas são sempre JSON com `state`:
+
+| Ação | Corpo | Resposta |
+| --- | --- | --- |
+| `session` | `{action:"session"}` | `need_tag` ou `summary` (pelo cookie) |
+| `identify` | `{action:"identify", t:"<token>"}` | `confirm` (+ `consentVersion`), `summary` (mesmo aparelho/tag), `invalid` ou `error` |
+| `verify` | `{action:"verify", t, last4, consent:true, consentVersion}` | `summary`, `invalid`, `confirm` com `error` (`invalid_phone`, `consent`, `locked`, `consent_outdated`, `phone_unavailable`) ou `error` |
+| `summary` | `{action:"summary"}` | `summary` (pelo cookie), `invalid`, `need_tag` ou `error` |
+| `logout` | `{action:"logout"}` | `need_tag` (apaga a sessão e o cookie) |
+
+Erros de transporte ou da API do gerenciador viram `state: "error"` e a tela “Não
+conseguimos carregar agora” com botão **Tentar de novo**. Nenhum token é gravado em log;
+`error_log`/`console.error` registram só o tipo de falha.
+
+## Segurança e privacidade
+
+- **Acesso:** token aleatório de 144 bits (impossível de adivinhar), confirmação de telefone,
+  bloqueio de 5 erros/15 min, sessão de 30 dias, logout.
+- **Sessão:** cookie aleatório de 32 bytes em hex, `HttpOnly`, `Secure` (em HTTPS),
+  `SameSite=Lax`, `Path=/acompanhamento/`. No PHP o id aponta para um arquivo em
+  `data/portal-sessions/` com o token e a validade; no staging Node as sessões ficam em
+  memória. Nenhum segredo no repositório (o repositório do site é público).
+- **API do gerenciador:** `app/api/acompanhamento/route.ts`; usa a chave de serviço só no
+  servidor; restrita ao perfil da clínica (`ACOMPANHAMENTO_PROFILE_ID` ou o padrão
+  `c3f8fad7-…`). Se a env `ACOMPANHAMENTO_SECRET` estiver definida na Vercel, a rota exige o
+  header `x-acompanhamento-key`; nesse caso defina a mesma env no servidor do site. Por
+  padrão não é necessária: o token + a confirmação + o bloqueio já protegem a rota.
+- **Headers:** `noindex, nofollow` (meta + `X-Robots-Tag`), `Cache-Control: no-store`,
+  `Referrer-Policy: no-referrer` nos arquivos do portal e na API do site; CSP da raiz
+  restringe scripts/estilos/conexões a `'self'`.
+- **LGPD:** o Aviso de Privacidade está em `privacidade.html` e a versão aceita é
+  `2026-12-17` (a mesma constante `CONSENT_VERSION` em `route.ts` e o valor enviado pelo
+  site via `identify`). Se o texto mudar, atualize a data no aviso e a constante nos dois
+  lados; o próximo acesso pede aceite novo.
+- **Retenção:** o aviso ainda descreve a guarda “conforme o termo de consentimento assinado
+  e obrigações legais”, porque o termo de LGPD da clínica ainda vai ser conferido/providenciado.
+  Quando o prazo for definido, atualize a seção 8 do Aviso de Privacidade (e a versão).
+
+## Configuração e deploy
+
+### Gerenciador (`~/Documents/repos/gerenciador`)
+
+1. Aplicar a migration `migrations/036_client_portal.sql` no SQL Editor do Supabase
+   (cria as colunas `portal_*` em `clients` e o índice único de `portal_token`).
+2. Publicar o gerenciador (`git push` para a Vercel ou deploy pelo CLI). Não é obrigatório
+   configurar envs: o perfil padrão é o da clínica. Opcionalmente:
+   - `ACOMPANHAMENTO_PROFILE_ID` — id do perfil da clínica (padrão `c3f8fad7-…`);
+   - `ACOMPANHAMENTO_SECRET` — se quiser exigir segredo compartilhado (defina o mesmo no site);
+   - `PORTAL_PUBLIC_URL` — base das URLs (padrão `https://dracarolinamartins.com`).
+3. Na aba **Acompanhamento** do cliente, tocar em **Gerar tag**, copiar a URL e gravar no
+   chip com o NFC Tools. **Revogar tag** desativa o acesso na hora; **Gerar nova tag**
+   substitui o código (o chip antigo deixa de abrir).
+
+### Site
+
+- Produção (PHP/LiteSpeed): o deploy é o fluxo padrão (`staging` → `main` → `git push origin main`).
+  Nada de configuração extra é necessário; a rota `/acompanhamento/api` está no `.htaccess`.
+- Staging (Node): `server.js` já atende `/acompanhamento/api`. As sessões do portal no
+  staging ficam em memória (reiniciar o app desloga o portal; o `/q` não é afetado).
+- Envs opcionais (site): `ACOMPANHAMENTO_API_URL`, `ACOMPANHAMENTO_SECRET`.
+
+### Publicar e conferir
+
+1. `git push` em `staging` e depois em `main` (Hostinger publica em ~1–2 min).
+2. Conferir:
+   - `/acompanhamento/` → 200, com `noindex` e `no-store`; sem tag mostra “Encoste sua tag”;
+   - `/acompanhamento/privacidade` → 200;
+   - `/acompanhamento/api` por GET → 405;
+   - `/acompanhamento/api` com `{"action":"session"}` → `{"state":"need_tag"}`;
+   - tag de teste (paciente de teste) no iPhone e no Android: confirmação → resumo → sair;
+   - no gerenciador, a paciente de teste passa a mostrar `portal_consent_at` e
+     `portal_last_access_at`.
+3. Só entregar tags depois de testar 1 chip em iPhone e 1 em Android.
+
+## Checklist do dia a dia da Dra.
+
+1. Abrir a paciente no gerenciador → aba **Acompanhamento** → **Gerar tag**.
+2. **Copiar URL** e gravar no chip NFC (NFC Tools → Write → Add a record → URL/URI → colar
+   → Write → encostar o chip). Conferir em Read.
+3. Entregar o chaveiro e explicar: “é só encostar o celular que abre o seu acompanhamento;
+   na primeira vez ele pede os 4 últimos dígitos do seu telefone”.
+4. Perdeu o chaveiro? Gerar nova tag e entregar outro chip (o antigo para de abrir).
+5. A paciente mudou de número? Atualize o telefone em Informações; o próximo acesso
+   (após a sessão expirar ou em outro aparelho) usará os novos 4 dígitos.
+
+## Pendências e próximos passos
+
+- [ ] Revisar e marcar `"revisado": true` nos guias (`acompanhamento/guias.json`), em
+      especial PEIM, prazos e contraindicações.
+- [ ] Aplicar a migration `036_client_portal.sql` no Supabase.
+- [ ] Publicar o gerenciador com a API e a aba Acompanhamento.
+- [ ] Localizar/revisar o termo de LGPD da clínica e fechar a cláusula de retenção do
+      Aviso de Privacidade (e a versão do consentimento, se mudar).
+- [ ] Testar uma tag real em iPhone e Android antes do lote.

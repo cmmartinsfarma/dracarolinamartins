@@ -26,6 +26,9 @@ DirectoryIndex index.html
   # Medição do tutorial (PHP): /api/track -> api/track.php
   RewriteRule ^api/track/?$ api/track.php [L]
 
+  # Portal do paciente (PHP): /acompanhamento/api -> api/acompanhamento.php
+  RewriteRule ^acompanhamento/api/?$ api/acompanhamento.php [L]
+
   # URL sem extensão (.html implícito), igual ao servidor Node e ao cleanUrls.
   # Ex.: /q/como-usar -> /q/como-usar.html
   RewriteCond %{REQUEST_FILENAME} !-f

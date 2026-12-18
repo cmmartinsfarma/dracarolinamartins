@@ -16,6 +16,8 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 | `/laser-sjb/` | Landing page do Laser Day (São Joaquim da Barra) |
 | `/q/` | Presente do Quebra-Nozes 2026 (gate por data/cookie — ver `q/README.md`) |
 | `/q/como-usar` | Tutorial do chaveiro NFC (fora do gate) |
+| `/acompanhamento/` | Portal privado da paciente por tag NFC (ver `acompanhamento/README.md`) |
+| `/acompanhamento/privacidade` | Aviso de Privacidade do acompanhamento |
 | `/painel/` | Leitura da medição anônima, protegida por senha (ver `painel/README.md`) |
 | `/api/track` | Endpoint anônimo de eventos do tutorial |
 
@@ -27,8 +29,9 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 ├── procedimentos/                        # páginas das frentes de atendimento
 ├── linktree/                             # página de links (/linktree/)
 ├── q/                                    # presente do Quebra-Nozes 2026 (/q/)
+├── acompanhamento/                       # portal do paciente por tag NFC (/acompanhamento/)
 ├── painel/                               # painel de leitura da medição (/painel/)
-├── api/, lib/                            # endpoints e biblioteca PHP (bloqueados via web)
+├── api/, lib/                            # endpoints e biblioteca PHP (lib/ bloqueada via web)
 ├── server.js                             # servidor Node (staging/Hostinger) + build dos configs
 ├── .htaccess                             # regras de produção (Apache/LiteSpeed + PHP 8.3)
 ├── vercel.json                           # redirect do domínio antigo *.vercel.app
@@ -54,6 +57,8 @@ Variáveis de ambiente opcionais:
 - `QN_ACTIVATION_END` — fim da janela do presente (padrão `2026-12-19T23:59:59-03:00`)
 - `QN_PREVIEW_KEY` — libera `?preview_state=locked|active&key=...` e `/__q-status`
 - `QN_DATA_DIR` — pasta do log de eventos (padrão `./data`)
+- `ACOMPANHAMENTO_API_URL` — API do portal no gerenciador (padrão `https://gerenciadoria.vercel.app/api/acompanhamento`)
+- `ACOMPANHAMENTO_SECRET` — segredo compartilhado opcional com o gerenciador (precisa existir nos dois lados)
 - `PORT`, `HOST`, `SITE_ROOT`
 
 ## Deploy

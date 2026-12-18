@@ -24,6 +24,8 @@
  *                        padrão: 2026-12-19T23:59:59-03:00
  *   QN_PREVIEW_KEY       chave para testar ?preview_state=locked|active&key=...
  *   QN_DATA_DIR          pasta do log de eventos (padrão: ./data)
+ *   ACOMPANHAMENTO_API_URL       API do portal no gerenciador
+ *   ACOMPANHAMENTO_SECRET        segredo compartilhado opcional com o gerenciador
  *   SHEET_ID             id da planilha do linktree (gera config.js)
  *   SHEET_LINKS/SHEET_CONFIG/RANGE_LINKS/RANGE_CONFIG   opcionais
  *   SITE_ROOT            docroot alternativo (padrão: a própria pasta do server)
@@ -52,6 +54,17 @@ const PREVIEW_KEY = process.env.QN_PREVIEW_KEY || '';
 
 const COOKIE_NAME = 'qn2026_activated';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 60; // 60 dias
+
+// Portal do paciente (/acompanhamento) — mesmo contrato de lib/portal.php.
+const PORTAL_API_URL =
+  process.env.ACOMPANHAMENTO_API_URL || 'https://gerenciadoria.vercel.app/api/acompanhamento';
+const PORTAL_API_SECRET = process.env.ACOMPANHAMENTO_SECRET || '';
+const PORTAL_COOKIE_NAME = 'qn_acompanhamento';
+const PORTAL_COOKIE_PATH = '/acompanhamento/';
+const PORTAL_COOKIE_TTL = 60 * 60 * 24 * 30; // 30 dias
+const PORTAL_TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
+// Sessões do portal no staging Node (em memória; no PHP ficam em data/portal-sessions).
+const portalSessions = new Map();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -429,6 +442,8 @@ function contentTypeFor(file) {
 }
 
 function cacheControlFor(file, type) {
+  const rel = path.relative(DOCROOT, file).replace(/\\/g, '/');
+  if (rel.startsWith('acompanhamento/')) return 'no-store, max-age=0';
   const name = path.basename(file).toLowerCase();
   if (name === 'sw.js') return 'no-cache, no-store, must-revalidate';
   if (type.startsWith('text/html')) return 'no-cache';
@@ -483,12 +498,17 @@ async function serveStatic(req, res, rel) {
 
   const type = contentTypeFor(full);
   const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  const relNormalized = path.relative(DOCROOT, full).replace(/\\/g, '/');
   const headers = {
     'Content-Type': type,
     'Cache-Control': cacheControlFor(full, type),
     ETag: etag,
     'Last-Modified': stat.mtime.toUTCString(),
   };
+  if (relNormalized.startsWith('acompanhamento/')) {
+    headers['X-Robots-Tag'] = 'noindex, nofollow';
+    headers['Referrer-Policy'] = 'no-referrer';
+  }
 
   if (req.headers['if-none-match'] === etag) {
     res.writeHead(304, headers);
@@ -636,6 +656,225 @@ async function trackEvent(req, res) {
 }
 
 /* ============================================================
+   Portal do paciente (/acompanhamento) — espelho Node de lib/portal.php
+   ============================================================ */
+
+function portalSessionId(req) {
+  const cookies = parseCookies(req.headers.cookie);
+  const sid = cookies[PORTAL_COOKIE_NAME];
+  return typeof sid === 'string' && /^[a-f0-9]{64}$/.test(sid) ? sid : null;
+}
+
+function portalSessionToken(req) {
+  const sid = portalSessionId(req);
+  if (!sid) return null;
+  const entry = portalSessions.get(sid);
+  if (!entry) return null;
+  if (entry.exp <= Date.now()) {
+    portalSessions.delete(sid);
+    return null;
+  }
+  return entry.t;
+}
+
+function portalCreateSession(token) {
+  const sid = crypto.randomBytes(32).toString('hex');
+  portalSessions.set(sid, { t: token, exp: Date.now() + PORTAL_COOKIE_TTL * 1000 });
+  return sid;
+}
+
+function portalCookieHeader(req, value, maxAge) {
+  const parts = [
+    `${PORTAL_COOKIE_NAME}=${value}`,
+    `Max-Age=${maxAge}`,
+    `Path=${PORTAL_COOKIE_PATH}`,
+    'HttpOnly',
+    'SameSite=Lax',
+  ];
+  if (maxAge <= 0) parts.push('Expires=Thu, 01 Jan 1970 00:00:00 GMT');
+  if (isSecureRequest(req)) parts.push('Secure');
+  return parts.join('; ');
+}
+
+async function portalCall(action, payload) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const headers = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    };
+    if (PORTAL_API_SECRET) headers['X-Acompanhamento-Key'] = PORTAL_API_SECRET;
+    const response = await fetch(PORTAL_API_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ action, ...payload }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    let data = null;
+    try {
+      data = await response.json();
+    } catch (_) {
+      data = null;
+    }
+    return {
+      ok: Boolean(data && data.ok === true),
+      status: response.status,
+      data,
+      error: data && typeof data.error === 'string' ? data.error : '',
+    };
+  } catch (error) {
+    console.error('[acompanhamento] API indisponível:', error.message);
+    return { ok: false, status: 0, data: null, error: 'upstream' };
+  }
+}
+
+function sendPortal(res, status, body, extraHeaders) {
+  const payload = Buffer.from(JSON.stringify(body), 'utf8');
+  send(
+    res,
+    status,
+    {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, max-age=0',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Length': payload.length,
+      ...(extraHeaders || {}),
+    },
+    payload,
+    'POST'
+  );
+}
+
+async function portalEmitSummary(req, res, sessionToken, extraHeaders) {
+  if (!sessionToken) return sendPortal(res, 200, { state: 'need_tag' }, extraHeaders);
+  const result = await portalCall('summary', { token: sessionToken });
+  if (result.ok && result.data && result.data.summary) {
+    return sendPortal(res, 200, { state: 'summary', summary: result.data.summary }, extraHeaders);
+  }
+  if (result.status === 404 || result.error === 'invalid' || result.error === 'unauthorized') {
+    const sid = portalSessionId(req);
+    if (sid) portalSessions.delete(sid);
+    const headers = {
+      ...(extraHeaders || {}),
+      'Set-Cookie': portalCookieHeader(req, '', 0),
+    };
+    return sendPortal(res, 200, { state: 'invalid' }, headers);
+  }
+  return sendPortal(res, 200, { state: 'error', error: 'upstream' }, extraHeaders);
+}
+
+async function portalHandleApi(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return sendPortal(res, 405, { state: 'error', error: 'method_not_allowed' });
+  }
+
+  let raw;
+  try {
+    raw = await readBody(req, 8192);
+  } catch (error) {
+    return sendPortal(res, error.statusCode || 400, { state: 'error', error: 'bad_request' });
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(raw);
+  } catch (_) {
+    return sendPortal(res, 400, { state: 'error', error: 'bad_request' });
+  }
+  if (!payload || typeof payload !== 'object') {
+    return sendPortal(res, 400, { state: 'error', error: 'bad_request' });
+  }
+
+  const sessionToken = portalSessionToken(req);
+  const action = typeof payload.action === 'string' ? payload.action : '';
+  const token = typeof payload.t === 'string' && PORTAL_TOKEN_RE.test(payload.t) ? payload.t : null;
+
+  if (action === 'session') return portalEmitSummary(req, res, sessionToken);
+
+  if (action === 'identify') {
+    if (!token) return sendPortal(res, 200, { state: 'invalid' });
+    if (sessionToken && safeEqual(sessionToken, token)) {
+      return portalEmitSummary(req, res, sessionToken);
+    }
+    const result = await portalCall('identify', { token });
+    if (!result.ok) return sendPortal(res, 200, { state: 'error', error: 'upstream' });
+    if (result.data && result.data.status === 'confirm') {
+      return sendPortal(res, 200, {
+        state: 'confirm',
+        consentVersion:
+          typeof result.data.consentVersion === 'string' ? result.data.consentVersion : '',
+      });
+    }
+    return sendPortal(res, 200, { state: 'invalid' });
+  }
+
+  if (action === 'verify') {
+    if (!token) return sendPortal(res, 200, { state: 'invalid' });
+    const last4 = String(payload.last4 || '').replace(/\D/g, '');
+    if (last4.length !== 4) {
+      return sendPortal(res, 200, { state: 'confirm', error: 'invalid_phone' });
+    }
+    if (payload.consent !== true) {
+      return sendPortal(res, 200, { state: 'confirm', error: 'consent' });
+    }
+    const version = typeof payload.consentVersion === 'string' ? payload.consentVersion.slice(0, 40) : '';
+    const result = await portalCall('verify', {
+      token,
+      phoneLast4: last4,
+      consent: true,
+      consentVersion: version,
+    });
+    if (result.ok && result.data && result.data.summary) {
+      const sid = portalCreateSession(token);
+      const cookie = portalCookieHeader(req, sid, PORTAL_COOKIE_TTL);
+      return sendPortal(
+        res,
+        200,
+        { state: 'summary', summary: result.data.summary },
+        { 'Set-Cookie': cookie }
+      );
+    }
+    if (result.error === 'invalid') return sendPortal(res, 200, { state: 'invalid' });
+    if (result.error === 'invalid_phone') {
+      return sendPortal(res, 200, { state: 'confirm', error: 'invalid_phone' });
+    }
+    if (result.error === 'locked') {
+      const retryAfterSeconds =
+        result.data && Number.isInteger(result.data.retryAfterSeconds)
+          ? result.data.retryAfterSeconds
+          : 900;
+      return sendPortal(res, 200, { state: 'confirm', error: 'locked', retryAfterSeconds });
+    }
+    if (result.error === 'consent_outdated' || result.error === 'consent_required') {
+      return sendPortal(res, 200, { state: 'confirm', error: 'consent_outdated' });
+    }
+    if (result.error === 'phone_unavailable') {
+      return sendPortal(res, 200, { state: 'confirm', error: 'phone_unavailable' });
+    }
+    return sendPortal(res, 200, { state: 'error', error: 'upstream' });
+  }
+
+  if (action === 'summary') return portalEmitSummary(req, res, sessionToken);
+
+  if (action === 'logout') {
+    const sid = portalSessionId(req);
+    if (sid) portalSessions.delete(sid);
+    return sendPortal(
+      res,
+      200,
+      { state: 'need_tag' },
+      { 'Set-Cookie': portalCookieHeader(req, '', 0) }
+    );
+  }
+
+  return sendPortal(res, 400, { state: 'error', error: 'bad_action' });
+}
+
+/* ============================================================
    Roteador
    ============================================================ */
 
@@ -651,6 +890,9 @@ async function handle(req, res) {
   const rawPath = String(req.url || '').split('?')[0];
   if (rawPath === '/api/track' || rawPath === '/api/track/') {
     return trackEvent(req, res);
+  }
+  if (rawPath === '/acompanhamento/api' || rawPath === '/acompanhamento/api/') {
+    return portalHandleApi(req, res);
   }
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
