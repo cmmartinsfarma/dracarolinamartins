@@ -152,6 +152,41 @@ conseguimos carregar agora” com botão **Tentar de novo**. Nenhum token é gra
   e obrigações legais”, porque o termo de LGPD da clínica ainda vai ser conferido/providenciado.
   Quando o prazo for definido, atualize a seção 8 do Aviso de Privacidade (e a versão).
 
+### Rascunho de termo de consentimento (LGPD)
+
+A clínica ainda vai localizar/revisar o termo de LGPD que usa. O aceite digital no primeiro
+acesso já registra consentimento (data, hora e versão do aviso), mas se quiser um termo em
+papel para a Dra. arquivar com o prontuário, este é um rascunho para revisão jurídica:
+
+> **Termo de consentimento — Acompanhamento pós-atendimento**
+>
+> Eu, ______________________________________, declaro que sou paciente da Dra. Carolina Martins
+> (farmacêutica esteta, CRF 125.459) e que recebi e compreendi o Aviso de Privacidade do
+> acompanhamento pós-atendimento.
+>
+> Autorizo o tratamento dos meus dados pessoais e de saúde (primeiro nome, procedimentos,
+> datas de sessões, próximas datas e orientações de cuidado) para a finalidade exclusiva de
+> acompanhar o meu tratamento pelo endereço `dracarolinamartins.com/acompanhamento/`, acessado
+> por tag NFC entregue pela clínica.
+>
+> Estou ciente de que:
+> 1. meus dados ficam no sistema de gestão da clínica, que é a fonte das informações exibidas;
+> 2. o acesso exige confirmação dos 4 últimos dígitos do meu telefone no primeiro acesso de
+>    cada aparelho e fica autorizado por 30 dias, podendo ser encerrado por mim ou pela clínica;
+> 3. posso solicitar a qualquer momento o acesso, a correção, a eliminação dos meus dados ou a
+>    revogação deste consentimento pelo WhatsApp (16) 99213-3717;
+> 4. os dados ficam guardados pelo prazo de **[PREENCHER — conforme o termo de LGPD e as
+>    obrigações legais aplicáveis]**, contados do meu último atendimento.
+>
+> Local e data: ____________________, ____ / ____ / ______.
+>
+> Assinatura da paciente: ______________________________________
+>
+> Assinatura da responsável: Dra. Carolina Martins — CRF 125.459
+
+*Revisar com advogado antes de usar: a cláusula de retenção (item 4) e eventual prazo legal
+de guarda de prontuário precisam ser confirmados pela Dra. Carolina.*
+
 ## Configuração e deploy
 
 ### Gerenciador (`~/Documents/repos/gerenciador`)
