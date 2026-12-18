@@ -794,21 +794,29 @@ async function portalHandleApi(req, res) {
   const token = typeof payload.t === 'string' && PORTAL_TOKEN_RE.test(payload.t) ? payload.t : null;
 
   if (action === 'guides') {
-    try {
-      const rawGuides = await fsp.readFile(path.join(DOCROOT, 'lib', 'guias.json'), 'utf8');
-      const data = JSON.parse(rawGuides);
-      const hostOnly = String(req.headers.host || '').split(':')[0].toLowerCase();
-      const localRequest =
-        hostOnly === 'localhost' || hostOnly === '127.0.0.1' || hostOnly === '[::1]' || hostOnly === '::1';
-      const allowDrafts = payload.preview === true && localRequest;
-      const guias = (Array.isArray(data.guias) ? data.guias : []).filter(
-        (guide) => guide && (guide.revisado === true || allowDrafts)
-      );
-      return sendPortal(res, 200, { guias });
-    } catch (error) {
-      console.error('[acompanhamento] guias indisponíveis:', error.message);
-      return sendPortal(res, 200, { guias: [] });
+    const hostOnly = String(req.headers.host || '').split(':')[0].toLowerCase();
+    const localRequest =
+      hostOnly === 'localhost' || hostOnly === '127.0.0.1' || hostOnly === '[::1]' || hostOnly === '::1';
+
+    // Prévia local de rascunhos (nunca em produção/staging): lê lib/guias.json.
+    if (payload.preview === true && localRequest) {
+      try {
+        const rawGuides = await fsp.readFile(path.join(DOCROOT, 'lib', 'guias.json'), 'utf8');
+        const data = JSON.parse(rawGuides);
+        return sendPortal(res, 200, { guias: Array.isArray(data.guias) ? data.guias : [] });
+      } catch (error) {
+        console.error('[acompanhamento] guias locais indisponíveis:', error.message);
+        return sendPortal(res, 200, { guias: [] });
+      }
     }
+
+    // Em produção o gerenciador é a fonte de verdade (care_guides); ele só
+    // devolve guias com revisado = true do perfil da clínica.
+    const result = await portalCall('guides', {});
+    if (result.ok && result.data && Array.isArray(result.data.guias)) {
+      return sendPortal(res, 200, { guias: result.data.guias });
+    }
+    return sendPortal(res, 200, { guias: [] });
   }
 
   if (action === 'session') return portalEmitSummary(req, res, sessionToken);

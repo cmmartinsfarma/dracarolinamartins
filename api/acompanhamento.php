@@ -42,17 +42,16 @@ $action = is_string($payload['action'] ?? null) ? $payload['action'] : '';
 
 switch ($action) {
     case 'guides':
-        // O JSON bruto fica em lib/ (bloqueado na web). Em produção só saem
-        // os guias marcados com "revisado": true; rascunhos apenas localmente.
-        $rawGuias = @file_get_contents(__DIR__ . '/../lib/guias.json');
-        $dataGuias = is_string($rawGuias) ? json_decode($rawGuias, true) : null;
-        $guias = [];
-        foreach (is_array($dataGuias['guias'] ?? null) ? $dataGuias['guias'] : [] as $guia) {
-            if (is_array($guia) && ($guia['revisado'] ?? false) === true) {
-                $guias[] = $guia;
-            }
+        // O gerenciador é a fonte de verdade (care_guides): a ação dele só
+        // devolve guias publicados (revisado = true) do perfil da clínica.
+        $res = portal_api('guides', []);
+        if ($res['ok'] && is_array($res['data']['guias'] ?? null)) {
+            portal_respond(['guias' => array_values($res['data']['guias'])]);
         }
-        portal_respond(['guias' => $guias]);
+        if ($res['status'] === 401) {
+            error_log('[acompanhamento] segredo da API recusado pelo gerenciador (guides)');
+        }
+        portal_respond(['guias' => []]);
         break;
 
     case 'session':

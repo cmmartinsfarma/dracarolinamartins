@@ -72,31 +72,33 @@ Só o necessário para a tela:
 anotações clínicas, áreas, fototipo, ponteira, fluência, valores, formas de pagamento,
 respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 
-## Cuidados pós-atendimento (`guias.json`)
+## Cuidados pós-atendimento (guias no gerenciador)
 
-- Os guias ficam em `lib/guias.json` (bloqueado na web), um só arquivo versionado para todos
-  os procedimentos. A página os obtém pela ação `guides` de `/acompanhamento/api`, que em
-  produção devolve **somente** os guias com `"revisado": true` — o JSON bruto nunca é público
-  (nem por acesso direto à URL).
-- Cada guia tem `slug`, `titulo`, `aliases` (nomes como aparecem no gerenciador), `revisado`,
-  `revisadoEm`, `resumo`, `fases` (`deHoras`/`ateHoras`, `fazer`, `evitar`),
-  `contraindicacoes`, `sinaisDeAlerta` e `retorno`.
-- **Importante:** todos os guias estão com `"revisado": false`. O site em produção
-  **só exibe guias com `"revisado": true`**. Enquanto o guia do procedimento não estiver
-  revisado pela Dra. Carolina, a paciente vê apenas o card do último atendimento com o aviso
-  de que as orientações estão em revisão e o botão de WhatsApp.
-- Depois que a Dra. revisar um guia, troque `"revisado": true` e preencha `"revisadoEm"`
-  (`AAAA-MM-DD`). A página passa a mostrar o nome dela e a data de revisão no rodapé do guia.
+- **Fonte de verdade:** o gerenciador (`care_guides`, migration `037_care_guides.sql`). A
+  Dra. Carolina revisa e publica cada guia no dashboard em **Atendimento → Guias de
+  cuidados** (`https://gerenciadoria.vercel.app/dashboard/guides`).
+- O site consome a ação `guides` de `/acompanhamento/api`, que chama
+  `POST /api/acompanhamento` (`{"action":"guides"}`) no gerenciador. A API do gerenciador
+  devolve **somente** guias com `revisado = true` do perfil da clínica; o site não guarda
+  nem edita conteúdo clínico.
+- Cada guia no formato público tem `slug`, `titulo`, `aliases` (nomes como aparecem no
+  gerenciador), `revisado`, `revisadoEm`, `resumo`, `fases` (`id`, `rotulo`,
+  `deHoras`/`ateHoras`, `fazer`, `evitar`), `contraindicacoes`, `sinaisDeAlerta` e `retorno`.
+- Enquanto o guia do procedimento não estiver publicado no gerenciador, a paciente vê apenas
+  o card do último atendimento com o aviso de que as orientações estão em revisão e o botão
+  de WhatsApp. Ao publicar, aparecem o nome da Dra. e a data de revisão no rodapé do guia.
 - A fase exibida em “Cuidados de hoje” é calculada pelas horas desde a última sessão
   concluída (`done_at`), comparando com `deHoras`/`ateHoras` do guia do serviço realizado.
   O checklist de “Faça agora” fica salvo só no aparelho (`localStorage`), por guia/data/fase.
-- **Pré-visualizar rascunhos localmente:** rode o servidor Node e abra
-  `http://127.0.0.1:4173/acompanhamento/?preview=guias#t=<CODIGO>`. O parâmetro só tem efeito
-  em `localhost`/`127.0.0.1`; em produção é ignorado. Rascunhos aparecem com o selo
-  “Rascunho” e o aviso de pré-visualização local.
-- Os rascunhos foram elaborados a partir dos TCLEs já existentes no gerenciador. Pendências
-  de revisão: confirmar o significado/orientações do **PEIM**, prazos de retorno e
-  contraindicações específicas de cada procedimento.
+- `lib/guias.json` (bloqueado na web) guarda os 16 rascunhos originais **apenas para
+  pré-visualização local**. No Node local, `?preview=guias` em `localhost`/`127.0.0.1` faz a
+  ação `guides` ler esse arquivo e mostrar todos os rascunhos com o selo “Rascunho”; em
+  produção/staging o parâmetro é ignorado e só o gerenciador é consultado.
+  Exemplo: `http://127.0.0.1:4173/acompanhamento/?preview=guias#t=<CODIGO>`.
+- Guias publicados hoje: `laser` (“Laser Day e epilação a laser”). Os demais seguem como
+  rascunho no gerenciador, aguardando revisão da Dra.
+- Pendências de revisão no gerenciador: confirmar o significado/orientações do **PEIM**,
+  prazos de retorno e contraindicações específicas de cada procedimento.
 
 ## Arquivos
 
@@ -105,7 +107,7 @@ respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 | `acompanhamento/index.html` | Casca estática da página (sem dados clínicos) |
 | `acompanhamento/app.css` | Visual institucional (papel, oxblood, Cormorant + Manrope) |
 | `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, `.ics` e checklist |
-| `lib/guias.json` | Conteúdo clínico único, versionado e revisável (bloqueado na web; servido só revisado) |
+| `lib/guias.json` | Rascunhos locais dos guias para pré-visualização (`?preview=guias` em localhost); em produção a fonte é o gerenciador |
 | `acompanhamento/privacidade.html` | Aviso de Privacidade (público, `noindex`) |
 | `acompanhamento/.htaccess` | `noindex`, `no-store`, `Referrer-Policy: no-referrer` |
 | `api/acompanhamento.php` | Porta de entrada POST (identify/verify/session/summary/logout) |
@@ -126,7 +128,7 @@ Respostas são sempre JSON com `state`:
 | `verify` | `{action:"verify", t, last4, consent:true, consentVersion}` | `summary`, `invalid`, `confirm` com `error` (`invalid_phone`, `consent`, `locked`, `consent_outdated`, `phone_unavailable`) ou `error` |
 | `summary` | `{action:"summary"}` | `summary` (pelo cookie), `invalid`, `need_tag` ou `error` |
 | `logout` | `{action:"logout"}` | `need_tag` (apaga a sessão e o cookie) |
-| `guides` | `{action:"guides", preview?:true}` | `{guias:[...]}` só com guias `revisado: true`; `preview` só vale em localhost no Node |
+| `guides` | `{action:"guides", preview?:true}` | `{guias:[...]}` com os guias publicados (`revisado: true`) vindos do gerenciador; `preview` só vale em localhost no Node e lê `lib/guias.json` |
 
 Erros de transporte ou da API do gerenciador viram `state: "error"` e a tela “Não
 conseguimos carregar agora” com botão **Tentar de novo**. Nenhum token é gravado em log;
@@ -240,10 +242,10 @@ de guarda de prontuário precisam ser confirmados pela Dra. Carolina.*
 
 ## Pendências e próximos passos
 
-- [ ] Revisar e marcar `"revisado": true` nos guias (`lib/guias.json`), em
-      especial PEIM, prazos e contraindicações.
-- [ ] Aplicar a migration `036_client_portal.sql` no Supabase.
-- [ ] Publicar o gerenciador com a API e a aba Acompanhamento.
+- [x] Aplicar a migration `036_client_portal.sql` no Supabase e publicar o gerenciador.
+- [x] Integrar os guias do gerenciador (`care_guides`) ao site pela ação `guides`.
+- [ ] Revisar e publicar os guias no gerenciador (`/dashboard/guides`) — só o `laser` está
+      publicado; PEIM, prazos e contraindicações ainda precisam da revisão da Dra.
 - [ ] Localizar/revisar o termo de LGPD da clínica e fechar a cláusula de retenção do
       Aviso de Privacidade (e a versão do consentimento, se mudar).
 - [ ] Testar uma tag real em iPhone e Android antes do lote.
