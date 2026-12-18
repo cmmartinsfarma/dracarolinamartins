@@ -74,7 +74,10 @@ respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 
 ## Cuidados pós-atendimento (`guias.json`)
 
-- Os guias ficam em `guias.json`, um só arquivo versionado para todos os procedimentos.
+- Os guias ficam em `lib/guias.json` (bloqueado na web), um só arquivo versionado para todos
+  os procedimentos. A página os obtém pela ação `guides` de `/acompanhamento/api`, que em
+  produção devolve **somente** os guias com `"revisado": true` — o JSON bruto nunca é público
+  (nem por acesso direto à URL).
 - Cada guia tem `slug`, `titulo`, `aliases` (nomes como aparecem no gerenciador), `revisado`,
   `revisadoEm`, `resumo`, `fases` (`deHoras`/`ateHoras`, `fazer`, `evitar`),
   `contraindicacoes`, `sinaisDeAlerta` e `retorno`.
@@ -102,7 +105,7 @@ respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 | `acompanhamento/index.html` | Casca estática da página (sem dados clínicos) |
 | `acompanhamento/app.css` | Visual institucional (papel, oxblood, Cormorant + Manrope) |
 | `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, `.ics` e checklist |
-| `acompanhamento/guias.json` | Conteúdo clínico único, versionado e revisável |
+| `lib/guias.json` | Conteúdo clínico único, versionado e revisável (bloqueado na web; servido só revisado) |
 | `acompanhamento/privacidade.html` | Aviso de Privacidade (público, `noindex`) |
 | `acompanhamento/.htaccess` | `noindex`, `no-store`, `Referrer-Policy: no-referrer` |
 | `api/acompanhamento.php` | Porta de entrada POST (identify/verify/session/summary/logout) |
@@ -123,6 +126,7 @@ Respostas são sempre JSON com `state`:
 | `verify` | `{action:"verify", t, last4, consent:true, consentVersion}` | `summary`, `invalid`, `confirm` com `error` (`invalid_phone`, `consent`, `locked`, `consent_outdated`, `phone_unavailable`) ou `error` |
 | `summary` | `{action:"summary"}` | `summary` (pelo cookie), `invalid`, `need_tag` ou `error` |
 | `logout` | `{action:"logout"}` | `need_tag` (apaga a sessão e o cookie) |
+| `guides` | `{action:"guides", preview?:true}` | `{guias:[...]}` só com guias `revisado: true`; `preview` só vale em localhost no Node |
 
 Erros de transporte ou da API do gerenciador viram `state: "error"` e a tela “Não
 conseguimos carregar agora” com botão **Tentar de novo**. Nenhum token é gravado em log;
@@ -236,7 +240,7 @@ de guarda de prontuário precisam ser confirmados pela Dra. Carolina.*
 
 ## Pendências e próximos passos
 
-- [ ] Revisar e marcar `"revisado": true` nos guias (`acompanhamento/guias.json`), em
+- [ ] Revisar e marcar `"revisado": true` nos guias (`lib/guias.json`), em
       especial PEIM, prazos e contraindicações.
 - [ ] Aplicar a migration `036_client_portal.sql` no Supabase.
 - [ ] Publicar o gerenciador com a API e a aba Acompanhamento.

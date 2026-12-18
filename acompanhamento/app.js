@@ -145,9 +145,8 @@
   async function loadGuides() {
     if (GuideStore.loaded) return;
     try {
-      const res = await fetch('./guias.json?v=1', { cache: 'no-cache', credentials: 'same-origin' });
-      if (!res.ok) throw new Error('guias');
-      const data = await res.json();
+      // A API devolve só guias revisados; rascunhos só em pré-visualização local.
+      const data = await api('guides', { preview: PREVIEW_DRAFTS });
       const list = Array.isArray(data.guias) ? data.guias : [];
       GuideStore.list = list;
       GuideStore.alias = new Map();

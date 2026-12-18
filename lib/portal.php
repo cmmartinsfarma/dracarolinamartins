@@ -5,9 +5,9 @@ declare(strict_types=1);
  * Portal do paciente (/acompanhamento).
  *
  * O site NÃO armazena dados clínicos: apenas repassa o token da tag ao
- * gerenciador (API autenticada por segredo compartilhado) e devolve o resumo
- * mínimo. A sessão é um cookie assinado (HMAC-SHA256), HttpOnly, restrito a
- * /acompanhamento/, com validade de 30 dias.
+ * gerenciador e devolve o resumo mínimo. A sessão é de servidor: o cookie é
+ * um id aleatório HttpOnly, restrito a /acompanhamento/, válido por 30 dias;
+ * o token fica em data/portal-sessions/ (fora do Git e bloqueado na web).
  *
  * Este arquivo fica em lib/ (bloqueado pelo .htaccess e pelo server.js).
  */

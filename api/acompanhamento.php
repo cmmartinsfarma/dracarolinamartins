@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * POST /acompanhamento/api — porta de entrada do portal do paciente.
  *
- * Ações: session | identify | verify | summary | logout
+ * Ações: session | identify | verify | summary | logout | guides
  * O token da tag nunca é gravado em log. A API do gerenciador é a única fonte
  * de dados; este endpoint só valida a sessão e repassa o resumo mínimo.
  */
@@ -41,6 +41,20 @@ if (!is_array($payload)) {
 $action = is_string($payload['action'] ?? null) ? $payload['action'] : '';
 
 switch ($action) {
+    case 'guides':
+        // O JSON bruto fica em lib/ (bloqueado na web). Em produção só saem
+        // os guias marcados com "revisado": true; rascunhos apenas localmente.
+        $rawGuias = @file_get_contents(__DIR__ . '/../lib/guias.json');
+        $dataGuias = is_string($rawGuias) ? json_decode($rawGuias, true) : null;
+        $guias = [];
+        foreach (is_array($dataGuias['guias'] ?? null) ? $dataGuias['guias'] : [] as $guia) {
+            if (is_array($guia) && ($guia['revisado'] ?? false) === true) {
+                $guias[] = $guia;
+            }
+        }
+        portal_respond(['guias' => $guias]);
+        break;
+
     case 'session':
         portal_emit_session_summary();
         break;
