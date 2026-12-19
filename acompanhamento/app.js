@@ -763,7 +763,9 @@
         alertBox(lastGuide.sinaisDeAlerta, 'Sinais de alerta'),
         el('p', {
           class: 'care__note',
-          text: 'Marque o que já fez — o checklist fica salvo só neste aparelho e some quando a fase muda.',
+          text: state.preview
+            ? 'Pré-visualização: o checklist não é salvo. Na página da paciente, marcar fica salvo só no aparelho dela e some quando a fase muda.'
+            : 'Marque o que já fez — o checklist fica salvo só neste aparelho e some quando a fase muda.',
         }),
       ]);
       section.appendChild(el('div', { class: 'care' }, [card]));
