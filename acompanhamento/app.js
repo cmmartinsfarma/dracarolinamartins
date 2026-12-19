@@ -397,7 +397,7 @@
       metaParts.push(item.kind === 'session' ? 'Sessão do seu tratamento' : 'Atendimento na clínica');
     }
 
-    const calendarUrl = googleCalendarUrl(item);
+    const calendar = googleCalendarTarget(item);
 
     return el('section', { class: 'next', 'aria-label': 'Próximo atendimento' }, [
       el('p', { class: 'next__label', text: 'Próximo atendimento' }),
@@ -405,12 +405,11 @@
       el('p', { class: 'next__title', text: item.title || 'Atendimento' }),
       el('p', { class: 'next__meta', text: metaParts.join(' · ') }),
       el('div', { class: 'actions' }, [
-        calendarUrl
+        calendar
           ? el('a', {
               class: 'btn btn--light',
-              href: calendarUrl,
-              target: '_blank',
-              rel: 'noopener',
+              href: calendar.href,
+              ...(calendar.newTab ? { target: '_blank', rel: 'noopener' } : {}),
               text: 'Abrir no Google Agenda',
             })
           : null,
@@ -862,27 +861,57 @@
     ]);
   }
 
-  /* ---------- Google Agenda (link direto) ---------- */
+  /* ---------- Google Agenda (link direto, tenta abrir o app no celular) ---------- */
 
   function gcalDate(date) {
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
 
-  function googleCalendarUrl(item) {
+  function googleCalendarQuery(item) {
     const start = parseDate(item.at);
     if (!start) return null;
     const duration = Math.max(5, Number(item.durationMinutes) || 60);
     const end = new Date(start.getTime() + duration * 60000);
     const title = `${item.title || 'Atendimento'}${Array.isArray(item.services) && item.services.length ? ` · ${item.services.join(', ')}` : ''}`;
     const params = new URLSearchParams({
-      action: 'TEMPLATE',
       text: title,
       dates: `${gcalDate(start)}/${gcalDate(end)}`,
       details: 'Dra. Carolina Martins · Acompanhamento',
       ctz: 'America/Sao_Paulo',
     });
     if (item.location) params.set('location', item.location);
-    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    return params.toString();
+  }
+
+  function googleCalendarTarget(item) {
+    const query = googleCalendarQuery(item);
+    if (!query) return null;
+
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+
+    const web = `https://calendar.google.com/calendar/render?action=TEMPLATE&${query}`;
+    const edit = `https://calendar.google.com/calendar/r/eventedit?${query}`;
+
+    if (isAndroid) {
+      // Chrome no Android: tenta abrir o Google Agenda pelo package do app;
+      // se o app não estiver instalado (ou não aceitar o link), abre a versão web.
+      const intent =
+        `intent://calendar.google.com/calendar/r/eventedit?${query}` +
+        `#Intent;scheme=https;package=com.google.android.calendar;` +
+        `S.browser_fallback_url=${encodeURIComponent(edit)};end`;
+      return { href: intent, newTab: false, web, edit };
+    }
+
+    if (isIOS) {
+      // iOS: link universal do formulário de evento; o app assume se estiver
+      // instalado e associado ao domínio, senão abre o editor no Safari.
+      return { href: edit, newTab: true, web, edit };
+    }
+
+    // Desktop: não existe app; abre o formulário no navegador.
+    return { href: web, newTab: true, web, edit };
   }
 
   /* ---------- events ---------- */
