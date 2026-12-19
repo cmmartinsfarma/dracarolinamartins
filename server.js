@@ -819,6 +819,24 @@ async function portalHandleApi(req, res) {
     return sendPortal(res, 200, { guias: [] });
   }
 
+  if (action === 'preview') {
+    const previewToken =
+      typeof payload.p === 'string' &&
+      payload.p.length <= 1024 &&
+      /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(payload.p)
+        ? payload.p
+        : null;
+    if (!previewToken) return sendPortal(res, 200, { state: 'preview_invalid' });
+    const result = await portalCall('preview', { token: previewToken });
+    if (result.ok && result.data && result.data.summary) {
+      return sendPortal(res, 200, { state: 'preview', summary: result.data.summary });
+    }
+    if (result.status === 404 || result.error === 'invalid_preview') {
+      return sendPortal(res, 200, { state: 'preview_invalid' });
+    }
+    return sendPortal(res, 200, { state: 'error', error: 'upstream' });
+  }
+
   if (action === 'session') return portalEmitSummary(req, res, sessionToken);
 
   if (action === 'identify') {

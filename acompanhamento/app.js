@@ -22,6 +22,7 @@
     confirm: $('view-confirm'),
     error: $('view-error'),
     summary: $('view-summary'),
+    previewInvalid: $('view-preview-invalid'),
   };
 
   const state = {
@@ -29,6 +30,8 @@
     consentVersion: '',
     summary: null,
     confirmActive: false,
+    preview: false,
+    previewToken: null,
   };
 
   const GuideStore = { list: [], alias: new Map(), loaded: false };
@@ -218,15 +221,20 @@
     if (main) main.dataset.state = name;
   }
 
-  function readHashToken() {
+  // Fragments aceitos:
+  //   #t=<token da tag>            → acesso normal da paciente
+  //   #preview=<token assinado>    → pré-visualização gerada no gerenciador (15 min)
+  function readHashRoute() {
     const raw = location.hash || '';
     if (!raw) return null;
-    const match = raw.match(/^#t=([^&]+)/);
-    if (!match) return null;
+    const preview = raw.match(/^#preview=([A-Za-z0-9_.-]+)/);
+    if (preview) return { kind: 'preview', value: preview[1] };
+    const tag = raw.match(/^#t=([^&]+)/);
+    if (!tag) return null;
     try {
-      return decodeURIComponent(match[1]);
+      return { kind: 'tag', value: decodeURIComponent(tag[1]) };
     } catch (_) {
-      return match[1];
+      return { kind: 'tag', value: tag[1] };
     }
   }
 
@@ -281,15 +289,36 @@
 
     switch (res.state) {
       case 'summary':
+        state.preview = false;
+        state.previewToken = null;
         state.summary = res.summary;
         state.token = null;
         state.confirmActive = false;
-        renderSummary(res.summary);
+        renderSummary(res.summary, { preview: false });
         showView('summary');
         window.scrollTo(0, 0);
         break;
 
+      case 'preview':
+        state.preview = true;
+        state.summary = res.summary;
+        state.token = null;
+        state.confirmActive = false;
+        renderSummary(res.summary, { preview: true });
+        showView('summary');
+        window.scrollTo(0, 0);
+        break;
+
+      case 'preview_invalid':
+        state.preview = false;
+        state.previewToken = null;
+        state.summary = null;
+        showView('previewInvalid');
+        break;
+
       case 'confirm':
+        state.preview = false;
+        state.previewToken = null;
         if (typeof res.consentVersion === 'string' && res.consentVersion) {
           state.consentVersion = res.consentVersion;
         }
@@ -315,12 +344,16 @@
 
       case 'invalid':
         state.token = null;
+        state.preview = false;
+        state.previewToken = null;
         state.confirmActive = false;
         showView('invalid');
         break;
 
       case 'need_tag':
         state.token = null;
+        state.preview = false;
+        state.previewToken = null;
         state.confirmActive = false;
         showView('need');
         break;
@@ -332,10 +365,13 @@
 
   /* ---------- summary rendering ---------- */
 
-  function renderSummary(summary) {
+  function renderSummary(summary, options) {
     const root = $('summary-root');
     if (!root) return;
     root.replaceChildren();
+
+    const preview = Boolean(options && options.preview);
+    state.preview = preview;
 
     if (!summary || typeof summary !== 'object') {
       append(root, el('p', { class: 'empty', text: 'Não encontramos dados do seu acompanhamento agora.' }));
@@ -346,6 +382,15 @@
     state.token = null;
 
     const firstName = cap(summary.patient && summary.patient.firstName ? summary.patient.firstName : 'Paciente');
+
+    if (preview) {
+      root.appendChild(
+        el('div', { class: 'preview-bar', role: 'status' }, [
+          el('strong', { text: 'Pré-visualização' }),
+          ' — é assim que a paciente vê o acompanhamento ao abrir a tag. Nada foi registrado (sem aceite, sem último acesso) e o checklist não fica salvo.',
+        ])
+      );
+    }
 
     root.appendChild(
       el('header', { class: 'summary__head' }, [
@@ -525,11 +570,13 @@
 
   function buildChecklist(items, storageKey) {
     let checked = [];
-    try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      if (Array.isArray(stored)) checked = stored.filter((n) => Number.isInteger(n));
-    } catch (_) {
-      checked = [];
+    if (!state.preview) {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (Array.isArray(stored)) checked = stored.filter((n) => Number.isInteger(n));
+      } catch (_) {
+        checked = [];
+      }
     }
 
     const list = el('ul', { class: 'checklist' });
@@ -537,6 +584,7 @@
       const id = `${storageKey}:${index}`.replace(/[^a-zA-Z0-9:_-]/g, '_');
       const input = el('input', { type: 'checkbox', id, checked: checked.includes(index) });
       input.addEventListener('change', () => {
+        if (state.preview) return; // pré-visualização não guarda checklist
         const set = new Set(checked);
         if (input.checked) set.add(index);
         else set.delete(index);
@@ -830,12 +878,14 @@
   }
 
   function renderClosing() {
-    const button = el('button', {
-      class: 'logout',
-      type: 'button',
-      text: 'Sair deste aparelho',
-      on: { click: logout },
-    });
+    const button = state.preview
+      ? null
+      : el('button', {
+          class: 'logout',
+          type: 'button',
+          text: 'Sair deste aparelho',
+          on: { click: logout },
+        });
     return el('section', { class: 'closing' }, [
       el('p', {
         class: 'disclaimer',
@@ -857,7 +907,7 @@
           text: 'Aviso de Privacidade',
         }),
       ]),
-      el('p', null, [button]),
+      button ? el('p', null, [button]) : null,
     ]);
   }
 
@@ -925,6 +975,8 @@
     state.token = null;
     state.summary = null;
     state.confirmActive = false;
+    state.preview = false;
+    state.previewToken = null;
     const root = $('summary-root');
     if (root) root.replaceChildren();
     showView('need');
@@ -932,16 +984,27 @@
   }
 
   async function boot() {
-    const hashToken = readHashToken();
-    stripHash();
+    const route = readHashRoute();
+    // Na tag da paciente o fragmento é apagado logo após a leitura. Na
+    // pré-visualização ele fica para permitir recarregar dentro dos 15 min.
+    if (route && route.kind === 'tag') stripHash();
     showView('loading');
     const guidesPromise = loadGuides();
     try {
       let res;
-      if (hashToken) {
-        state.token = hashToken;
-        res = await api('identify', { t: hashToken });
+      if (route && route.kind === 'preview') {
+        state.preview = true;
+        state.previewToken = route.value;
+        state.token = null;
+        res = await api('preview', { p: route.value });
+      } else if (route && route.kind === 'tag') {
+        state.preview = false;
+        state.previewToken = null;
+        state.token = route.value;
+        res = await api('identify', { t: route.value });
       } else {
+        state.preview = false;
+        state.previewToken = null;
         res = await api('session', {});
       }
       await guidesPromise;
@@ -956,24 +1019,38 @@
     showView('loading');
     try {
       await loadGuides();
-      const res = state.token ? await api('identify', { t: state.token }) : await api('session', {});
+      let res;
+      if (state.previewToken) res = await api('preview', { p: state.previewToken });
+      else if (state.token) res = await api('identify', { t: state.token });
+      else res = await api('session', {});
       handleState(res);
     } catch (_) {
       showView('error');
     }
   }
 
-  // Nova tag lida com a página já aberta (ex.: outra tag ou recarga no mesmo endereço).
+  // Nova tag ou pré-visualização com a página já aberta (hashchange).
   async function loadFromHash() {
-    const token = readHashToken();
-    if (!token) return;
-    stripHash();
-    state.token = token;
-    state.confirmActive = false;
+    const route = readHashRoute();
+    if (!route) return;
     showView('loading');
     try {
       await loadGuides();
-      const res = await api('identify', { t: token });
+      if (route.kind === 'preview') {
+        state.preview = true;
+        state.previewToken = route.value;
+        state.token = null;
+        state.confirmActive = false;
+        const res = await api('preview', { p: route.value });
+        handleState(res);
+        return;
+      }
+      stripHash();
+      state.preview = false;
+      state.previewToken = null;
+      state.token = route.value;
+      state.confirmActive = false;
+      const res = await api('identify', { t: route.value });
       handleState(res);
     } catch (_) {
       showView('error');

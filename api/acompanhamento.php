@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * POST /acompanhamento/api — porta de entrada do portal do paciente.
  *
- * Ações: session | identify | verify | summary | logout | guides
+ * Ações: session | identify | verify | summary | logout | guides | preview
  * O token da tag nunca é gravado em log. A API do gerenciador é a única fonte
  * de dados; este endpoint só valida a sessão e repassa o resumo mínimo.
  */
@@ -52,6 +52,31 @@ switch ($action) {
             error_log('[acompanhamento] segredo da API recusado pelo gerenciador (guides)');
         }
         portal_respond(['guias' => []]);
+        break;
+
+    case 'preview':
+        // Pré-visualização gerada no dashboard autenticado do gerenciador:
+        // token HMAC de 15 min repassado à API (action preview). Não cria
+        // sessão, não grava aceite nem último acesso.
+        $previewToken = $payload['p'] ?? null;
+        if (
+            !is_string($previewToken) ||
+            strlen($previewToken) > 1024 ||
+            preg_match('/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/', $previewToken) !== 1
+        ) {
+            portal_respond(['state' => 'preview_invalid']);
+        }
+        $resPreview = portal_api('preview', ['token' => $previewToken]);
+        if ($resPreview['ok'] && is_array($resPreview['data']['summary'] ?? null)) {
+            portal_respond(['state' => 'preview', 'summary' => $resPreview['data']['summary']]);
+        }
+        if ($resPreview['status'] === 404 || $resPreview['error'] === 'invalid_preview') {
+            portal_respond(['state' => 'preview_invalid']);
+        }
+        if ($resPreview['status'] === 401) {
+            error_log('[acompanhamento] segredo da API recusado pelo gerenciador (preview)');
+        }
+        portal_respond(['state' => 'error', 'error' => 'upstream']);
         break;
 
     case 'session':

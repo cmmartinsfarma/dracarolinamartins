@@ -448,6 +448,26 @@ input {
   background: var(--accent);
 }
 
+/* Aviso de pré-visualização (aberta pelo gerenciador) */
+
+.preview-bar {
+  margin: 0 0 22px;
+  padding: 13px 16px;
+  border: 1px solid rgba(185, 146, 79, 0.55);
+  border-radius: 14px;
+  background: rgba(185, 146, 79, 0.14);
+  color: #5a4318;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.preview-bar strong {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 /* Próximo atendimento */
 
 .next {

@@ -56,6 +56,23 @@ daquela paciente por 15 minutos (`portal_verify_failures`, `portal_verify_locked
 Pacientes sem telefone cadastrado não conseguem confirmar: o gerenciador recusa gerar a tag
 nesse caso.
 
+## Pré-visualização pelo gerenciador
+
+No cadastro da paciente, aba **Acompanhamento**, o botão **Pré-visualizar como a paciente**
+abre a página real do portal em nova aba com os dados daquela paciente, **sem pedir telefone**
+e **sem registrar aceite ou último acesso**:
+
+- URL: `https://dracarolinamartins.com/acompanhamento/#preview=<token-assinado>`;
+- o token é HMAC-SHA256 gerado pela server action `createPortalPreview` (15 min), com o
+  segredo `ACOMPANHAMENTO_PREVIEW_SECRET` ou `SUPABASE_SERVICE_ROLE_KEY` só no servidor do
+  gerenciador; o site apenas repassa o token à API do gerenciador (`action:"preview"`);
+- a página mostra o aviso **Pré-visualização**, oculta **Sair deste aparelho**, não cria
+  cookie de sessão e não grava o checklist no `localStorage`;
+- o fragmento `#preview=` fica no endereço para permitir recarregar dentro dos 15 minutos
+  (não vai para log de acesso do servidor). Expirado, aparece “Esta pré-visualização expirou”;
+- usa os mesmos guias publicados (`guides`) que a paciente veria; guia em rascunho continua
+  oculto.
+
 ## O que a API devolve
 
 Só o necessário para a tela:
@@ -106,7 +123,7 @@ respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 | --- | --- |
 | `acompanhamento/index.html` | Casca estática da página (sem dados clínicos) |
 | `acompanhamento/app.css` | Visual institucional (papel, oxblood, Cormorant + Manrope) |
-| `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, link do Google Agenda e checklist |
+| `acompanhamento/app.js` | Lê `#t=`/`#preview=`, chama a API, renderiza resumo, guias, link do Google Agenda e checklist |
 | `lib/guias.json` | Rascunhos locais dos guias para pré-visualização (`?preview=guias` em localhost); em produção a fonte é o gerenciador |
 | `acompanhamento/privacidade.html` | Aviso de Privacidade (público, `noindex`) |
 | `acompanhamento/.htaccess` | `noindex`, `no-store`, `Referrer-Policy: no-referrer` |
@@ -129,6 +146,7 @@ Respostas são sempre JSON com `state`:
 | `summary` | `{action:"summary"}` | `summary` (pelo cookie), `invalid`, `need_tag` ou `error` |
 | `logout` | `{action:"logout"}` | `need_tag` (apaga a sessão e o cookie) |
 | `guides` | `{action:"guides", preview?:true}` | `{guias:[...]}` com os guias publicados (`revisado: true`) vindos do gerenciador; `preview` só vale em localhost no Node e lê `lib/guias.json` |
+| `preview` | `{action:"preview", p:"<token assinado>"}` | `{state:"preview", summary}` ou `preview_invalid` (expirado/inválido) ou `error`; não cria sessão nem grava nada |
 
 Erros de transporte ou da API do gerenciador viram `state: "error"` e a tela “Não
 conseguimos carregar agora” com botão **Tentar de novo**. Nenhum token é gravado em log;
