@@ -106,7 +106,7 @@ respostas de anamnese/TCLE, PDFs de termos, fotos ou alertas internos.
 | --- | --- |
 | `acompanhamento/index.html` | Casca estática da página (sem dados clínicos) |
 | `acompanhamento/app.css` | Visual institucional (papel, oxblood, Cormorant + Manrope) |
-| `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, `.ics` e checklist |
+| `acompanhamento/app.js` | Lê `#t=`, chama a API, renderiza resumo, guias, link do Google Agenda e checklist |
 | `lib/guias.json` | Rascunhos locais dos guias para pré-visualização (`?preview=guias` em localhost); em produção a fonte é o gerenciador |
 | `acompanhamento/privacidade.html` | Aviso de Privacidade (público, `noindex`) |
 | `acompanhamento/.htaccess` | `noindex`, `no-store`, `Referrer-Policy: no-referrer` |

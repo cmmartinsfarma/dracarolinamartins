@@ -397,18 +397,23 @@
       metaParts.push(item.kind === 'session' ? 'Sessão do seu tratamento' : 'Atendimento na clínica');
     }
 
+    const calendarUrl = googleCalendarUrl(item);
+
     return el('section', { class: 'next', 'aria-label': 'Próximo atendimento' }, [
       el('p', { class: 'next__label', text: 'Próximo atendimento' }),
       el('p', { class: 'next__date', text: formatLong(item.at) }),
       el('p', { class: 'next__title', text: item.title || 'Atendimento' }),
       el('p', { class: 'next__meta', text: metaParts.join(' · ') }),
       el('div', { class: 'actions' }, [
-        el('button', {
-          class: 'btn btn--light',
-          type: 'button',
-          text: 'Adicionar ao calendário',
-          on: { click: () => downloadIcs(item) },
-        }),
+        calendarUrl
+          ? el('a', {
+              class: 'btn btn--light',
+              href: calendarUrl,
+              target: '_blank',
+              rel: 'noopener',
+              text: 'Abrir no Google Agenda',
+            })
+          : null,
         el('a', {
           class: 'btn btn--outline-light',
           href: waLink(),
@@ -857,51 +862,27 @@
     ]);
   }
 
-  /* ---------- calendar (.ics) ---------- */
+  /* ---------- Google Agenda (link direto) ---------- */
 
-  function icsEscape(value) {
-    return String(value || '')
-      .replace(/\\/g, '\\\\')
-      .replace(/\r?\n/g, '\\n')
-      .replace(/,/g, '\\,')
-      .replace(/;/g, '\\;');
-  }
-
-  function icsDate(date) {
+  function gcalDate(date) {
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   }
 
-  function downloadIcs(item) {
+  function googleCalendarUrl(item) {
     const start = parseDate(item.at);
-    if (!start) return;
+    if (!start) return null;
     const duration = Math.max(5, Number(item.durationMinutes) || 60);
     const end = new Date(start.getTime() + duration * 60000);
     const title = `${item.title || 'Atendimento'}${Array.isArray(item.services) && item.services.length ? ` · ${item.services.join(', ')}` : ''}`;
-    const lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Dra. Carolina Martins//Acompanhamento//PT-BR',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@dracarolinamartins.com`,
-      `DTSTAMP:${icsDate(new Date())}`,
-      `DTSTART:${icsDate(start)}`,
-      `DTEND:${icsDate(end)}`,
-      `SUMMARY:${icsEscape(title)}`,
-      `DESCRIPTION:${icsEscape('Dra. Carolina Martins · Acompanhamento')}`,
-    ];
-    if (item.location) lines.push(`LOCATION:${icsEscape(item.location)}`);
-    lines.push('END:VEVENT', 'END:VCALENDAR');
-
-    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'retorno-dra-carolina.ics';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${gcalDate(start)}/${gcalDate(end)}`,
+      details: 'Dra. Carolina Martins · Acompanhamento',
+      ctz: 'America/Sao_Paulo',
+    });
+    if (item.location) params.set('location', item.location);
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
   }
 
   /* ---------- events ---------- */
