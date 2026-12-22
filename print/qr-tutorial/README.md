@@ -5,7 +5,7 @@ tutorial de uso do chaveiro NFC, que depois abre o presente.
 
 ## Destino
 
-`https://dracarolinamartins.com/q/como-usar`
+`https://dracarolinamartins.com.br/q/como-usar`
 
 Página: `q/como-usar.html` (fora do gate de ativação; não pede cookie).
 
@@ -31,7 +31,7 @@ Página: `q/como-usar.html` (fora do gate de ativação; não pede cookie).
 
 ## Testes
 
-Dois leitores independentes (jsQR e ZXing), todos lendo `https://dracarolinamartins.com/q/como-usar`:
+Dois leitores independentes (jsQR e ZXing), todos lendo `https://dracarolinamartins.com.br/q/como-usar`:
 
 | Amostra | jsQR | ZXing |
 | --- | --- | --- |

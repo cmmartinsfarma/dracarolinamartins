@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Dra. Carolina Martins — servidor do site institucional
- * https://dracarolinamartins.com
+ * https://dracarolinamartins.com.br
  *
  * A raiz do repositório é, ao mesmo tempo, o docroot e a raiz do app Node
  * na Hostinger (é onde o build roda e encontra este package.json).
@@ -946,7 +946,7 @@ async function handle(req, res) {
 
   let url;
   try {
-    url = new URL(req.url, 'https://dracarolinamartins.com');
+    url = new URL(req.url, 'https://dracarolinamartins.com.br');
   } catch (_) {
     return sendText(res, 400, 'Requisição inválida.', req.method);
   }

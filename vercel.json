@@ -11,7 +11,7 @@
           "value": "dracarolinamartins.vercel.app"
         }
       ],
-      "destination": "https://dracarolinamartins.com/:path*",
+      "destination": "https://dracarolinamartins.com.br/:path*",
       "statusCode": 308
     }
   ]

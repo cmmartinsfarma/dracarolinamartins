@@ -1,5 +1,5 @@
 # ============================================================================
-# Dra. Carolina Martins — dracarolinamartins.com
+# Dra. Carolina Martins — dracarolinamartins.com.br (.com redireciona 301)
 # Raiz do site: a raiz do repositório. Aplica-se a Apache e LiteSpeed
 # (Hostinger hPanel usa LiteSpeed, que lê .htaccess normalmente).
 # ============================================================================
@@ -12,11 +12,15 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Domínio antigo (.com) -> domínio oficial (.com.br), preservando caminho e query
+  RewriteCond %{HTTP_HOST} ^(www\.)?dracarolinamartins\.com$ [NC]
+  RewriteRule ^ https://dracarolinamartins.com.br%{REQUEST_URI} [L,R=301]
+
   # Força HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Remove www (redireciona www.dracarolinamartins.com -> dracarolinamartins.com)
+  # Remove www (redireciona www.dracarolinamartins.com.br -> dracarolinamartins.com.br)
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 

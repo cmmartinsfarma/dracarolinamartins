@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /q/originkit/
 
-Sitemap: https://dracarolinamartins.com/sitemap.xml
+Sitemap: https://dracarolinamartins.com.br/sitemap.xml

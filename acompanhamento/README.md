@@ -5,8 +5,8 @@ Portal privado da paciente da Dra. Carolina Martins. Cada paciente recebe uma **
 resumo do seu cuidado: tratamentos em andamento, sessões realizadas, próximos atendimentos e
 orientações pós-atendimento.
 
-- **URL:** `https://dracarolinamartins.com/acompanhamento/`
-- **Aviso de Privacidade:** `https://dracarolinamartins.com/acompanhamento/privacidade`
+- **URL:** `https://dracarolinamartins.com.br/acompanhamento/`
+- **Aviso de Privacidade:** `https://dracarolinamartins.com.br/acompanhamento/privacidade`
 - **Fonte dos dados:** sistema de gestão da clínica (`~/Documents/repos/gerenciador`, Supabase)
 - **Página pública?** Não. É só acesso privado por tag; `noindex, nofollow` e `no-store`.
 
@@ -32,7 +32,7 @@ Tag NFC  →  /acompanhamento/#t=<token>
   **Acompanhamento → Gerar tag** do cadastro da paciente. Não usa o UID do chip: o UID não é
   necessário e a clínica pode gerar uma tag nova (invalidando a anterior) ou revogar.
 - **URL para gravar no chip:**
-  `https://dracarolinamartins.com/acompanhamento/#t=<CODIGO>`
+  `https://dracarolinamartins.com.br/acompanhamento/#t=<CODIGO>`
   (no gerenciador, a aba **Acompanhamento** mostra a URL pronta com botão **Copiar URL**).
 - **Fragmento (`#`):** o código viaja depois do `#`, não aparece em log de acesso do
   servidor. O JS envia por POST e imediatamente limpa o endereço com `history.replaceState`.
@@ -62,7 +62,7 @@ No cadastro da paciente, aba **Acompanhamento**, o botão **Pré-visualizar como
 abre a página real do portal em nova aba com os dados daquela paciente, **sem pedir telefone**
 e **sem registrar aceite ou último acesso**:
 
-- URL: `https://dracarolinamartins.com/acompanhamento/#preview=<token-assinado>`;
+- URL: `https://dracarolinamartins.com.br/acompanhamento/#preview=<token-assinado>`;
 - o token é HMAC-SHA256 gerado pela server action `createPortalPreview` (15 min), com o
   segredo `ACOMPANHAMENTO_PREVIEW_SECRET` ou `SUPABASE_SERVICE_ROLE_KEY` só no servidor do
   gerenciador; o site apenas repassa o token à API do gerenciador (`action:"preview"`);
@@ -190,7 +190,7 @@ papel para a Dra. arquivar com o prontuário, este é um rascunho para revisão 
 >
 > Autorizo o tratamento dos meus dados pessoais e de saúde (primeiro nome, procedimentos,
 > datas de sessões, próximas datas e orientações de cuidado) para a finalidade exclusiva de
-> acompanhar o meu tratamento pelo endereço `dracarolinamartins.com/acompanhamento/`, acessado
+> acompanhar o meu tratamento pelo endereço `dracarolinamartins.com.br/acompanhamento/`, acessado
 > por tag NFC entregue pela clínica.
 >
 > Estou ciente de que:
@@ -221,7 +221,7 @@ de guarda de prontuário precisam ser confirmados pela Dra. Carolina.*
    configurar envs: o perfil padrão é o da clínica. Opcionalmente:
    - `ACOMPANHAMENTO_PROFILE_ID` — id do perfil da clínica (padrão `c3f8fad7-…`);
    - `ACOMPANHAMENTO_SECRET` — se quiser exigir segredo compartilhado (defina o mesmo no site);
-   - `PORTAL_PUBLIC_URL` — base das URLs (padrão `https://dracarolinamartins.com`).
+   - `PORTAL_PUBLIC_URL` — base das URLs (padrão `https://dracarolinamartins.com.br`).
 3. Na aba **Acompanhamento** do cliente, tocar em **Gerar tag**, copiar a URL e gravar no
    chip com o NFC Tools. **Revogar tag** desativa o acesso na hora; **Gerar nova tag**
    substitui o código (o chip antigo deixa de abrir).

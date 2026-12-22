@@ -5,9 +5,9 @@ celular, o tutorial do papel, a medição anônima e o painel de leitura. Para o
 institucional e as rotas gerais, ver o `README.md` da raiz; para o painel, ver
 `painel/README.md`.
 
-- **Produção:** `https://dracarolinamartins.com/q`
-- **Tutorial:** `https://dracarolinamartins.com/q/como-usar`
-- **Painel de medição:** `https://dracarolinamartins.com/painel/`
+- **Produção:** `https://dracarolinamartins.com.br/q`
+- **Tutorial:** `https://dracarolinamartins.com.br/q/como-usar`
+- **Painel de medição:** `https://dracarolinamartins.com.br/painel/`
 - A raiz do repositório é o **docroot**; a pasta `q/` é publicada em `/q/`.
 
 ## Sumário
@@ -30,7 +30,7 @@ institucional e as rotas gerais, ver o `README.md` da raiz; para o painel, ver
 ## 1. Resumo em 30 segundos
 
 - O presente é um **chaveiro com abridor de latinha** com uma **etiqueta NFC**.
-- **Chip NFC** → `https://dracarolinamartins.com/q?utm_source=nfc&t=[UID]` → página do presente.
+- **Chip NFC** → `https://dracarolinamartins.com.br/q?utm_source=nfc&t=[UID]` → página do presente.
 - **QR do papel (7 × 4 cm)** → `/q/como-usar` (tutorial) → botão “Ver o presente” →
   `/q?utm_source=ajuda&utm_medium=pagina&utm_campaign=quebra-nozes-2026`.
 - Janela de ativação: **até 19/12/2026, 23:59:59 (horário de Brasília)**.
@@ -54,7 +54,7 @@ vai direto ao NFC. A UTM e o `t` são ignorados pelo gate: o cookie e a janela f
 **URL para gravar em cada chip** (o `[tag-id]` é substituído pelo UID no momento da gravação):
 
 ```
-https://dracarolinamartins.com/q?utm_source=nfc&t=[tag-id]
+https://dracarolinamartins.com.br/q?utm_source=nfc&t=[tag-id]
 ```
 
 ### Passo a passo (NFC Tools, Android ou iPhone)
@@ -174,7 +174,7 @@ Existem **duas implementações do mesmo gate**, porque os hosts são diferentes
 
 | Ambiente | Arquivo | Configuração |
 | --- | --- | --- |
-| Produção (`dracarolinamartins.com`) | `q/index.php` (PHP 8.3) | constantes `ACTIVATION_END` e `PREVIEW_KEY` no topo do arquivo |
+| Produção (`dracarolinamartins.com.br`) | `q/index.php` (PHP 8.3) | constantes `ACTIVATION_END` e `PREVIEW_KEY` no topo do arquivo |
 | Staging (`staging.`) | `server.js` (Node) | variáveis `QN_ACTIVATION_END` e `QN_PREVIEW_KEY` |
 
 - Em produção, `/q` responde **301 → `/q/`** (redirecionamento de diretório do servidor,
@@ -237,7 +237,7 @@ Assim dá para comparar quem ativou pelo chip com quem precisou do tutorial
 
 ## 8. Painel de leitura (`/painel/`)
 
-- **URL:** `https://dracarolinamartins.com/painel/`
+- **URL:** `https://dracarolinamartins.com.br/painel/`
 - **Senha:** única, combinada à parte com a equipe. O hash fica em `PAINEL_HASH`, no topo de
   `painel/index.php` (a senha em si não está no repositório).
 - A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/`. Sem senha, a página só
@@ -353,7 +353,7 @@ devolvido pelo MCP.
 
 ### Prévia local
 
-A página é publicada em `q/` (domínio `dracarolinamartins.com`, na Hostinger). Como a ativação
+A página é publicada em `q/` (domínio `dracarolinamartins.com.br`, na Hostinger). Como a ativação
 é controlada pelo servidor, a prévia usa o app Node, não um servidor estático qualquer:
 
 ```powershell

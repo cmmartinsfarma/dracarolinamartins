@@ -2,7 +2,7 @@
 
 Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina Martins**, farmacêutica esteta (CRF 125.459), em Ribeirão Preto e São Joaquim da Barra.
 
-- Produção: https://dracarolinamartins.com
+- Produção: https://dracarolinamartins.com.br
 - A raiz deste repositório é o **docroot** e a raiz do app Node.
 
 ## Rotas principais
@@ -64,8 +64,8 @@ Variáveis de ambiente opcionais:
 ## Deploy
 
 - **Hostinger (produção/staging):** diretório raiz do app = raiz do repositório; inicialização `server.js`; instalação `npm install`; build `npm run build`. Em produção o site também roda estático + PHP 8.3 usando o `.htaccess` da raiz.
-- **Vercel:** o projeto deve usar a raiz do repositório (`vercel.json` com `outputDirectory: "."`), responsável pelo redirect de `dracarolinamartins.vercel.app` para `dracarolinamartins.com`.
-- **Landing pages de campanha:** `laser/` e `laser-sjb/` são servidas em `dracarolinamartins.com/laser/` e `dracarolinamartins.com/laser-sjb/`; também têm `package.json` e `vercel.json` próprios e podem ser publicadas como projetos separados na Vercel, com raiz na respectiva pasta. A URL antiga `/sao-joaquim/` redireciona (301) para `/laser-sjb/`.
+- **Vercel:** o projeto deve usar a raiz do repositório (`vercel.json` com `outputDirectory: "."`), responsável pelo redirect de `dracarolinamartins.vercel.app` para `dracarolinamartins.com.br`.
+- **Landing pages de campanha:** `laser/` e `laser-sjb/` são servidas em `dracarolinamartins.com.br/laser/` e `dracarolinamartins.com.br/laser-sjb/`; também têm `package.json` e `vercel.json` próprios e podem ser publicadas como projetos separados na Vercel, com raiz na respectiva pasta. A URL antiga `/sao-joaquim/` redireciona (301) para `/laser-sjb/`.
 
 O `.htaccess` e o `server.js` bloqueiam acesso público a `data/`, `print/`, `lib/`, `scrollcraft/`, `reports/`, `server.js`, `config.js` (raiz), `package*.json`, `vercel.json`, `build-config.js`, `template/` das campanhas, READMEs, `PLANILHA.md` e fontes do originkit.
 

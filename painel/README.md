@@ -4,7 +4,7 @@ Painel de leitura **somente leitura** dos eventos anônimos do presente do Quebr
 Substitui o download manual do `.jsonl`: mostra aberturas por dia, por chip, por sistema
 e por origem, além do funil do tutorial.
 
-- **URL:** `https://dracarolinamartins.com/painel/`
+- **URL:** `https://dracarolinamartins.com.br/painel/`
 - **Login:** senha única, verificada contra o hash em `PAINEL_HASH` (topo de `index.php`).
   A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/`.
 - **Sem senha não há dado:** a página entrega só o formulário; o log não é lido nem citado.
