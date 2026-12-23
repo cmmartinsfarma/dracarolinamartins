@@ -2712,7 +2712,7 @@
     .reveal__envelope {
       position: relative;
       display: block;
-      width: min(360px, 80vw);
+      width: min(400px, 80vw);
       aspect-ratio: 1.5;
       margin: 0;
       padding: 0;
@@ -2881,6 +2881,7 @@
 
     .reveal.is-open .reveal__hint {
       opacity: 0;
+      animation: none;
     }
 
     .reveal.is-open .reveal__inner {
@@ -2912,7 +2913,7 @@
        ============================================================ */
     .gift-page {
       position: relative;
-      padding: clamp(18px, 3vw, 38px) 0 clamp(22px, 3.6vw, 42px);
+      padding: clamp(14px, 2.4vw, 28px) 0 clamp(16px, 2.6vw, 30px);
     }
 
     .gift-hero {
@@ -2924,11 +2925,10 @@
       content: "";
       position: absolute;
       z-index: 0;
-      inset: -20% -18% auto 32%;
-      height: 110%;
+      inset: 0;
       background:
-        radial-gradient(ellipse at 68% 38%, rgba(176, 138, 79, .15), transparent 56%),
-        radial-gradient(ellipse at 20% 90%, rgba(106, 26, 35, .05), transparent 58%);
+        radial-gradient(ellipse at 72% 38%, rgba(176, 138, 79, .16), transparent 55%),
+        radial-gradient(ellipse at 18% 88%, rgba(106, 26, 35, .05), transparent 58%);
       pointer-events: none;
     }
 
@@ -2939,7 +2939,7 @@
       grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
       gap: clamp(28px, 4.5vw, 64px);
       align-items: center;
-      min-height: clamp(430px, calc(100svh - 240px), 620px);
+      min-height: clamp(380px, calc(100svh - 380px), 540px);
     }
 
     .gift-hero__copy {
@@ -3054,21 +3054,23 @@
       letter-spacing: -.045em;
       color: var(--oxblood);
       white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
     .voucher-card__value small {
-      margin-left: 8px;
+      display: block;
+      margin: 10px 0 0 4px;
       font-family: var(--sans);
       font-size: .15em;
       font-weight: 600;
-      letter-spacing: .18em;
+      letter-spacing: .2em;
+      line-height: 1.2;
       text-transform: uppercase;
-      vertical-align: super;
       color: var(--oxblood);
     }
 
     .voucher-card__desc {
-      margin: 0;
+      margin: 8px 0 0;
       max-width: 18ch;
       font-family: var(--serif);
       font-size: clamp(1.25rem, 2vw, 1.6rem);
@@ -3196,7 +3198,22 @@
     }
 
     .footer.footer--voucher {
-      padding: 26px 0 34px;
+      padding: 20px 0 24px;
+    }
+
+    .footer--voucher .footer__grid {
+      align-items: center;
+    }
+
+    .footer--voucher .footer__legal {
+      margin-top: 14px !important;
+      padding-top: 12px;
+    }
+
+    @media (min-width: 721px) {
+      .top .brand img {
+        width: clamp(170px, 14vw, 220px);
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -3348,7 +3365,7 @@
       }
 
       .footer.footer--voucher {
-        padding-bottom: 34px;
+        padding-bottom: 24px;
       }
     }
   </style>
