@@ -18,6 +18,20 @@
   <meta property="og:description"
     content="Alguém especial escolheu este cuidado pra você. Um voucher-presente para usar em qualquer procedimento.">
   <meta property="og:locale" content="pt_BR">
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("v:envelope") === "v1";
+      } catch (_) { }
+      const forced = params.get("abertura");
+      const show = !reduce && (forced === "1" || (forced !== "0" && !seen));
+      window.__vEnvelope = show;
+      document.documentElement.classList.toggle("has-envelope", show);
+    })();
+  </script>
   <link rel="icon" href="assets/icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -2629,6 +2643,268 @@
         animation-delay: .1s;
       }
     }
+
+    /* ============================================================
+       Abertura: envelope lacrado
+       ============================================================ */
+    .reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      display: none;
+      place-items: center;
+      padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      cursor: pointer;
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(255, 248, 243, .15), transparent 44%),
+        radial-gradient(ellipse at 15% 90%, rgba(176, 138, 79, .2), transparent 48%),
+        radial-gradient(ellipse at 50% 108%, rgba(20, 3, 6, .82), transparent 60%),
+        linear-gradient(160deg, #6A1A23 0%, #4C0D16 48%, #2A0408 100%);
+      color: var(--cream);
+    }
+
+    html.has-envelope {
+      overflow: hidden;
+    }
+
+    html.has-envelope .reveal {
+      display: grid;
+    }
+
+    .reveal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 248, 243, .06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .reveal__inner {
+      position: relative;
+      width: min(520px, 100%);
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: clamp(18px, 4vw, 28px);
+      transition: transform .55s .82s var(--ease), opacity .5s .86s var(--ease);
+    }
+
+    .reveal__kicker {
+      margin: 0;
+      font-size: .58rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(210, 174, 108, .92);
+    }
+
+    .reveal__kicker::before {
+      content: "✦";
+      display: block;
+      margin-bottom: 12px;
+      font-size: .8rem;
+      color: var(--gold);
+    }
+
+    .reveal__envelope {
+      position: relative;
+      display: block;
+      width: min(360px, 80vw);
+      aspect-ratio: 1.5;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(210, 174, 108, .68);
+      border-radius: 6px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .1), transparent 44%),
+        linear-gradient(160deg, #FFF8F3 0%, #EDE2D1 100%);
+      box-shadow:
+        0 38px 80px -28px rgba(10, 0, 2, .8),
+        0 0 0 7px rgba(255, 248, 243, .05),
+        inset 0 0 0 1px rgba(176, 138, 79, .34);
+      cursor: pointer;
+      perspective: 800px;
+      isolation: isolate;
+      transition: transform .55s var(--ease), box-shadow .55s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reveal__envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 5px;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 50%, #EFE3D1 50.2%, #E4D6C2 100%);
+      clip-path: polygon(0 50%, 50% 78%, 100% 50%, 100% 100%, 0 100%);
+    }
+
+    .reveal__envelope:hover {
+      transform: translateY(-3px) rotate(-.4deg);
+      box-shadow:
+        0 44px 90px -26px rgba(10, 0, 2, .82),
+        0 0 0 7px rgba(255, 248, 243, .06),
+        inset 0 0 0 1px rgba(176, 138, 79, .45);
+    }
+
+    .reveal__envelope:active {
+      transform: translateY(0) scale(.985);
+    }
+
+    .reveal__envelope:focus-visible {
+      outline: 2px solid #E1C38A;
+      outline-offset: 5px;
+    }
+
+    .reveal__letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 10%;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 3px;
+      height: 78%;
+      padding: 14px;
+      border: 1px solid rgba(176, 138, 79, .42);
+      border-radius: 4px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .9), transparent 60%),
+        linear-gradient(180deg, #FFFCF7, #F4EBDD);
+      color: var(--oxblood);
+      box-shadow: 0 12px 26px -18px rgba(33, 27, 24, .55);
+      opacity: 0;
+      transform: translateY(16%);
+      transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .35s var(--ease);
+    }
+
+    .reveal__letter-kicker {
+      font-size: .46rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .reveal__letter-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.7rem, 7vw, 2.35rem);
+      line-height: 1;
+    }
+
+    .reveal__letter-line {
+      font-family: var(--serif);
+      font-size: .9rem;
+      color: var(--ink-soft);
+    }
+
+    .reveal__flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .7), transparent 60%),
+        linear-gradient(180deg, #FFFCF6 0%, #EEE2CF 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .85s cubic-bezier(.6, .05, .2, 1);
+      filter: drop-shadow(0 2px 2px rgba(33, 27, 24, .08));
+    }
+
+    .reveal__seal {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 34% 28%, #8E2632 0%, #6A1A23 45%, #4C0D16 100%);
+      border: 1px solid rgba(210, 174, 108, .72);
+      box-shadow:
+        0 10px 20px -10px rgba(10, 0, 2, .9),
+        inset 0 0 0 4px rgba(255, 248, 243, .06),
+        inset 0 0 0 5px rgba(210, 174, 108, .28);
+      color: #E4C48B;
+      font-size: 1rem;
+      transition: transform .55s var(--ease), opacity .45s var(--ease);
+    }
+
+    .reveal__hint {
+      margin: 0;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255, 248, 243, .72);
+      animation: revealPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes revealPulse {
+
+      0%,
+      100% {
+        opacity: .55;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .reveal.is-open .reveal__letter {
+      opacity: 1;
+      transform: translateY(-42%) rotate(-2deg);
+    }
+
+    .reveal.is-open .reveal__flap {
+      transform: rotateX(-178deg);
+    }
+
+    .reveal.is-open .reveal__seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.3) rotate(12deg);
+    }
+
+    .reveal.is-open .reveal__hint {
+      opacity: 0;
+    }
+
+    .reveal.is-open .reveal__inner {
+      opacity: 0;
+      transform: translateY(-6px) scale(.98);
+    }
+
+    .reveal.is-leaving {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .55s var(--ease);
+    }
+
+    @media (max-height: 560px) {
+      .reveal__inner {
+        gap: 14px;
+        transform: scale(.86);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -2636,6 +2912,22 @@
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="grain" aria-hidden="true"></div>
+
+  <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Abrir o presente">
+    <div class="reveal__inner">
+      <p class="reveal__kicker">Alguém especial deixou algo pra você</p>
+      <button class="reveal__envelope" id="revealOpen" type="button" aria-label="Abrir o presente">
+        <span class="reveal__letter" aria-hidden="true">
+          <span class="reveal__letter-kicker">Voucher-presente</span>
+          <span class="reveal__letter-title">Para você</span>
+          <span class="reveal__letter-line">com carinho</span>
+        </span>
+        <span class="reveal__flap" aria-hidden="true"></span>
+        <span class="reveal__seal" aria-hidden="true">✦</span>
+      </button>
+      <p class="reveal__hint">Toque para abrir <span aria-hidden="true">→</span></p>
+    </div>
+  </div>
 
   <header class="top">
     <div class="wrap top__inner">
@@ -2777,6 +3069,58 @@
   </div>
 
   <script id="voucher-config" type="application/json">{{CONFIG_JSON}}</script>
+  <script>
+    /* ============================================================
+       Abertura do envelope (uma vez por sessão)
+       ============================================================ */
+    (() => {
+      const reveal = document.getElementById("reveal");
+      if (!reveal) return;
+      const root = document.documentElement;
+      if (!window.__vEnvelope) {
+        reveal.remove();
+        root.classList.remove("has-envelope");
+        return;
+      }
+
+      const envelope = document.getElementById("revealOpen");
+      let opened = false;
+
+      const open = () => {
+        if (opened) return;
+        opened = true;
+        try {
+          sessionStorage.setItem("v:envelope", "v1");
+        } catch (_) { }
+        try {
+          if (navigator.vibrate) navigator.vibrate(8);
+        } catch (_) { }
+        reveal.classList.add("is-open");
+        window.setTimeout(() => {
+          reveal.classList.add("is-leaving");
+          root.classList.remove("has-envelope");
+        }, 950);
+        window.setTimeout(() => reveal.remove(), 1550);
+      };
+
+      reveal.addEventListener("click", (event) => {
+        event.preventDefault();
+        open();
+      });
+      reveal.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+          event.preventDefault();
+          open();
+        }
+      });
+
+      if (envelope) {
+        try {
+          envelope.focus({ preventScroll: true });
+        } catch (_) { }
+      }
+    })();
+  </script>
   <script>
     /* ============================================================
        Configuração do voucher (vem de v/config.json pelo gate)

@@ -71,6 +71,17 @@ override e volta aos valores de `v/config.json`.
 - `V_PREVIEW_KEY`: chave para testar `?preview_state=locked|active&key=...` e `/__v-status?key=...` no Node.
 - No PHP, a chave de preview fica na constante `PREVIEW_KEY` no topo de `v/index.php` (vazia por padrão).
 
+## Abertura do envelope
+
+A primeira visita da sessão abre com um envelope lacrado em vinho e dourado:
+“Alguém especial deixou algo pra você”. Um toque (ou Enter/Espaço/Esc) abre o
+envelope, revela o cartão “Para você” e dá lugar à página do voucher.
+
+- aparece uma vez por sessão (`sessionStorage["v:envelope"] = "v1"`);
+- desligada com `prefers-reduced-motion`;
+- `?abertura=1` força a abertura e `?abertura=0` desliga, para testar;
+- sem JavaScript o envelope nem é exibido: a página abre direto no voucher.
+
 ## Gate
 
 - **Produção (Hostinger/LiteSpeed + PHP 8.3):** `/v/` executa `v/index.php`, que decide entre
@@ -87,6 +98,8 @@ override e volta aos valores de `v/config.json`.
 ```powershell
 npm start
 # http://localhost:3000/v
+# forçar o envelope: http://localhost:3000/v?abertura=1
+# pular o envelope: http://localhost:3000/v?abertura=0
 # http://localhost:3000/v/como-usar
 # tela bloqueada (com V_PREVIEW_KEY=teste): http://localhost:3000/v?preview_state=locked&key=teste
 ```
