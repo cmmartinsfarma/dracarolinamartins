@@ -2732,6 +2732,32 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .reveal__envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 5px;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .62) 50%, transparent 62%);
+      transform: translateX(-135%);
+      clip-path: inset(0 round 5px);
+      animation: envelopeGlint 4.8s 1.1s ease-in-out infinite;
+    }
+
+    @keyframes envelopeGlint {
+
+      0%,
+      58% {
+        transform: translateX(-135%);
+      }
+
+      76%,
+      100% {
+        transform: translateX(135%);
+      }
+    }
+
     .reveal__envelope::after {
       content: "";
       position: absolute;
@@ -2853,6 +2879,60 @@
       animation: revealPulse 2s ease-in-out infinite;
     }
 
+    .reveal__sparks {
+      position: absolute;
+      left: 50%;
+      top: 51%;
+      z-index: 5;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .reveal__sparks i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      margin: -3.5px;
+      border-radius: 50%;
+      background: #E4C48B;
+      box-shadow: 0 0 10px rgba(228, 196, 139, .75);
+      opacity: 0;
+    }
+
+    .reveal__sparks i:nth-child(3n) {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: #FFF8F3;
+    }
+
+    .reveal.is-open .reveal__sparks i {
+      animation: sparkFly .95s var(--spark-delay, 0ms) cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.4) rotate(0deg);
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(.25) rotate(var(--r));
+      }
+    }
+
+    .reveal.is-open .reveal__envelope::before {
+      display: none;
+    }
+
     @keyframes revealPulse {
 
       0%,
@@ -2908,6 +2988,18 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .gift-dust,
+      .voucher-card__sheen,
+      .reveal__sparks {
+        display: none !important;
+      }
+
+      .reveal__envelope::before {
+        animation: none;
+      }
+    }
+
     /* ============================================================
        Layout: cartão-presente em destaque (uma dobra)
        ============================================================ */
@@ -2922,6 +3014,35 @@
     .gift-hero {
       position: relative;
       overflow: hidden;
+    }
+
+    .gift-dust {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gift-dust span {
+      position: absolute;
+      width: var(--size, 4px);
+      height: var(--size, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(210, 174, 108, .8), rgba(210, 174, 108, 0));
+      opacity: .25;
+      animation: dustFloat var(--dur, 14s) var(--delay, 0s) ease-in-out infinite alternate;
+    }
+
+    @keyframes dustFloat {
+      from {
+        transform: translateY(8px) scale(.7);
+        opacity: .12;
+      }
+
+      to {
+        transform: translateY(-22px) scale(1.15);
+        opacity: .42;
+      }
     }
 
     .gift-hero__inner {
@@ -2967,9 +3088,14 @@
 
     .gift-hero__gift {
       min-width: 0;
+      perspective: 1200px;
     }
 
     .voucher-card {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 50%;
+      --glare-y: 35%;
       position: relative;
       isolation: isolate;
       display: grid;
@@ -2983,7 +3109,62 @@
       box-shadow:
         0 42px 90px -48px rgba(33, 27, 24, .66),
         0 8px 24px -18px rgba(76, 13, 22, .35);
-      transform: rotate(.35deg);
+      transform: rotate(.35deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+    }
+
+    .voucher-card.is-tilting {
+      transition: transform .12s linear, box-shadow .45s var(--ease);
+      box-shadow:
+        0 54px 100px -44px rgba(33, 27, 24, .72),
+        0 10px 28px -18px rgba(76, 13, 22, .4);
+    }
+
+    .voucher-card__glare {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at var(--glare-x) var(--glare-y),
+          rgba(255, 255, 255, .4), transparent 46%);
+      mix-blend-mode: soft-light;
+      transition: opacity .35s var(--ease);
+    }
+
+    .voucher-card.is-tilting .voucher-card__glare {
+      opacity: 1;
+    }
+
+    .voucher-card__sheen {
+      position: absolute;
+      inset: -25%;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 43%, rgba(255, 255, 255, .28) 50%, transparent 57%);
+      transform: translateX(-135%) skewX(-10deg);
+      opacity: 0;
+    }
+
+    html.is-revealed .voucher-card__sheen {
+      animation: cardSheen 1.15s .35s var(--ease) both;
+    }
+
+    @keyframes cardSheen {
+      0% {
+        opacity: 0;
+        transform: translateX(-135%) skewX(-10deg);
+      }
+
+      15% {
+        opacity: .55;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(135%) skewX(-10deg);
+      }
     }
 
     .voucher-card::before {
@@ -3370,7 +3551,7 @@
 
   <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Abrir o presente">
     <div class="reveal__inner">
-      <p class="reveal__kicker">Alguém especial deixou algo pra você</p>
+      <p class="reveal__kicker">Alguém especial guardou algo pra você</p>
       <button class="reveal__envelope" id="revealOpen" type="button" aria-label="Abrir o presente">
         <span class="reveal__letter" aria-hidden="true">
           <span class="reveal__letter-kicker">Voucher-presente</span>
@@ -3379,6 +3560,7 @@
         </span>
         <span class="reveal__flap" aria-hidden="true"></span>
         <span class="reveal__seal" aria-hidden="true">✦</span>
+        <span class="reveal__sparks" aria-hidden="true"></span>
       </button>
       <p class="reveal__hint">Toque para abrir <span aria-hidden="true">→</span></p>
     </div>
@@ -3394,6 +3576,7 @@
 
   <main id="conteudo" class="gift-page">
     <section class="gift-hero" aria-labelledby="titulo">
+      <div class="gift-dust" aria-hidden="true"></div>
       <div class="wrap gift-hero__inner">
         <div class="gift-hero__copy">
           <h1 id="titulo">Um <em>presente</em><br>pra cuidar de você.</h1>
@@ -3432,6 +3615,8 @@
                 aria-hidden="true">
               <div class="voucher-card__edition"><span>Voucher-presente</span><span>Dra. Carolina Martins</span></div>
             </div>
+            <span class="voucher-card__glare" aria-hidden="true"></span>
+            <span class="voucher-card__sheen" aria-hidden="true"></span>
           </article>
 
           <p class="gift-note">
@@ -3482,6 +3667,61 @@
     </div>
   </footer>
 
+  <script>
+    /* ============================================================
+       Camadas de encanto: poeira dourada, brilho e inclinação
+       ============================================================ */
+    (() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const dust = document.querySelector(".gift-dust");
+      if (dust) {
+        const specs = [
+          [6, 22, 4.1, 13, 0],
+          [15, 66, 3.2, 19, 2.2],
+          [29, 14, 4.6, 16, 1.4],
+          [37, 78, 2.8, 11, 2.8],
+          [52, 24, 4, 17, 0.8],
+          [64, 70, 3.5, 14, 1.8],
+          [76, 18, 4.8, 18, 1.1],
+          [86, 54, 3, 12, 2.4],
+          [94, 32, 4.4, 15, 1.6],
+          [23, 42, 2.6, 20, 2]
+        ];
+        specs.forEach(([left, top, size, dur, delay]) => {
+          const dot = document.createElement("span");
+          dot.style.left = `${left}%`;
+          dot.style.top = `${top}%`;
+          dot.style.setProperty("--size", `${size}px`);
+          dot.style.setProperty("--dur", `${dur}s`);
+          dot.style.setProperty("--delay", `-${delay}s`);
+          dust.appendChild(dot);
+        });
+      }
+
+      const card = document.querySelector(".voucher-card");
+      if (!card || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        card.style.setProperty("--tilt-x", `${((0.5 - py) * 4.5).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${((px - 0.5) * 5).toFixed(2)}deg`);
+        card.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+        card.classList.add("is-tilting");
+      });
+
+      const reset = () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+        card.classList.remove("is-tilting");
+      };
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("pointercancel", reset);
+    })();
+  </script>
   <script id="voucher-config" type="application/json">{{CONFIG_JSON}}</script>
   <script>
     /* ============================================================
@@ -3499,6 +3739,19 @@
       }
 
       const envelope = document.getElementById("revealOpen");
+      const sparks = reveal.querySelector(".reveal__sparks");
+      if (sparks) {
+        for (let i = 0; i < 18; i++) {
+          const angle = (i / 18) * Math.PI * 2 + 0.18;
+          const distance = 86 + (i % 5) * 16;
+          const spark = document.createElement("i");
+          spark.style.setProperty("--x", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+          spark.style.setProperty("--y", `${(Math.sin(angle) * distance * 0.75).toFixed(1)}px`);
+          spark.style.setProperty("--r", `${(i * 53) % 360}deg`);
+          spark.style.setProperty("--spark-delay", `${(i % 4) * 28}ms`);
+          sparks.appendChild(spark);
+        }
+      }
       let opened = false;
 
       const open = () => {
