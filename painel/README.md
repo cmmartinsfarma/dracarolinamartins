@@ -3,8 +3,8 @@
 Painel protegido por senha com duas telas:
 
 - `/painel/` — leitura **somente leitura** dos eventos anônimos do presente e do voucher.
-- `/painel/voucher.php` — editor do voucher (`/v`): valor, aplicação, validade, fim da
-  ativação, WhatsApp e mensagem. Grava em `data/voucher-config.json` (fora do Git e
+- `/painel/voucher.php` — editor do voucher-presente (`/v`): valor, aplicação, validade,
+  fim da ativação, WhatsApp e mensagem. Grava em `data/voucher-config.json` (fora do Git e
   bloqueado pelo `.htaccess`), com prioridade sobre `v/config.json`.
 
 - **Login:** senha única, verificada contra o hash em `lib/painel.php` (`PAINEL_HASH`).

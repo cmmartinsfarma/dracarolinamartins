@@ -16,7 +16,7 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 | `/laser-sjb/` | Landing page do Laser Day (São Joaquim da Barra) |
 | `/q/` | Presente do Quebra-Nozes 2026 (gate por data/cookie — ver `q/README.md`) |
 | `/q/como-usar` | Tutorial do chaveiro NFC do Quebra-Nozes (fora do gate) |
-| `/v/` | Voucher em crédito, mesmo fluxo NFC (gate por data/cookie — ver `v/README.md`) |
+| `/v/` | Voucher-presente em crédito, mesmo fluxo NFC (gate por data/cookie — ver `v/README.md`) |
 | `/v/como-usar` | Tutorial do chaveiro NFC do voucher (fora do gate) |
 | `/acompanhamento/` | Portal privado da paciente por tag NFC (ver `acompanhamento/README.md`) |
 | `/acompanhamento/privacidade` | Aviso de Privacidade do acompanhamento |
@@ -31,7 +31,7 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 ├── procedimentos/                        # páginas das frentes de atendimento
 ├── linktree/                             # página de links (/linktree/)
 ├── q/                                    # presente do Quebra-Nozes 2026 (/q/)
-├── v/                                    # voucher em crédito (/v/, config em v/config.json)
+├── v/                                    # voucher-presente em crédito (/v/, config em v/config.json)
 ├── acompanhamento/                       # portal do paciente por tag NFC (/acompanhamento/)
 ├── painel/                               # painel de leitura da medição (/painel/)
 ├── api/, lib/                            # endpoints e biblioteca PHP (lib/ bloqueada via web)

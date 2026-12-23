@@ -1,5 +1,5 @@
 /* Voucher — cache mínimo da página */
-const CACHE = "v-2027-v1";
+const CACHE = "v-2027-v2";
 const ASSETS = [
   "./",
   "./index.html",

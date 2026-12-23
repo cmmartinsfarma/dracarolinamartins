@@ -1,8 +1,9 @@
-# Voucher — Dra. Carolina Martins (`/v`)
+# Voucher-presente — Dra. Carolina Martins (`/v`)
 
-Página do voucher com o mesmo fluxo do presente do Quebra-Nozes: chaveiro com etiqueta
-NFC, tutorial em `/v/como-usar`, gate por data/cookie e tela de ativação encerrada.
-A base visual é a mesma do `/q/`, sem o tema do Quebra-Nozes.
+Página do voucher-presente com o mesmo fluxo do presente do Quebra-Nozes: chaveiro com
+etiqueta NFC, tutorial em `/v/como-usar`, gate por data/cookie e tela de ativação encerrada.
+A narrativa é de presente: um cliente compra o voucher na clínica e entrega o chaveiro de
+presente para outra pessoa. A base visual é a mesma do `/q/`, sem o tema do Quebra-Nozes.
 
 - **Página do voucher:** `https://dracarolinamartins.com.br/v`
 - **Tutorial:** `https://dracarolinamartins.com.br/v/como-usar`
@@ -40,7 +41,7 @@ Tudo que muda de campanha fica neste arquivo; o PHP e o Node leem o mesmo arquiv
   "validadeCurta": "31/01/2027",
   "eventoFim": "2027-01-31T23:59:59-03:00",
   "whatsapp": "5516992133717",
-  "mensagemWhatsapp": "Olá! Estou com meu voucher da Dra. Carolina Martins e quero usar o crédito em um procedimento."
+  "mensagemWhatsapp": "Olá! Ganhei um voucher-presente da Dra. Carolina Martins e quero agendar um procedimento."
 }
 ```
 
@@ -56,7 +57,7 @@ Tudo que muda de campanha fica neste arquivo; o PHP e o Node leem o mesmo arquiv
 ### Edição pelo painel (recomendado)
 
 Entre em `https://dracarolinamartins.com.br/painel/` com a senha do painel e abra
-**Editar voucher** (ou acesse `/painel/voucher.php`). O formulário altera valor, aplicação,
+**Editar voucher-presente** (ou acesse `/painel/voucher.php`). O formulário altera valor, aplicação,
 validade, fim da ativação, WhatsApp e mensagem.
 
 As alterações são gravadas em `data/voucher-config.json`, que tem prioridade sobre

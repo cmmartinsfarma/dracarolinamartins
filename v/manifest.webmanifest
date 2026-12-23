@@ -1,7 +1,7 @@
 {
-  "name": "Voucher · Dra. Carolina Martins",
-  "short_name": "Voucher",
-  "description": "Um voucher de crédito da Dra. Carolina Martins para usar em qualquer procedimento.",
+  "name": "Voucher-presente · Dra. Carolina Martins",
+  "short_name": "Voucher-presente",
+  "description": "Você ganhou um voucher-presente da Dra. Carolina Martins para usar em qualquer procedimento.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -25,9 +25,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Ver o voucher",
+      "name": "Ver o voucher-presente",
       "short_name": "Voucher",
-      "description": "Crédito para usar em qualquer procedimento",
+      "description": "Crédito-presente para usar em qualquer procedimento",
       "url": "./#presente",
       "icons": [
         {

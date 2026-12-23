@@ -133,7 +133,7 @@ if ($logado && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['ac
                 }
 
                 if ($written) {
-                    $ok = 'Voucher atualizado. A página /v já está usando os novos valores.';
+                    $ok = 'Voucher-presente atualizado. A página /v já está usando os novos valores.';
                 } else {
                     $erro = 'Não foi possível gravar a configuração. Verifique a permissão da pasta data/.';
                 }
@@ -160,7 +160,7 @@ function h(?string $value): string
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#5C101C">
-  <title>Editar voucher · Painel</title>
+  <title>Editar voucher-presente · Painel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -403,8 +403,8 @@ function h(?string $value): string
     <?php if (!$logado): ?>
       <main class="login">
         <div class="login__box">
-          <p class="kicker">Painel · Voucher</p>
-          <h1>Editar voucher</h1>
+          <p class="kicker">Painel · Voucher-presente</p>
+          <h1>Editar voucher-presente</h1>
           <p class="sub">Acesso restrito à clínica.</p>
           <form method="post" action="/painel/voucher.php" autocomplete="off">
             <label for="senha">Senha</label>
@@ -420,8 +420,8 @@ function h(?string $value): string
     <?php else: ?>
       <header class="top">
         <div>
-          <p class="kicker">Painel · Voucher</p>
-          <h1>Editar voucher</h1>
+          <p class="kicker">Painel · Voucher-presente</p>
+          <h1>Editar voucher-presente</h1>
           <p class="sub">Valores exibidos em <span class="mono">/v</span> e usados pelo botão de WhatsApp.</p>
         </div>
         <div class="tools">
@@ -450,7 +450,7 @@ function h(?string $value): string
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
           <div class="grid">
             <div class="field">
-              <label for="valor">Valor do voucher</label>
+              <label for="valor">Valor do voucher-presente</label>
               <input id="valor" name="valor" type="text" maxlength="60" required value="<?= h($config['valor']) ?>"
                 placeholder="R$ 100">
             </div>
@@ -486,7 +486,7 @@ function h(?string $value): string
           </div>
 
           <div class="actions">
-            <button class="btn" type="submit">Salvar voucher</button>
+            <button class="btn" type="submit">Salvar voucher-presente</button>
           </div>
         </form>
 

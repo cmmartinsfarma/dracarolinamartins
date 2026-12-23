@@ -67,7 +67,7 @@ const V_DEFAULT_CONFIG = {
   eventoFim: V_DEFAULT_END,
   whatsapp: '5516992133717',
   mensagemWhatsapp:
-    'Olá! Estou com meu voucher da Dra. Carolina Martins e quero usar o crédito em um procedimento.',
+    'Olá! Ganhei um voucher-presente da Dra. Carolina Martins e quero agendar um procedimento.',
 };
 
 function readVoucherConfig() {
