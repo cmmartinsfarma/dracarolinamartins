@@ -1,0 +1,54 @@
+{
+  "name": "Voucher · Dra. Carolina Martins",
+  "short_name": "Voucher",
+  "description": "Um voucher de crédito da Dra. Carolina Martins para usar em qualquer procedimento.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2EDE1",
+  "theme_color": "#5C101C",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver o voucher",
+      "short_name": "Voucher",
+      "description": "Crédito para usar em qualquer procedimento",
+      "url": "./#presente",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Como abrir",
+      "short_name": "Como abrir",
+      "description": "Passo a passo do chaveiro NFC",
+      "url": "./como-usar",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

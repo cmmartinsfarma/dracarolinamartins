@@ -62,6 +62,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^server\.js$ - [F,L]
   RewriteRule ^q/locked\.html$ - [F,L]
   RewriteRule ^q/index\.html$ - [F,L]
+  RewriteRule ^v/locked\.html$ - [F,L]
+  RewriteRule ^v/index\.html$ - [F,L]
+  RewriteRule ^v/config\.json$ - [F,L]
 </IfModule>
 
 # --- Headers de segurança ---------------------------------------------------

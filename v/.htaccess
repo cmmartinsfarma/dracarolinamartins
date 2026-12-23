@@ -1,0 +1,3 @@
+# O gate do voucher roda em PHP (sem Node): /v/ executa index.php,
+# que decide entre index.html (liberado) e locked.html (bloqueado).
+DirectoryIndex index.php index.html

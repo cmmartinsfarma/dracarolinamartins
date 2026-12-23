@@ -2,7 +2,7 @@
   "name": "dracarolinamartins-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Site institucional e página do presente do Quebra-Nozes 2026",
+  "description": "Site institucional, presente do Quebra-Nozes 2026 e voucher (/v)",
   "engines": {
     "node": ">=18"
   },

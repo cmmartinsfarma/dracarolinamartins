@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <base href="/v/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Como abrir seu voucher · Dra. Carolina Martins</title>
+  <meta name="description"
+    content="Três passos para abrir o voucher da Dra. Carolina Martins: ative o NFC e encoste o chaveiro na parte de trás do celular.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://dracarolinamartins.com.br/v/como-usar">
+  <meta name="theme-color" content="#5C101C">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F2EDE1;
+      --paper-2: #E9E2D2;
+      --ink: #211B18;
+      --ink-soft: #61564E;
+      --oxblood: #6A1A23;
+      --oxblood-deep: #4C0D16;
+      --burgundy: #5C101C;
+      --gold: #B08A4F;
+      --cream: #FFF8F3;
+      --line: color-mix(in oklab, var(--ink) 15%, transparent);
+      --line-strong: color-mix(in oklab, var(--ink) 30%, transparent);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, sans-serif;
+      --wrap: min(560px, calc(100vw - 40px));
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(120% 90% at 50% -10%, #FBF7EE 0%, var(--paper) 55%, var(--paper-2) 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: var(--wrap);
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -80px;
+      z-index: 20;
+      padding: 12px 16px;
+      background: var(--oxblood);
+      color: var(--cream);
+      font-size: .8rem;
+      text-decoration: none;
+    }
+
+    .skip:focus {
+      top: 12px;
+    }
+
+    :where(a, button, summary):focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    .top {
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand img {
+      display: block;
+      width: min(38vw, 168px);
+      height: auto;
+    }
+
+    .event-title {
+      text-align: right;
+      line-height: 1.1;
+    }
+
+    .event-title span {
+      display: block;
+      font-size: .56rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .event-title strong {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: .01em;
+      color: var(--oxblood);
+    }
+
+    /* Conteúdo */
+    main {
+      flex: 1;
+      padding: clamp(28px, 6vw, 52px) 0 clamp(34px, 7vw, 62px);
+    }
+
+    .panel-wrap {
+      position: relative;
+      padding: clamp(24px, 5vw, 42px) clamp(20px, 5vw, 38px);
+      background: color-mix(in oklab, var(--cream) 72%, transparent);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 70px -50px rgba(76, 13, 22, .55);
+    }
+
+    .panel-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid color-mix(in oklab, var(--gold) 42%, transparent);
+      pointer-events: none;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      font-size: .58rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 7vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.04;
+      text-align: center;
+      color: var(--oxblood-deep);
+      text-wrap: balance;
+    }
+
+    .rule {
+      width: 54px;
+      height: 1px;
+      margin: 18px auto;
+      background: color-mix(in oklab, var(--gold) 70%, transparent);
+    }
+
+    .spec {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      column-gap: .6em;
+      row-gap: .4em;
+      margin: 0 auto;
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .spec__item {
+      white-space: nowrap;
+    }
+
+    .spec__dot {
+      color: var(--gold);
+    }
+
+    @media (max-width: 380px) {
+      .spec__dot {
+        display: none;
+      }
+    }
+
+    /* Abas */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: clamp(20px, 4vw, 28px) 0 14px;
+    }
+
+    .tab {
+      flex: 1;
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--oxblood);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--oxblood);
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--oxblood);
+      color: var(--cream);
+    }
+
+    /* Painéis */
+    .panel {
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, #fff 55%, transparent);
+      padding: 16px 16px 18px;
+    }
+
+    .panel + .panel {
+      margin-top: 12px;
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .panel ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      font-size: .9rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .panel li + li {
+      margin-top: 6px;
+    }
+
+    .panel strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .all-phones {
+      margin-top: 12px;
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      background: color-mix(in oklab, var(--gold) 8%, transparent);
+    }
+
+    .all-phones h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .all-phones p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    /* CTA */
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      margin: clamp(20px, 4vw, 26px) 0 0;
+      padding: 0 24px;
+      border: 1px solid var(--oxblood);
+      border-radius: 2px;
+      background: var(--oxblood);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+    }
+
+    .cta:hover {
+      background: var(--oxblood-deep);
+      border-color: var(--oxblood-deep);
+      transform: translateY(-1px);
+    }
+
+    /* Fallback: "Não deu certo?" */
+    .trouble {
+      margin: 18px 0 0;
+    }
+
+    .trouble summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 20px;
+      border: 1px solid var(--oxblood);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--oxblood);
+      font-family: var(--sans);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      list-style: none;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .trouble summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .trouble summary:hover {
+      background: color-mix(in oklab, var(--oxblood) 6%, transparent);
+    }
+
+    .trouble[open] summary,
+    .trouble[open] summary:hover {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: var(--cream);
+    }
+
+    .trouble__open {
+      display: none;
+    }
+
+    .trouble[open] .trouble__closed {
+      display: none;
+    }
+
+    .trouble[open] .trouble__open {
+      display: inline;
+    }
+
+    .trouble__body {
+      padding: 18px 2px 4px;
+    }
+
+    .trouble ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: .86rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .trouble li + li {
+      margin-top: 5px;
+    }
+
+    .trouble__access {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .trouble__access p {
+      margin: 0 0 12px;
+      font-size: .82rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .trouble__access .cta {
+      margin-top: 0;
+    }
+
+    /* Rodapé */
+    .footer {
+      padding: 18px 0 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: .6rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .footer p + p {
+      margin-top: 6px;
+      font-size: .64rem;
+      letter-spacing: .03em;
+      text-transform: none;
+      opacity: .72;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta,
+      .tab {
+        transition: none;
+      }
+    }
+
+    @media print {
+
+      body {
+        background: #fff;
+        min-height: 0;
+      }
+
+      .skip,
+      .top,
+      .footer,
+      .tabs {
+        display: none !important;
+      }
+
+      main {
+        padding: 0;
+      }
+
+      .panel-wrap {
+        border: 0;
+        box-shadow: none;
+        background: #fff;
+        padding: 0;
+      }
+
+      .panel-wrap::before {
+        display: none;
+      }
+
+      .panel[hidden] {
+        display: block !important;
+      }
+
+      .trouble summary {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para as instruções</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="https://dracarolinamartins.com.br/" aria-label="Dra. Carolina Martins — site oficial">
+        <img src="assets/logo.png" width="916" height="277" alt="Carolina Martins, farmacêutica esteta">
+      </a>
+      <div class="event-title">
+        <span>Voucher</span>
+        <strong>Dra. Carolina Martins</strong>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="wrap">
+      <div class="panel-wrap">
+        <p class="kicker">Voucher Dra. Carolina Martins</p>
+        <h1>Como abrir seu voucher</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="spec"><span class="spec__item">Chaveiro abridor de latinha</span><span class="spec__dot"
+            aria-hidden="true">·</span><span class="spec__item">Etiqueta NFC</span></p>
+
+        <div class="tabs" role="tablist" aria-label="Seu celular" id="tabs" hidden>
+          <button class="tab" role="tab" id="tab-android" aria-controls="p-android" aria-selected="false"
+            tabindex="-1">Android</button>
+          <button class="tab" role="tab" id="tab-iphone" aria-controls="p-iphone" aria-selected="false"
+            tabindex="-1">iPhone</button>
+        </div>
+
+        <section class="panel" id="p-android" role="tabpanel" aria-labelledby="tab-android">
+          <h2>Android</h2>
+          <ol>
+            <li>Abra as configurações rápidas e ative o <strong>NFC</strong> (ícone com um “N”).</li>
+            <li>Desbloqueie o celular e deixe a tela acesa.</li>
+          </ol>
+          <img class="shot" src="assets/nfc-android.webp" width="640" height="360" loading="lazy"
+            alt="Chaveiro encostado no centro da parte de trás de um celular Android">
+        </section>
+
+        <section class="panel" id="p-iphone" role="tabpanel" aria-labelledby="tab-iphone">
+          <h2>iPhone</h2>
+          <ol>
+            <li>Não precisa de app. Desbloqueie e acenda a tela.</li>
+            <li>Funciona a partir do iPhone XS. Modelos mais antigos não leem a etiqueta.</li>
+          </ol>
+          <img class="shot" src="assets/nfc-iphone.webp" width="640" height="360" loading="lazy"
+            alt="Chaveiro encostado no topo da parte de trás de um iPhone">
+        </section>
+
+        <section class="all-phones">
+          <h2>Em todos os celulares</h2>
+          <p><strong>Encoste o chaveiro</strong> na parte de trás do celular até ele vibrar e abrir.
+            Aproximar não basta: encoste.</p>
+        </section>
+
+        <details class="trouble">
+          <summary>
+            <span class="trouble__closed">Não deu certo?</span>
+            <span class="trouble__open">Fechar</span>
+          </summary>
+          <div class="trouble__body">
+            <ul>
+              <li>Confira se o NFC está ligado e se a tela está acesa.</li>
+              <li>Tire a capa, principalmente se for grossa ou tiver metal.</li>
+              <li>Mova o chaveiro devagar pelas costas do celular. A antena varia por modelo.</li>
+              <li>Desative o modo avião e o modo de economia de bateria.</li>
+            </ul>
+
+            <div class="trouble__access">
+              <p>Se o chaveiro não abrir, acesse o voucher por aqui:</p>
+              <a class="cta" id="cta"
+                href="/v?utm_source=ajuda&amp;utm_medium=pagina&amp;utm_campaign=voucher">
+                Ver o voucher <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Dra. Carolina Martins · Farmacêutica Esteta · CRF/SP 125.459</p>
+      <p>Esta página não coleta dados pessoais.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       Abas por sistema (sem JS, os dois blocos ficam visíveis)
+       ============================================================ */
+    (() => {
+      const tabs = document.getElementById("tabs");
+      if (!tabs) return;
+      const list = [...tabs.querySelectorAll("[role=tab]")];
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+      const select = (tab) => {
+        list.forEach((item) => {
+          const on = item === tab;
+          item.setAttribute("aria-selected", on ? "true" : "false");
+          item.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(item.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+      };
+
+      tabs.hidden = false;
+      list.forEach((tab) => tab.addEventListener("click", () => select(tab)));
+      tabs.addEventListener("keydown", (event) => {
+        const index = list.indexOf(document.activeElement);
+        if (index < 0 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        const next = list[(index + (event.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+        next.focus();
+        select(next);
+      });
+
+      select(isIOS ? list[1] : list[0]);
+    })();
+  </script>
+
+  <script>
+    /* ============================================================
+       Medição leve, sem cookies (só evento, SO e UTM)
+       ============================================================ */
+    (() => {
+      const ua = navigator.userAgent;
+      const os = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : "other";
+
+      const send = (event) => {
+        const payload = JSON.stringify({
+          event,
+          path: location.pathname,
+          os,
+          utm: Object.fromEntries(new URLSearchParams(location.search)),
+        });
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon("/api/track", payload)) return;
+        } catch (_) { }
+        fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+        }).catch(() => { });
+      };
+
+      send("view_instructions");
+      const cta = document.getElementById("cta");
+      if (cta) cta.addEventListener("click", () => send("click_cta"));
+      const details = document.querySelector(".trouble");
+      if (details) {
+        details.addEventListener("toggle", () => {
+          if (details.open) send("open_troubleshooting");
+        });
+        window.addEventListener("beforeprint", () => {
+          details.open = true;
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

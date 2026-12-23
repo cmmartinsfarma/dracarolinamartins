@@ -55,6 +55,78 @@ const PREVIEW_KEY = process.env.QN_PREVIEW_KEY || '';
 const COOKIE_NAME = 'qn2026_activated';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 60; // 60 dias
 
+// Voucher (/v) — valores e janela em v/config.json, com override opcional por env.
+const V_COOKIE_NAME = 'v_activated';
+const V_PREVIEW_KEY = process.env.V_PREVIEW_KEY || '';
+const V_DEFAULT_END = '2027-01-31T23:59:59-03:00';
+const V_DEFAULT_CONFIG = {
+  valor: 'R$ 100',
+  aplicacao: 'em qualquer procedimento',
+  validade: '31 de janeiro de 2027',
+  validadeCurta: '31/01/2027',
+  eventoFim: V_DEFAULT_END,
+  whatsapp: '5516992133717',
+  mensagemWhatsapp:
+    'Olá! Estou com meu voucher da Dra. Carolina Martins e quero usar o crédito em um procedimento.',
+};
+
+function readVoucherConfig() {
+  const config = { ...V_DEFAULT_CONFIG };
+  try {
+    const raw = fs.readFileSync(path.join(DOCROOT, 'v', 'config.json'), 'utf8');
+    const data = JSON.parse(raw);
+    if (data && typeof data === 'object') {
+      for (const key of Object.keys(config)) {
+        if (typeof data[key] === 'string' && data[key].trim()) config[key] = data[key];
+      }
+    }
+  } catch (error) {
+    console.error('[v] não consegui ler v/config.json; usando padrões -', error.message);
+  }
+  return config;
+}
+
+function voucherActivationEnd(config) {
+  const raw = process.env.V_ACTIVATION_END || config.eventoFim || V_DEFAULT_END;
+  const end = new Date(raw);
+  if (Number.isNaN(end.getTime())) {
+    console.error('[v] V_ACTIVATION_END/eventoFim inválido; usando', V_DEFAULT_END);
+    return new Date(V_DEFAULT_END);
+  }
+  return end;
+}
+
+function renderVoucherHtml(html, config) {
+  const digits = String(config.whatsapp || '').replace(/\D/g, '');
+  const whatsapp = digits || V_DEFAULT_CONFIG.whatsapp;
+  const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(config.mensagemWhatsapp)}`;
+  const configForJs = { ...config, whatsapp };
+  const json = JSON.stringify(configForJs)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+  const esc = (value) =>
+    String(value).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+  const values = {
+    VALOR: esc(config.valor),
+    APLICACAO: esc(config.aplicacao),
+    VALIDADE: esc(config.validade),
+    VALIDADE_CURTA: esc(config.validadeCurta),
+    EVENTO_FIM: esc(config.eventoFim),
+    WA_URL: esc(waUrl),
+    CONFIG_JSON: json,
+  };
+  return html.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) =>
+    Object.prototype.hasOwnProperty.call(values, key) ? values[key] : match
+  );
+}
+
 // Portal do paciente (/acompanhamento) — mesmo contrato de lib/portal.php.
 const PORTAL_API_URL =
   process.env.ACOMPANHAMENTO_API_URL || 'https://gerenciadoria.vercel.app/api/acompanhamento';
@@ -283,6 +355,7 @@ function blockedPath(rel) {
   if (/(^|\/)(vercel\.json|package(-lock)?\.json|build-config\.js|planilha\.md)$/i.test(rel)) return true;
   // Arquivos do próprio app e configs que não devem sair pelo site.
   if (rel === 'server.js' || rel === 'config.js') return true;
+  if (/^v\/(config\.json|index\.php)$/i.test(rel)) return true;
   if (/^node_modules(\/|$)/i.test(rel)) return true;
   return false;
 }
@@ -338,17 +411,20 @@ function notFound(res, method, wantsHtml) {
    Janela de ativação do /q
    ============================================================ */
 
-function decideAccess(req, url) {
+function decideAccess(req, url, options = {}) {
+  const cookieName = options.cookieName || COOKIE_NAME;
+  const activationEnd = options.activationEnd || ACTIVATION_END;
+  const previewKey = options.previewKey !== undefined ? options.previewKey : PREVIEW_KEY;
   const cookies = parseCookies(req.headers.cookie);
-  const hasCookie = cookies[COOKIE_NAME] === '1';
+  const hasCookie = cookies[cookieName] === '1';
   const now = Date.now();
-  const inWindow = now <= ACTIVATION_END.getTime();
+  const inWindow = now <= activationEnd.getTime();
 
   let preview = null;
   const requested = url.searchParams.get('preview_state');
   if (requested === 'locked' || requested === 'active') {
     const key = url.searchParams.get('key') || req.headers['x-qn-preview-key'] || '';
-    if (PREVIEW_KEY && safeEqual(key, PREVIEW_KEY)) preview = requested;
+    if (previewKey && safeEqual(key, previewKey)) preview = requested;
   }
 
   const allowed = preview ? preview === 'active' : inWindow || hasCookie;
@@ -365,38 +441,51 @@ function decideAccess(req, url) {
   return { allowed, hasCookie, inWindow, preview, source, now };
 }
 
-async function serveGift(req, res, url) {
+async function serveGift(req, res, url, options = {}) {
   const method = req.method;
-  const decision = decideAccess(req, url);
+  const dir = options.dir || 'q';
+  const eventPath = options.path || '/q';
+  const headerPrefix = options.headerPrefix || 'X-QN';
+  const activationEnd = options.activationEnd || ACTIVATION_END;
+  const gateOptions = {
+    cookieName: options.cookieName || COOKIE_NAME,
+    activationEnd,
+    previewKey: options.previewKey,
+  };
+  const decision = decideAccess(req, url, gateOptions);
   const nowIso = new Date(decision.now).toISOString();
-  const endIso = ACTIVATION_END.toISOString();
+  const endIso = activationEnd.toISOString();
 
   const headers = {
     'X-Robots-Tag': 'noindex, nofollow',
-    'X-QN-Access': decision.source,
-    'X-QN-Now': nowIso,
-    'X-QN-End': endIso,
+    [`${headerPrefix}-Access`]: decision.source,
+    [`${headerPrefix}-Now`]: nowIso,
+    [`${headerPrefix}-End`]: endIso,
     'Cache-Control': 'private, no-store, max-age=0',
     Vary: 'Cookie, Accept-Encoding',
   };
 
   const file = decision.allowed
-    ? path.join(DOCROOT, 'q', 'index.html')
-    : path.join(DOCROOT, 'q', 'locked.html');
+    ? path.join(DOCROOT, dir, 'index.html')
+    : path.join(DOCROOT, dir, 'locked.html');
 
   let data;
   try {
     data = await fsp.readFile(file);
   } catch (error) {
-    console.error('[q] não consegui ler', file, '-', error.message);
+    console.error(`[${dir}] não consegui ler`, file, '-', error.message);
     return sendText(res, 500, 'Serviço indisponível.', method);
   }
 
-  if (!decision.allowed) headers['X-QN-Locked'] = '1';
+  if (decision.allowed && typeof options.render === 'function') {
+    data = Buffer.from(options.render(data.toString('utf8')), 'utf8');
+  }
+
+  if (!decision.allowed) headers[`${headerPrefix}-Locked`] = '1';
 
   if (decision.allowed && !decision.hasCookie && !decision.preview) {
     const cookie = [
-      `${COOKIE_NAME}=1`,
+      `${gateOptions.cookieName}=1`,
       `Max-Age=${COOKIE_MAX_AGE}`,
       'Path=/',
       'HttpOnly',
@@ -411,7 +500,7 @@ async function serveGift(req, res, url) {
     if (userAgent && !BOT_RE.test(userAgent)) {
       appendEvent({
         event: 'gift_open',
-        path: '/q',
+        path: eventPath,
         os: osFromUserAgent(userAgent),
         utm: utmFromSearchParams(url.searchParams),
         tag: tagFromSearchParams(url.searchParams) || undefined,
@@ -1004,10 +1093,59 @@ async function handle(req, res) {
     return res.end(body);
   }
 
+  // Painel de diagnóstico do voucher protegido pela chave de preview
+  if (rel === '__v-status') {
+    if (!V_PREVIEW_KEY) return notFound(res, req.method, false);
+    const key = url.searchParams.get('key') || req.headers['x-v-preview-key'] || '';
+    if (!safeEqual(key, V_PREVIEW_KEY)) return notFound(res, req.method, false);
+    const voucherConfig = readVoucherConfig();
+    const voucherEnd = voucherActivationEnd(voucherConfig);
+    const decision = decideAccess(req, new URL(url.pathname, 'https://x'), {
+      cookieName: V_COOKIE_NAME,
+      activationEnd: voucherEnd,
+      previewKey: V_PREVIEW_KEY,
+    });
+    const body = Buffer.from(
+      JSON.stringify(
+        {
+          now: new Date(decision.now).toISOString(),
+          end: voucherEnd.toISOString(),
+          window: decision.inWindow ? 'open' : 'closed',
+          cookie: decision.hasCookie,
+          allowed: decision.allowed,
+          source: decision.source,
+        },
+        null,
+        2
+      )
+    );
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': body.length,
+    });
+    return res.end(body);
+  }
+
   // Presente do Quebra-Nozes: janela de ativação
   if (rel === 'q' || rel === 'q/index.html' || rel === 'q/locked.html') {
     if (rel === 'q/locked.html') return notFound(res, req.method, true);
     return serveGift(req, res, url);
+  }
+
+  // Voucher: janela de ativação (config em v/config.json)
+  if (rel === 'v' || rel === 'v/index.html' || rel === 'v/locked.html') {
+    if (rel === 'v/locked.html') return notFound(res, req.method, true);
+    const voucherConfig = readVoucherConfig();
+    return serveGift(req, res, url, {
+      dir: 'v',
+      path: '/v',
+      cookieName: V_COOKIE_NAME,
+      activationEnd: voucherActivationEnd(voucherConfig),
+      previewKey: V_PREVIEW_KEY,
+      headerPrefix: 'X-V',
+      render: (html) => renderVoucherHtml(html, voucherConfig),
+    });
   }
 
   return serveStatic(req, res, rel);
@@ -1040,6 +1178,7 @@ function main() {
   server.listen(PORT, HOST, () => {
     console.log(`[server] http://${HOST}:${PORT} · docroot ${DOCROOT}`);
     console.log(`[server] janela do /q até ${ACTIVATION_END.toISOString()}`);
+    console.log(`[server] janela do /v até ${voucherActivationEnd(readVoucherConfig()).toISOString()}`);
     console.log(`[server] preview ${PREVIEW_KEY ? 'habilitado' : 'desabilitado'}`);
   });
 
