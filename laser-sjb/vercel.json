@@ -11,7 +11,7 @@
           "value": "laserday-sjb.vercel.app"
         }
       ],
-      "destination": "https://dracarolinamartins.com.br/laser-sjb/:path*",
+      "destination": "https://dracarolinamartins.com.br/laser/:path*",
       "statusCode": 308
     }
   ]

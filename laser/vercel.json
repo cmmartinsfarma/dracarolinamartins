@@ -1,18 +1,5 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "laserday.vercel.app"
-        }
-      ],
-      "destination": "https://dracarolinamartins.com.br/laser/:path*",
-      "statusCode": 308
-    }
-  ]
+  "cleanUrls": true
 }
