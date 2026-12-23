@@ -1,8 +1,7 @@
 /* Voucher — cache mínimo da página */
-const CACHE = "v-2027-v4";
+const CACHE = "v-2027-v5";
 const ASSETS = [
   "./",
-  "./index.html",
   "./manifest.webmanifest",
   "./assets/logo.png",
   "./assets/icon-180.png",

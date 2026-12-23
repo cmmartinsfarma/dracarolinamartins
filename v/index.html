@@ -30,6 +30,7 @@
       const show = !reduce && (forced === "1" || (forced !== "0" && !seen));
       window.__vEnvelope = show;
       document.documentElement.classList.toggle("has-envelope", show);
+      if (!show) document.documentElement.classList.add("is-revealed");
     })();
   </script>
   <link rel="icon" href="assets/icon-192.png" sizes="192x192">
@@ -3198,6 +3199,36 @@
       padding: 26px 0 34px;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      html.is-revealed .gift-hero__copy>* {
+        animation: giftRise .8s var(--ease) both;
+      }
+
+      html.is-revealed .gift-hero__copy>*:nth-child(2) {
+        animation-delay: .06s;
+      }
+
+      html.is-revealed .gift-hero__copy>*:nth-child(3) {
+        animation-delay: .12s;
+      }
+
+      html.is-revealed .gift-hero__gift {
+        animation: giftRise .9s .08s var(--ease) both;
+      }
+
+      @keyframes giftRise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
     @media (max-width: 920px) {
       .gift-hero__inner {
         grid-template-columns: 1fr;
@@ -3369,7 +3400,7 @@
         </div>
 
         <div class="gift-hero__gift">
-          <article class="voucher-card" aria-labelledby="titulo-presente">
+          <article class="voucher-card" id="presente" aria-labelledby="titulo-presente">
             <div class="voucher-card__main">
               <h2 class="voucher-card__eyebrow" id="titulo-presente">Voucher-presente</h2>
               <p class="voucher-card__for">Para você</p>
@@ -3460,6 +3491,7 @@
       if (!window.__vEnvelope) {
         reveal.remove();
         root.classList.remove("has-envelope");
+        root.classList.add("is-revealed");
         return;
       }
 
@@ -3479,6 +3511,7 @@
         window.setTimeout(() => {
           reveal.classList.add("is-leaving");
           root.classList.remove("has-envelope");
+          root.classList.add("is-revealed");
         }, 950);
         window.setTimeout(() => reveal.remove(), 1550);
       };
@@ -3531,28 +3564,6 @@
     document.querySelectorAll("[data-event]").forEach((el) => {
       el.addEventListener("click", () => track(el.dataset.event));
     });
-
-    /* ============================================================
-       CTA fixo no mobile
-       ============================================================ */
-    const sticky = document.querySelector(".sticky");
-    const hero = document.querySelector(".hero");
-    const couponBtn = document.querySelector(".coupon__stub .btn");
-    if (sticky && hero && "IntersectionObserver" in window) {
-      let heroOut = false;
-      let couponIn = false;
-      const updateSticky = () => sticky.classList.toggle("is-on", heroOut && !couponIn);
-      new IntersectionObserver(
-        ([entry]) => { heroOut = !entry.isIntersecting; updateSticky(); },
-        { threshold: 0.05 }
-      ).observe(hero);
-      if (couponBtn) {
-        new IntersectionObserver(
-          ([entry]) => { couponIn = entry.isIntersecting; updateSticky(); },
-          { threshold: 0.1 }
-        ).observe(couponBtn);
-      }
-    }
 
     /* ============================================================
        Fio dourado de progresso
