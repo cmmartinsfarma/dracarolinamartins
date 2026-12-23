@@ -1,11 +1,11 @@
 /* Quebra-Nozes 2026 — cache mínimo da lembrança */
-const CACHE = "qn-2026-v13";
+const CACHE = "qn-2026-v14";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/carolina.webp",
-  "./assets/logo.png",
+  "./assets/logo.png?v=3",
   "./assets/liberte-dance-studio.png",
   "./assets/nutcracker-ultra.webp",
   "./assets/icon-180.png",
