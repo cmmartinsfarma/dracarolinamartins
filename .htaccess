@@ -51,6 +51,8 @@ ErrorDocument 404 /404.html
   RewriteRule \.tsx$ - [F,L]
   RewriteRule \.mjs$ - [F,L]
   RewriteRule ^q/originkit(/|$) - [F,L]
+  # Pasta de skills/agentes locais de desenvolvimento (não publicar)
+  RewriteRule ^\.(agents|opencode)(/|$) - [F,L]
   # Config do root não é pública (a do /linktree é carregada pela página)
   RewriteRule ^config\.js$ - [F,L]
   # Pastas fora do site: medição, impressão, includes PHP e laboratório

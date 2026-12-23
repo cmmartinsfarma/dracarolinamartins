@@ -72,7 +72,7 @@ Variáveis de ambiente opcionais:
 - **Vercel:** o projeto deve usar a raiz do repositório (`vercel.json` com `outputDirectory: "."`), responsável pelo redirect de `dracarolinamartins.vercel.app` para `dracarolinamartins.com.br`.
 - **Landing pages de campanha:** `laser/` e `laser-sjb/` são servidas em `dracarolinamartins.com.br/laser/` e `dracarolinamartins.com.br/laser-sjb/`; também têm `package.json` e `vercel.json` próprios e podem ser publicadas como projetos separados na Vercel, com raiz na respectiva pasta. A URL antiga `/sao-joaquim/` redireciona (301) para `/laser-sjb/`.
 
-O `.htaccess` e o `server.js` bloqueiam acesso público a `data/`, `print/`, `lib/`, `scrollcraft/`, `reports/`, `server.js`, `config.js` (raiz), `package*.json`, `vercel.json`, `build-config.js`, `template/` das campanhas, READMEs, `PLANILHA.md` e fontes do originkit.
+O `.htaccess` e o `server.js` bloqueiam acesso público a `data/`, `print/`, `lib/`, `scrollcraft/`, `reports/`, `server.js`, `config.js` (raiz), `package*.json`, `vercel.json`, `build-config.js`, `template/` das campanhas, READMEs, `PLANILHA.md`, fontes do originkit e às pastas de desenvolvimento `.agents/` e `.opencode/`.
 
 ## Legado: Naturalmente Pronta
 
