@@ -2732,32 +2732,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .reveal__envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      border-radius: 5px;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .62) 50%, transparent 62%);
-      transform: translateX(-135%);
-      clip-path: inset(0 round 5px);
-      animation: envelopeGlint 4.8s 1.1s ease-in-out infinite;
-    }
-
-    @keyframes envelopeGlint {
-
-      0%,
-      58% {
-        transform: translateX(-135%);
-      }
-
-      76%,
-      100% {
-        transform: translateX(135%);
-      }
-    }
-
     .reveal__envelope::after {
       content: "";
       position: absolute;
@@ -2929,10 +2903,6 @@
       }
     }
 
-    .reveal.is-open .reveal__envelope::before {
-      display: none;
-    }
-
     @keyframes revealPulse {
 
       0%,
@@ -2993,10 +2963,6 @@
       .voucher-card__sheen,
       .reveal__sparks {
         display: none !important;
-      }
-
-      .reveal__envelope::before {
-        animation: none;
       }
     }
 
