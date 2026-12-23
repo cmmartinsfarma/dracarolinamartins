@@ -15,6 +15,7 @@ declare(strict_types=1);
  */
 
 require __DIR__ . '/../lib/events.php';
+require __DIR__ . '/../lib/voucher.php';
 
 const PREVIEW_KEY = '';
 const COOKIE_NAME = 'v_activated';
@@ -22,32 +23,6 @@ const COOKIE_TTL = 5184000; // 60 dias
 const COOKIE_PATH = '/';
 
 date_default_timezone_set('America/Sao_Paulo');
-
-function voucher_config(): array
-{
-    $defaults = [
-        'valor' => 'R$ 100',
-        'aplicacao' => 'em qualquer procedimento',
-        'validade' => '31 de janeiro de 2027',
-        'validadeCurta' => '31/01/2027',
-        'eventoFim' => '2027-01-31T23:59:59-03:00',
-        'whatsapp' => '5516992133717',
-        'mensagemWhatsapp' => 'Olá! Estou com meu voucher da Dra. Carolina Martins e quero usar o crédito em um procedimento.',
-    ];
-
-    $raw = @file_get_contents(__DIR__ . '/config.json');
-    $data = is_string($raw) ? json_decode($raw, true) : null;
-    if (!is_array($data)) {
-        return $defaults;
-    }
-
-    foreach ($defaults as $key => $fallback) {
-        if (!isset($data[$key]) || !is_string($data[$key]) || trim($data[$key]) === '') {
-            $data[$key] = $fallback;
-        }
-    }
-    return $data;
-}
 
 function voucher_render(string $html, array $config): string
 {

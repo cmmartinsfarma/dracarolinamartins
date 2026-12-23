@@ -20,7 +20,7 @@ Site institucional e página do presente do Quebra-Nozes 2026 da **Dra. Carolina
 | `/v/como-usar` | Tutorial do chaveiro NFC do voucher (fora do gate) |
 | `/acompanhamento/` | Portal privado da paciente por tag NFC (ver `acompanhamento/README.md`) |
 | `/acompanhamento/privacidade` | Aviso de Privacidade do acompanhamento |
-| `/painel/` | Leitura da medição anônima, protegida por senha (ver `painel/README.md`) |
+| `/painel/` | Leitura da medição anônima + edição do voucher (`/painel/voucher.php`), protegidos por senha (ver `painel/README.md`) |
 | `/api/track` | Endpoint anônimo de eventos do tutorial |
 
 ## Estrutura

@@ -53,6 +53,17 @@ Tudo que muda de campanha fica neste arquivo; o PHP e o Node leem o mesmo arquiv
 
 > Os valores acima são um exemplo inicial. Ajuste antes de publicar.
 
+### Edição pelo painel (recomendado)
+
+Entre em `https://dracarolinamartins.com.br/painel/` com a senha do painel e abra
+**Editar voucher** (ou acesse `/painel/voucher.php`). O formulário altera valor, aplicação,
+validade, fim da ativação, WhatsApp e mensagem.
+
+As alterações são gravadas em `data/voucher-config.json`, que tem prioridade sobre
+`v/config.json`, fica fora do Git e é bloqueado pelo `.htaccess`. Assim o valor editado
+não é perdido no próximo deploy. O botão **Restaurar padrão do repositório** apaga esse
+override e volta aos valores de `v/config.json`.
+
 ### Overrides opcionais por ambiente
 
 - `V_ACTIVATION_END`: sobrescreve `eventoFim` (ISO-8601) no PHP e no Node.
@@ -89,7 +100,9 @@ O `.htaccess` da raiz bloqueia acesso direto a `v/index.html`, `v/locked.html` e
 | `v/index.html` | Template da página do voucher (valores substituídos pelo gate) |
 | `v/index.php` | Gate em PHP (produção) |
 | `v/locked.html` | Tela “Ativação do voucher encerrada” |
-| `v/config.json` | Valor, aplicação, validade, WhatsApp e fim da janela |
+| `v/config.json` | Valor, aplicação, validade, WhatsApp e fim da janela (padrão do repositório) |
+| `painel/voucher.php` | Editor protegido por senha; grava em `data/voucher-config.json` |
+| `lib/voucher.php` | Carrega `v/config.json` + override `data/voucher-config.json` |
 | `v/como-usar.html` | Tutorial do chaveiro NFC (fora do gate) |
 | `v/manifest.webmanifest` | Manifest PWA do voucher |
 | `v/sw.js` | Service worker (cache mínimo, ignora `X-V-Locked`) |

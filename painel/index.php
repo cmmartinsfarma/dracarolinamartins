@@ -11,29 +11,18 @@ declare(strict_types=1);
  * Acesso por senha (hash abaixo), sessão de servidor e noindex.
  */
 
-const PAINEL_HASH  = '$2y$10$.fKKGa87250lMU7oW089fOcrUtknSal6W/z..WAxzqQ55dId4z/fG';
+require __DIR__ . '/../lib/painel.php';
+
 const EVENTS_DIR   = __DIR__ . '/../data';
 const TZ_NAME      = 'America/Sao_Paulo';
-
-$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 
 header('Cache-Control: no-store, max-age=0');
 header('X-Robots-Tag: noindex, nofollow');
 
-session_name('qn_painel');
-session_set_cookie_params([
-    'lifetime' => 0,
-    'path'     => '/painel/',
-    'secure'   => $https,
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
-session_start();
+painel_session_start();
 
 if (isset($_GET['sair'])) {
-    $_SESSION = [];
-    session_destroy();
+    painel_logout();
     header('Location: /painel/');
     exit;
 }
@@ -612,6 +601,7 @@ $nomeMes = static function (string $ym) use ($meses): string {
               <noscript><button class="tool" type="submit">Ver</button></noscript>
             </form>
           <?php endif; ?>
+          <a class="tool" href="/painel/voucher.php">Editar voucher</a>
           <a class="tool" href="/painel/?sair=1">Sair</a>
         </div>
       </header>

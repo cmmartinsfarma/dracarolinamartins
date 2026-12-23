@@ -1,13 +1,16 @@
-# /painel — leitura da medição
+# /painel — medição e edição do voucher
 
-Painel de leitura **somente leitura** dos eventos anônimos do presente do Quebra-Nozes.
-Substitui o download manual do `.jsonl`: mostra aberturas por dia, por chip, por sistema
-e por origem, além do funil do tutorial.
+Painel protegido por senha com duas telas:
 
-- **URL:** `https://dracarolinamartins.com.br/painel/`
-- **Login:** senha única, verificada contra o hash em `PAINEL_HASH` (topo de `index.php`).
-  A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/`.
-- **Sem senha não há dado:** a página entrega só o formulário; o log não é lido nem citado.
+- `/painel/` — leitura **somente leitura** dos eventos anônimos do presente e do voucher.
+- `/painel/voucher.php` — editor do voucher (`/v`): valor, aplicação, validade, fim da
+  ativação, WhatsApp e mensagem. Grava em `data/voucher-config.json` (fora do Git e
+  bloqueado pelo `.htaccess`), com prioridade sobre `v/config.json`.
+
+- **Login:** senha única, verificada contra o hash em `lib/painel.php` (`PAINEL_HASH`).
+  A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/` — o mesmo login vale
+  para a medição e para o editor do voucher.
+- **Sem senha não há dado:** as páginas entregam só o formulário; o log não é lido nem citado.
 - **`noindex,nofollow`** por meta tag e por `X-Robots-Tag`, com `Cache-Control: no-store`.
 
 ## De onde vêm os números
@@ -31,8 +34,8 @@ Sem UTM entra como “Direto, sem UTM”.
 php -r "echo password_hash('NOVA-SENHA', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
-Cole o resultado em `PAINEL_HASH` e faça deploy. Sessões já abertas continuam válidas
-até expirarem; para derrubar todas, apague os arquivos de sessão do PHP no servidor.
+Cole o resultado em `PAINEL_HASH` (em `lib/painel.php`) e faça deploy. Sessões já abertas
+continuam válidas até expirarem; para derrubar todas, apague os arquivos de sessão do PHP no servidor.
 
 ## Baixar o log
 
@@ -43,4 +46,6 @@ O botão **Baixar .jsonl** exige sessão e serve o arquivo do mês selecionado c
 ## Estrutura
 
 - `index.php` — login, leitura e renderização (sem dependências, sem JavaScript).
+- `voucher.php` — editor do voucher, grava `../data/voucher-config.json` via `lib/voucher.php`.
+- `../lib/painel.php` — hash da senha e sessão compartilhada entre as duas telas.
 - `.htaccess` — `DirectoryIndex index.php` (o global aponta para `index.html`).

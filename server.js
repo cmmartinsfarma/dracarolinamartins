@@ -72,16 +72,24 @@ const V_DEFAULT_CONFIG = {
 
 function readVoucherConfig() {
   const config = { ...V_DEFAULT_CONFIG };
-  try {
-    const raw = fs.readFileSync(path.join(DOCROOT, 'v', 'config.json'), 'utf8');
-    const data = JSON.parse(raw);
-    if (data && typeof data === 'object') {
-      for (const key of Object.keys(config)) {
-        if (typeof data[key] === 'string' && data[key].trim()) config[key] = data[key];
+  const sources = [
+    path.join(DOCROOT, 'v', 'config.json'),
+    path.resolve(ROOT, process.env.QN_DATA_DIR || 'data', 'voucher-config.json'),
+  ];
+  for (const file of sources) {
+    try {
+      const raw = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+      const data = JSON.parse(raw);
+      if (data && typeof data === 'object') {
+        for (const key of Object.keys(config)) {
+          if (typeof data[key] === 'string' && data[key].trim()) config[key] = data[key].trim();
+        }
+      }
+    } catch (error) {
+      if (file.endsWith(path.join('v', 'config.json'))) {
+        console.error('[v] não consegui ler v/config.json; usando padrões -', error.message);
       }
     }
-  } catch (error) {
-    console.error('[v] não consegui ler v/config.json; usando padrões -', error.message);
   }
   return config;
 }
