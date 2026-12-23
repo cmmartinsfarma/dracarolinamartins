@@ -2905,6 +2905,421 @@
         display: none !important;
       }
     }
+
+    /* ============================================================
+       Layout: cartão-presente em destaque (uma dobra)
+       ============================================================ */
+    .gift-page {
+      position: relative;
+      padding: clamp(18px, 3vw, 38px) 0 clamp(22px, 3.6vw, 42px);
+    }
+
+    .gift-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gift-hero::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -20% -18% auto 32%;
+      height: 110%;
+      background:
+        radial-gradient(ellipse at 68% 38%, rgba(176, 138, 79, .15), transparent 56%),
+        radial-gradient(ellipse at 20% 90%, rgba(106, 26, 35, .05), transparent 58%);
+      pointer-events: none;
+    }
+
+    .gift-hero__inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      gap: clamp(28px, 4.5vw, 64px);
+      align-items: center;
+      min-height: clamp(430px, calc(100svh - 240px), 620px);
+    }
+
+    .gift-hero__copy {
+      min-width: 0;
+    }
+
+    .gift-hero h1 {
+      margin: 18px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: -.025em;
+    }
+
+    .gift-hero h1 em {
+      font-style: italic;
+      color: var(--oxblood);
+    }
+
+    .gift-hero__lede {
+      margin: 0;
+      max-width: 36ch;
+      font-size: clamp(.95rem, 1.2vw, 1.06rem);
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .gift-hero__lede strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .gift-hero__gift {
+      min-width: 0;
+    }
+
+    .voucher-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      overflow: hidden;
+      border: 1px solid rgba(176, 138, 79, .72);
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(176, 138, 79, .18), transparent 42%),
+        linear-gradient(135deg, #FBF6EC 0%, #EFE5D4 100%);
+      box-shadow:
+        0 42px 90px -48px rgba(33, 27, 24, .66),
+        0 8px 24px -18px rgba(76, 13, 22, .35);
+      transform: rotate(.35deg);
+    }
+
+    .voucher-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      z-index: 3;
+      border: 1px solid rgba(176, 138, 79, .42);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .voucher-card::after {
+      content: "";
+      position: absolute;
+      top: -110px;
+      right: -90px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(176, 138, 79, .2), transparent 68%);
+      pointer-events: none;
+    }
+
+    .voucher-card__main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: clamp(24px, 3.6vw, 42px);
+    }
+
+    .voucher-card__eyebrow {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .voucher-card__for {
+      margin: 10px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      color: var(--ink-soft);
+    }
+
+    .voucher-card__value {
+      margin: 8px 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 6.4vw, 5.8rem);
+      font-weight: 500;
+      line-height: .9;
+      letter-spacing: -.045em;
+      color: var(--oxblood);
+      white-space: nowrap;
+    }
+
+    .voucher-card__value small {
+      margin-left: 8px;
+      font-family: var(--sans);
+      font-size: .15em;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      vertical-align: super;
+      color: var(--oxblood);
+    }
+
+    .voucher-card__desc {
+      margin: 0;
+      max-width: 18ch;
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .voucher-card__meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: clamp(18px, 2.6vw, 26px);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .voucher-card__meta span {
+      display: block;
+      margin-bottom: 4px;
+      font-size: .52rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .voucher-card__meta strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .voucher-card__stub {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: clamp(22px, 3.2vw, 34px);
+      border-left: 1px dashed rgba(33, 27, 24, .28);
+      background: linear-gradient(180deg, rgba(176, 138, 79, .08), rgba(176, 138, 79, .02));
+    }
+
+    .voucher-card__stub::before,
+    .voucher-card__stub::after {
+      content: "";
+      position: absolute;
+      left: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid rgba(176, 138, 79, .5);
+    }
+
+    .voucher-card__stub::before { top: -10px; }
+    .voucher-card__stub::after { bottom: -10px; }
+
+    .voucher-card__seal {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 1px solid rgba(210, 174, 108, .6);
+      box-shadow: inset 0 0 0 3px rgba(255, 248, 243, .06);
+      color: #E4C48B;
+      font-size: .72rem;
+      line-height: 1;
+    }
+
+    .voucher-card__stub p {
+      margin: 0;
+      padding-right: 36px;
+      font-size: .8rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .voucher-card__stub strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .voucher-card__stub .btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 8px;
+    }
+
+    .voucher-card__signature {
+      width: 104px;
+      height: auto;
+      margin-top: 10px;
+      opacity: .84;
+      align-self: center;
+    }
+
+    .voucher-card__edition {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      font-size: .52rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .gift-note {
+      margin: 16px 0 0;
+      max-width: 70ch;
+      font-size: .68rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .footer.footer--voucher {
+      padding: 26px 0 34px;
+    }
+
+    @media (max-width: 920px) {
+      .gift-hero__inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        min-height: 0;
+      }
+
+      .gift-hero__copy {
+        text-align: center;
+      }
+
+      .gift-hero__copy .kicker {
+        justify-content: center;
+      }
+
+      .gift-hero h1 {
+        margin: 12px 0;
+        font-size: clamp(2.15rem, 8.6vw, 3.1rem);
+      }
+
+      .gift-hero__lede {
+        max-width: 44ch;
+        margin-inline: auto;
+      }
+
+      .voucher-card {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .gift-page {
+        padding-top: 16px;
+      }
+
+      .gift-hero__inner {
+        gap: 18px;
+      }
+
+      .gift-hero h1 {
+        margin: 9px 0;
+        font-size: clamp(2rem, 9vw, 2.5rem);
+      }
+
+      .gift-hero__lede {
+        font-size: .88rem;
+        line-height: 1.58;
+      }
+
+      .voucher-card {
+        grid-template-columns: 1fr;
+      }
+
+      .voucher-card::before {
+        inset: 6px;
+      }
+
+      .voucher-card__main {
+        padding: 20px 18px 16px;
+      }
+
+      .voucher-card__for {
+        margin-top: 6px;
+        font-size: 1.02rem;
+      }
+
+      .voucher-card__value {
+        margin: 5px 0 4px;
+        font-size: clamp(3rem, 15.4vw, 4.2rem);
+      }
+
+      .voucher-card__desc {
+        max-width: none;
+        font-size: 1.22rem;
+      }
+
+      .voucher-card__meta {
+        margin-top: 13px;
+        padding-top: 11px;
+        gap: 10px;
+      }
+
+      .voucher-card__meta strong {
+        font-size: .95rem;
+      }
+
+      .voucher-card__stub {
+        padding: 16px 18px 18px;
+        border-left: 0;
+        border-top: 1px dashed rgba(33, 27, 24, .28);
+      }
+
+      .voucher-card__stub::before,
+      .voucher-card__stub::after {
+        display: none;
+      }
+
+      .voucher-card__seal {
+        top: 13px;
+        right: 14px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .voucher-card__stub .btn {
+        margin-top: 5px;
+      }
+
+      .voucher-card__signature {
+        width: 92px;
+        margin-top: 6px;
+      }
+
+      .gift-note {
+        margin-top: 12px;
+        font-size: .64rem;
+      }
+
+      .footer.footer--voucher {
+        padding-bottom: 34px;
+      }
+    }
   </style>
 </head>
 
@@ -2941,87 +3356,59 @@
     </div>
   </header>
 
-  <main id="conteudo">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="titulo">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1 id="titulo">
-            <span class="hero__line">Um <em>presente</em><br>pra você</span>
-            <span class="hero__line hero__line--right">Um <em>cuidado</em><br>pra sua pele.</span>
-          </h1>
-          <p class="lede">
+  <main id="conteudo" class="gift-page">
+    <section class="gift-hero" aria-labelledby="titulo">
+      <div class="wrap gift-hero__inner">
+        <div class="gift-hero__copy">
+          <p class="kicker">Voucher-presente</p>
+          <h1 id="titulo">Um <em>presente</em><br>pra cuidar de você.</h1>
+          <p class="gift-hero__lede">
             Alguém especial escolheu este cuidado pra você: um
             <strong>voucher-presente</strong> para usar em qualquer procedimento com a Dra. Carolina Martins.
           </p>
-          <div class="actions">
-            <a class="btn btn--primary btn--hero" href="#presente">
-              Ver meu voucher <span class="btn__arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
         </div>
 
-        <div class="hero__art">
-          <div class="arch">
-            <span class="arch__star" aria-hidden="true">✦</span>
-            <img src="assets/carolina.webp" width="800" height="1000" fetchpriority="high" decoding="async"
-              alt="Dra. Carolina Martins, farmacêutica esteta, sorrindo">
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="gift-hero__gift">
+          <article class="voucher-card" aria-labelledby="titulo-presente">
+            <div class="voucher-card__main">
+              <h2 class="voucher-card__eyebrow" id="titulo-presente">Voucher-presente</h2>
+              <p class="voucher-card__for">Para você</p>
+              <p class="voucher-card__value"><span data-bind="valor">{{VALOR}}</span><small>de crédito</small></p>
+              <p class="voucher-card__desc" data-bind="aplicacao">{{APLICACAO}}</p>
+              <div class="voucher-card__meta">
+                <div>
+                  <span>Válido até</span>
+                  <strong data-bind="validadeCurta">{{VALIDADE_CURTA}}</strong>
+                </div>
+                <div>
+                  <span>Onde atendo</span>
+                  <strong>Ribeirão Preto e São Joaquim da Barra</strong>
+                </div>
+              </div>
+            </div>
+            <div class="voucher-card__stub">
+              <span class="voucher-card__seal" aria-hidden="true">✦</span>
+              <p><strong>Apresente este chaveiro</strong> na clínica.</p>
+              <p>Atendimento com hora marcada.</p>
+              <a class="btn btn--primary" data-wa data-event="cta_coupon" href="{{WA_URL}}"
+                target="_blank" rel="noopener">
+                Agendar pelo WhatsApp
+              </a>
+              <img class="voucher-card__signature" src="assets/logo.png?v=2" width="916" height="277" alt=""
+                aria-hidden="true">
+              <div class="voucher-card__edition"><span>Voucher-presente</span><span>Dra. Carolina Martins</span></div>
+            </div>
+          </article>
 
-    <!-- INFORMAÇÕES DO VOUCHER -->
-    <section class="program-band" aria-label="Informações do voucher">
-      <div class="wrap program-band__grid">
-        <div class="program-band__cell">
-          <span>Válido até</span>
-          <strong data-bind="validadeCurta">{{VALIDADE_CURTA}}</strong>
-          <small>Apresente o chaveiro na clínica</small>
+          <p class="gift-note">
+            Voucher-presente válido para qualquer procedimento estético da clínica, após avaliação individual. Não cumulativo com outras promoções e não conversível em dinheiro.
+          </p>
         </div>
-        <div class="program-band__cell">
-          <span>Onde usar</span>
-          <strong>Qualquer <em>procedimento</em></strong>
-          <small>Com a Dra. Carolina Martins · Ribeirão Preto e São Joaquim da Barra</small>
-        </div>
-      </div>
-    </section>
-
-    <!-- VOUCHER -->
-    <section class="section gift" id="presente" aria-labelledby="titulo-presente">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="num">I</span>
-          <h2 id="titulo-presente">Seu voucher-presente</h2>
-          <p>Um presente de alguém especial, para cuidar de você.</p>
-        </header>
-
-        <div class="coupon">
-          <div class="coupon__main">
-            <p class="coupon__label">Voucher-presente</p>
-            <p class="coupon__big coupon__big--voucher"><span data-bind="valor">{{VALOR}}</span><small>de crédito</small></p>
-            <p class="coupon__desc" data-bind="aplicacao">{{APLICACAO}}</p>
-          </div>
-          <div class="coupon__stub">
-            <p><strong>Apresente este chaveiro</strong> na clínica.</p>
-            <p>Válido até <strong data-bind="validadeCurta">{{VALIDADE_CURTA}}</strong>.</p>
-            <a class="btn btn--primary btn--sm" data-wa data-event="cta_coupon"
-              href="{{WA_URL}}" target="_blank" rel="noopener">
-              Agendar pelo WhatsApp
-            </a>
-            <img class="coupon__signature" src="assets/logo.png?v=2" width="916" height="277" alt="" aria-hidden="true">
-            <div class="coupon__edition"><span>Voucher-presente</span><span>Dra. Carolina Martins</span></div>
-          </div>
-        </div>
-
-        <p class="note">
-          Voucher-presente válido para qualquer procedimento estético da clínica, após avaliação individual. Não cumulativo com outras promoções e não conversível em dinheiro.
-        </p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer--voucher">
     <div class="wrap">
       <div class="footer__grid">
         <div>
@@ -3060,13 +3447,6 @@
       </p>
     </div>
   </footer>
-
-  <div class="sticky">
-    <a class="btn btn--primary" data-wa data-event="cta_sticky" href="{{WA_URL}}"
-      target="_blank" rel="noopener">
-      Agendar pelo WhatsApp
-    </a>
-  </div>
 
   <script id="voucher-config" type="application/json">{{CONFIG_JSON}}</script>
   <script>
