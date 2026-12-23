@@ -3393,21 +3393,21 @@
       }
 
       .gift-hero__copy {
-        text-align: center;
+        text-align: left;
       }
 
       .gift-hero__copy .kicker {
-        justify-content: center;
+        justify-content: flex-start;
       }
 
       .gift-hero h1 {
         margin: 0 0 12px;
-        font-size: clamp(2.15rem, 8.6vw, 3.1rem);
+        font-size: clamp(2.2rem, 8.8vw, 3.25rem);
       }
 
       .gift-hero__lede {
-        max-width: 44ch;
-        margin-inline: auto;
+        max-width: 46ch;
+        margin: 0;
       }
 
       .voucher-card {
@@ -3416,8 +3416,17 @@
     }
 
     @media (max-width: 620px) {
+      .top__inner {
+        justify-content: center;
+      }
+
+      .top .brand img {
+        width: min(46vw, 175px);
+      }
+
       .gift-page {
         padding-top: 16px;
+        padding-bottom: 24px;
       }
 
       .gift-hero__inner {
@@ -3426,12 +3435,12 @@
 
       .gift-hero h1 {
         margin: 0 0 9px;
-        font-size: clamp(2rem, 9vw, 2.5rem);
+        font-size: clamp(2.05rem, 9vw, 2.55rem);
       }
 
       .gift-hero__lede {
-        font-size: .88rem;
-        line-height: 1.58;
+        font-size: .9rem;
+        line-height: 1.6;
       }
 
       .voucher-card {
@@ -3505,6 +3514,20 @@
 
       .footer.footer--voucher {
         padding-bottom: 24px;
+      }
+
+      .footer--voucher .footer__grid {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer--voucher .footer__links {
+        justify-content: center;
+      }
+
+      .footer--voucher .footer__legal {
+        text-align: center;
       }
     }
   </style>
