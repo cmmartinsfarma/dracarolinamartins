@@ -2914,22 +2914,14 @@
     .gift-page {
       position: relative;
       padding: clamp(14px, 2.4vw, 28px) 0 clamp(16px, 2.6vw, 30px);
+      background:
+        radial-gradient(ellipse at 72% 38%, rgba(176, 138, 79, .16), transparent 55%),
+        radial-gradient(ellipse at 18% 88%, rgba(106, 26, 35, .05), transparent 58%);
     }
 
     .gift-hero {
       position: relative;
       overflow: hidden;
-    }
-
-    .gift-hero::before {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 72% 38%, rgba(176, 138, 79, .16), transparent 55%),
-        radial-gradient(ellipse at 18% 88%, rgba(106, 26, 35, .05), transparent 58%);
-      pointer-events: none;
     }
 
     .gift-hero__inner {
@@ -2947,7 +2939,7 @@
     }
 
     .gift-hero h1 {
-      margin: 18px 0 18px;
+      margin: 0 0 18px;
       font-family: var(--serif);
       font-size: clamp(2.5rem, 4.8vw, 4.4rem);
       font-weight: 400;
@@ -3262,7 +3254,7 @@
       }
 
       .gift-hero h1 {
-        margin: 12px 0;
+        margin: 0 0 12px;
         font-size: clamp(2.15rem, 8.6vw, 3.1rem);
       }
 
@@ -3286,7 +3278,7 @@
       }
 
       .gift-hero h1 {
-        margin: 9px 0;
+        margin: 0 0 9px;
         font-size: clamp(2rem, 9vw, 2.5rem);
       }
 
@@ -3397,10 +3389,6 @@
       <a class="brand" href="https://dracarolinamartins.com.br/" aria-label="Dra. Carolina Martins — site oficial">
         <img src="assets/logo.png?v=3" width="2160" height="647" alt="Carolina Martins, farmacêutica esteta">
       </a>
-      <div class="event-title">
-        <span>Voucher-presente</span>
-        <strong>Dra. Carolina Martins</strong>
-      </div>
     </div>
   </header>
 
@@ -3408,7 +3396,6 @@
     <section class="gift-hero" aria-labelledby="titulo">
       <div class="wrap gift-hero__inner">
         <div class="gift-hero__copy">
-          <p class="kicker">Para você</p>
           <h1 id="titulo">Um <em>presente</em><br>pra cuidar de você.</h1>
           <p class="gift-hero__lede">
             Alguém especial escolheu este cuidado pra você: um
