@@ -2733,6 +2733,25 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .reveal__envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      height: 42%;
+      border-radius: 5px 5px 0 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(33, 27, 24, .11), rgba(33, 27, 24, 0) 82%);
+      opacity: 0;
+      transition: opacity .5s .65s var(--ease);
+    }
+
+    .reveal.is-open .reveal__envelope::before {
+      opacity: 1;
+    }
+
     .reveal__envelope::after {
       content: "";
       position: absolute;
@@ -2811,14 +2830,13 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 54%;
+      height: 46%;
       z-index: 3;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .7), transparent 60%),
         linear-gradient(180deg, #FFFCF6 0%, #EEE2CF 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 1.25s cubic-bezier(.6, .05, .2, 1) .25s, filter 1.25s var(--ease) .25s;
       filter: drop-shadow(0 2px 2px rgba(33, 27, 24, .08));
     }
 
@@ -2930,8 +2948,25 @@
     }
 
     .reveal.is-open .reveal__flap {
-      transform: scaleY(-1);
-      filter: brightness(.97) drop-shadow(0 8px 14px rgba(33, 27, 24, .12));
+      animation: flapOpen .8s cubic-bezier(.6, .05, .2, 1) .15s both;
+    }
+
+    @keyframes flapOpen {
+      0% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      45% {
+        opacity: 1;
+        transform: scaleY(-1);
+      }
+
+      78%,
+      100% {
+        opacity: 0;
+        transform: scaleY(-1) translateY(-5%);
+      }
     }
 
     .reveal.is-open .reveal__seal {
