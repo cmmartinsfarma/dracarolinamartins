@@ -2689,7 +2689,7 @@
       justify-items: center;
       text-align: center;
       gap: clamp(18px, 4vw, 28px);
-      transition: transform .9s 2s var(--ease), opacity .8s 2.1s var(--ease);
+      transition: transform .8s 2.75s var(--ease), opacity .75s 2.8s var(--ease);
     }
 
     .reveal__kicker {
@@ -2699,6 +2699,7 @@
       letter-spacing: .22em;
       text-transform: uppercase;
       color: rgba(210, 174, 108, .92);
+      transition: opacity .4s var(--ease) .1s, transform .4s var(--ease) .1s;
     }
 
     .reveal__kicker::before {
@@ -2781,7 +2782,7 @@
       box-shadow: 0 12px 26px -18px rgba(33, 27, 24, .55);
       opacity: 0;
       transform: translateY(16%);
-      transition: transform 2.2s cubic-bezier(.2, .8, .2, 1), opacity .5s var(--ease);
+      transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) .9s, opacity .45s var(--ease) .9s;
     }
 
     .reveal__letter-kicker {
@@ -2817,7 +2818,7 @@
         linear-gradient(180deg, #FFFCF6 0%, #EEE2CF 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 1.9s cubic-bezier(.6, .05, .2, 1);
+      transition: transform 1.25s cubic-bezier(.6, .05, .2, 1) .25s;
       filter: drop-shadow(0 2px 2px rgba(33, 27, 24, .08));
     }
 
@@ -2840,7 +2841,7 @@
         inset 0 0 0 5px rgba(210, 174, 108, .28);
       color: #E4C48B;
       font-size: 1rem;
-      transition: transform 1.2s var(--ease), opacity .7s var(--ease);
+      transition: transform .6s var(--ease), opacity .5s .05s var(--ease);
     }
 
     .reveal__hint {
@@ -2851,6 +2852,7 @@
       text-transform: uppercase;
       color: rgba(255, 248, 243, .72);
       animation: revealPulse 2s ease-in-out infinite;
+      transition: opacity .3s var(--ease) .1s;
     }
 
     .reveal__sparks {
@@ -2883,8 +2885,14 @@
       background: #FFF8F3;
     }
 
+    .reveal.is-open .reveal__kicker {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
     .reveal.is-open .reveal__sparks i {
-      animation: sparkFly 2.1s var(--spark-delay, 0ms) cubic-bezier(.2, .8, .2, 1) both;
+      animation: sparkFly 1.8s cubic-bezier(.2, .8, .2, 1) both;
+      animation-delay: calc(.45s + var(--spark-delay, 0ms));
     }
 
     @keyframes sparkFly {
@@ -2942,7 +2950,7 @@
     .reveal.is-leaving {
       opacity: 0;
       pointer-events: none;
-      transition: opacity .95s var(--ease);
+      transition: opacity 1s var(--ease);
     }
 
     @media (max-height: 560px) {
@@ -3114,7 +3122,7 @@
     }
 
     html.is-revealed .voucher-card__sheen {
-      animation: cardSheen 1.35s .45s var(--ease) both;
+      animation: cardSheen 1.35s .55s var(--ease) both;
     }
 
     @keyframes cardSheen {
@@ -3757,7 +3765,7 @@
           reveal.classList.add("is-leaving");
           root.classList.remove("has-envelope");
           root.classList.add("is-revealed");
-        }, 3000);
+        }, 2900);
         window.setTimeout(() => reveal.remove(), 4000);
       };
 
