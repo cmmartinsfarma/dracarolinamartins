@@ -2977,17 +2977,25 @@
     /* ============================================================
        Layout: cartão-presente em destaque (uma dobra)
        ============================================================ */
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 72% 38%, rgba(176, 138, 79, .16), transparent 55%),
+        linear-gradient(180deg, rgba(33, 27, 24, 0) 35%, rgba(33, 27, 24, .055) 100%),
+        var(--paper);
+      background-repeat: no-repeat;
+    }
+
     .gift-page {
       position: relative;
       padding: clamp(14px, 2.4vw, 28px) 0 clamp(16px, 2.6vw, 30px);
-      background:
-        radial-gradient(ellipse at 72% 38%, rgba(176, 138, 79, .16), transparent 55%),
-        linear-gradient(180deg, rgba(33, 27, 24, 0) 40%, rgba(33, 27, 24, .055) 100%);
+      background: transparent;
     }
 
     .gift-hero {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .gift-dust {
@@ -3346,6 +3354,8 @@
 
     .footer.footer--voucher {
       padding: 20px 0 24px;
+      border-top: 0;
+      background: transparent;
     }
 
     .footer--voucher .footer__grid {
@@ -3523,8 +3533,6 @@
       .footer.footer--voucher {
         padding-top: 0;
         padding-bottom: 24px;
-        border-top: 0;
-        background: linear-gradient(180deg, #E6E1D5 0%, #E1DCD0 100%);
       }
 
       .footer--voucher .footer__grid {
