@@ -2763,15 +2763,15 @@
 
     .reveal__letter {
       position: absolute;
-      left: 10%;
-      right: 10%;
-      bottom: 6%;
+      left: 7%;
+      right: 7%;
+      bottom: 10%;
       z-index: 1;
       display: grid;
       align-content: center;
       justify-items: center;
       gap: 3px;
-      height: 88%;
+      height: 78%;
       padding: 14px;
       border: 1px solid rgba(176, 138, 79, .42);
       border-radius: 4px;
@@ -2811,14 +2811,14 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 60%;
+      height: 54%;
       z-index: 3;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .7), transparent 60%),
         linear-gradient(180deg, #FFFCF6 0%, #EEE2CF 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 1.25s cubic-bezier(.6, .05, .2, 1) .25s;
+      transition: transform 1.25s cubic-bezier(.6, .05, .2, 1) .25s, filter 1.25s var(--ease) .25s;
       filter: drop-shadow(0 2px 2px rgba(33, 27, 24, .08));
     }
 
@@ -2926,11 +2926,12 @@
     .reveal.is-open .reveal__letter {
       z-index: 4;
       opacity: 1;
-      transform: translateY(-46%) rotate(-1.5deg);
+      transform: translateY(-42%) rotate(-2deg);
     }
 
     .reveal.is-open .reveal__flap {
-      transform: rotateX(-178deg);
+      transform: scaleY(-1);
+      filter: brightness(.97) drop-shadow(0 8px 14px rgba(33, 27, 24, .12));
     }
 
     .reveal.is-open .reveal__seal {
