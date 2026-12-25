@@ -2760,7 +2760,13 @@
       border-radius: 5px;
       pointer-events: none;
       background: linear-gradient(180deg, #F3E8D7 0%, #E2D3BD 100%);
-      clip-path: polygon(0 100%, 50% 51%, 100% 100%);
+      clip-path: polygon(0 50%, 50% 51%, 100% 50%, 100% 100%, 0 100%);
+      transition: clip-path .9s var(--ease) .35s;
+    }
+
+    .reveal.is-open .reveal__envelope::after {
+      z-index: 4;
+      clip-path: polygon(0 50%, 50% 78%, 100% 50%, 100% 100%, 0 100%);
     }
 
     .reveal__envelope:hover {
@@ -2941,12 +2947,13 @@
     }
 
     .reveal.is-open .reveal__letter {
-      z-index: 4;
+      z-index: 3;
       opacity: 1;
       transform: translateY(-42%) rotate(-2deg);
     }
 
     .reveal.is-open .reveal__flap {
+      z-index: 2;
       animation: flapOpen .8s cubic-bezier(.6, .05, .2, 1) .15s both;
     }
 
