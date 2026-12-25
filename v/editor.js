@@ -16,6 +16,9 @@
     envY: 0,
     flapH: 66,
     flapScale: 0.8,
+    flapTipX: 50,
+    flapTipY: 98,
+    flapCurve: 4.5,
     sealSize: 60,
     sealX: 50,
     sealY: 50,
@@ -49,7 +52,10 @@
       title: "Aba superior",
       controls: [
         { key: "flapH", label: "Altura fechada", min: 30, max: 90, step: 1, unit: "%" },
-        { key: "flapScale", label: "Escala aberta", min: 0.3, max: 1.15, step: 0.01, unit: "x", digits: 2, mode: "open" }
+        { key: "flapScale", label: "Escala aberta", min: 0.3, max: 1.15, step: 0.01, unit: "x", digits: 2, mode: "open" },
+        { key: "flapTipX", label: "Ponta X", min: 25, max: 75, step: 0.5, unit: "%" },
+        { key: "flapTipY", label: "Ponta Y", min: 55, max: 100, step: 0.5, unit: "%" },
+        { key: "flapCurve", label: "Curvatura", min: 0, max: 10, step: 0.1, unit: "%", digits: 1 }
       ]
     },
     {
@@ -108,6 +114,28 @@
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   };
 
+  const flapBackground = () => {
+    const width = 400;
+    const height = 140;
+    const cx = (width * state.flapTipX) / 100;
+    const tipY = (height * state.flapTipY) / 100;
+    const half = (width * state.flapCurve) / 100;
+    const shoulderY = Math.max(0, tipY - half * 0.85);
+    const left = cx - half;
+    const right = cx + half;
+    const fillPath = `M0 0 H400 L${right.toFixed(1)} ${shoulderY.toFixed(1)} Q${cx.toFixed(1)} ${tipY.toFixed(1)} ${left.toFixed(1)} ${shoulderY.toFixed(1)} Z`;
+    const strokePath = `M0 0 L${left.toFixed(1)} ${shoulderY.toFixed(1)} Q${cx.toFixed(1)} ${tipY.toFixed(1)} ${right.toFixed(1)} ${shoulderY.toFixed(1)} L400 0`;
+    const svg =
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'>` +
+      `<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>` +
+      `<stop offset='0' stop-color='#FAF2E4'/><stop offset='1' stop-color='#EADBC5'/>` +
+      `</linearGradient></defs>` +
+      `<path d='${fillPath}' fill='url(#g)'/>` +
+      `<path d='${strokePath}' fill='none' stroke='#B0946A' stroke-opacity='.55' stroke-width='1.6'/>` +
+      `</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  };
+
   const applyVars = () => {
     reveal.style.setProperty("--env-max-w", `${state.envMaxW}px`);
     reveal.style.setProperty("--env-ratio", String(state.envRatio));
@@ -115,6 +143,10 @@
     reveal.style.setProperty("--env-y", `${state.envY}px`);
     reveal.style.setProperty("--flap-h", `${state.flapH}%`);
     reveal.style.setProperty("--flap-open-scale", String(-state.flapScale));
+    reveal.style.setProperty("--flap-tip-x", `${state.flapTipX}%`);
+    reveal.style.setProperty("--flap-tip-y", `${state.flapTipY}%`);
+    reveal.style.setProperty("--flap-curve", `${state.flapCurve}%`);
+    reveal.style.setProperty("--flap-bg", flapBackground());
     reveal.style.setProperty("--seal-size", `${state.sealSize}px`);
     reveal.style.setProperty("--seal-x", `${state.sealX}%`);
     reveal.style.setProperty("--seal-y", `${state.sealY}%`);
@@ -160,6 +192,10 @@
       `  --env-y: ${state.envY}px;`,
       `  --flap-h: ${state.flapH}%;`,
       `  --flap-open-scale: ${-state.flapScale};`,
+      `  --flap-tip-x: ${state.flapTipX}%;`,
+      `  --flap-tip-y: ${state.flapTipY}%;`,
+      `  --flap-curve: ${state.flapCurve}%;`,
+      `  --flap-bg: ${flapBackground()};`,
       `  --seal-size: ${state.sealSize}px;`,
       `  --seal-x: ${state.sealX}%;`,
       `  --seal-y: ${state.sealY}%;`,
