@@ -38,6 +38,10 @@ html.v-edit .reveal.is-open .reveal__seal {
   pointer-events: none;
 }
 
+html.v-edit .reveal__envelope {
+  width: min(var(--env-max-w), calc(100vw - 32px));
+}
+
 html.v-edit .reveal__envelope:hover,
 html.v-edit .reveal__envelope:active {
   transform: translate(var(--env-x), var(--env-y)) !important;

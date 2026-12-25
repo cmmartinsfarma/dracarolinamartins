@@ -49,26 +49,26 @@
       title: "Aba superior",
       controls: [
         { key: "flapH", label: "Altura fechada", min: 30, max: 90, step: 1, unit: "%" },
-        { key: "flapScale", label: "Escala aberta", min: 0.3, max: 1.15, step: 0.01, unit: "x", digits: 2 }
+        { key: "flapScale", label: "Escala aberta", min: 0.3, max: 1.15, step: 0.01, unit: "x", digits: 2, mode: "open" }
       ]
     },
     {
       title: "Selo",
       controls: [
-        { key: "sealSize", label: "Tamanho", min: 32, max: 96, step: 1, unit: "px" },
-        { key: "sealX", label: "Posição X", min: 5, max: 95, step: 0.5, unit: "%" },
-        { key: "sealY", label: "Posição Y", min: 5, max: 95, step: 0.5, unit: "%" }
+        { key: "sealSize", label: "Tamanho", min: 32, max: 96, step: 1, unit: "px", mode: "closed" },
+        { key: "sealX", label: "Posição X", min: 5, max: 95, step: 0.5, unit: "%", mode: "closed" },
+        { key: "sealY", label: "Posição Y", min: 5, max: 95, step: 0.5, unit: "%", mode: "closed" }
       ]
     },
     {
       title: "Carta-convite",
       controls: [
-        { key: "letterW", label: "Largura", min: 55, max: 96, step: 0.5, unit: "%" },
-        { key: "letterH", label: "Altura", min: 55, max: 104, step: 0.5, unit: "%" },
-        { key: "letterBottom", label: "Base", min: -5, max: 30, step: 0.5, unit: "%" },
-        { key: "letterDx", label: "Desloc. X", min: -80, max: 80, step: 1, unit: "px" },
-        { key: "letterDy", label: "Desloc. Y", min: -80, max: 80, step: 1, unit: "px" },
-        { key: "letterRot", label: "Rotação", min: -12, max: 12, step: 0.5, unit: "°" }
+        { key: "letterW", label: "Largura", min: 55, max: 96, step: 0.5, unit: "%", mode: "open" },
+        { key: "letterH", label: "Altura", min: 55, max: 104, step: 0.5, unit: "%", mode: "open" },
+        { key: "letterBottom", label: "Base", min: -5, max: 30, step: 0.5, unit: "%", mode: "open" },
+        { key: "letterDx", label: "Desloc. X", min: -80, max: 80, step: 1, unit: "px", mode: "open" },
+        { key: "letterDy", label: "Desloc. Y", min: -80, max: 80, step: 1, unit: "px", mode: "open" },
+        { key: "letterRot", label: "Rotação", min: -12, max: 12, step: 0.5, unit: "°", mode: "open" }
       ]
     },
     {
@@ -273,6 +273,9 @@
         output.textContent = formatValue(control, state[control.key]);
 
         input.addEventListener("input", () => {
+          if (control.mode && state.mode !== control.mode) {
+            state.mode = control.mode;
+          }
           state[control.key] = round(Number(input.value), control.digits != null ? control.digits : 2);
           applyVars();
         });
@@ -289,7 +292,7 @@
 
     const tip = document.createElement("p");
     tip.className = "venv-tip";
-    tip.textContent = "Arraste o envelope, o selo, a aba ou a carta direto na prévia. Use os controles para ajuste fino e clique em Copiar CSS quando terminar.";
+    tip.textContent = "Arraste o envelope, o selo, a aba ou a carta direto na prévia. Controles do selo mostram o envelope fechado; os da carta mostram aberto. Clique em Copiar CSS quando terminar.";
     scroll.appendChild(tip);
 
     panel.append(head, tools, status, scroll);

@@ -57,14 +57,16 @@ Tudo que muda de campanha fica neste arquivo; o PHP e o Node leem o mesmo arquiv
 ### Editor visual do envelope
 
 Com a sessão do painel aberta, acesse: `https://dracarolinamartins.com.br/v/?edit=1`
-(também disponível pelo botão **Editar envelope** no `/painel/`). Fora do painel,
-também é possível liberar com `&key=CHAVE` quando `V_PREVIEW_KEY` estiver definida.
+(também disponível pelo botão **Editar envelope** no `/painel/`, que passa por
+`/painel/envelope.php`). Fora do painel, também é possível liberar com `&key=CHAVE`
+quando `V_PREVIEW_KEY` estiver definida.
 
 O editor aparece por cima da tela de abertura e permite:
 
 - alternar entre **Fechado** e **Aberto**
 - arrastar envelope, selo, aba ou carta direto na prévia
-- ajustar envelope, aba, selo, carta, bolso e marca por sliders
+- ajustar envelope, aba, selo, carta, bolso e marca por sliders (controles do selo
+  mudam para o estado fechado e os da carta para o estado aberto automaticamente)
 - clicar em **Copiar CSS** para copiar o bloco `.reveal { ... }` com as variáveis
 
 O editor **não grava no servidor**: ele gera o CSS com as variáveis. Para aplicar,

@@ -49,5 +49,6 @@ O botão **Baixar .jsonl** exige sessão e serve o arquivo do mês selecionado c
 
 - `index.php` — login, leitura e renderização (sem dependências, sem JavaScript).
 - `voucher.php` — editor do voucher, grava `../data/voucher-config.json` via `lib/voucher.php`.
-- `../lib/painel.php` — hash da senha e sessão compartilhada entre as duas telas.
+- `envelope.php` — ponte protegida que renova o cookie da sessão para `/` e redireciona para `/v/?edit=1`.
+- `../lib/painel.php` — hash da senha e sessão compartilhada entre as telas.
 - `.htaccess` — `DirectoryIndex index.php` (o global aponta para `index.html`).

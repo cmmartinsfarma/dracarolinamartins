@@ -608,7 +608,7 @@ $nomeMes = static function (string $ym) use ($meses): string {
             </form>
           <?php endif; ?>
           <a class="tool" href="/painel/voucher.php">Editar voucher-presente</a>
-          <a class="tool" href="/v/?edit=1" target="_blank" rel="noopener">Editar envelope</a>
+          <a class="tool" href="/painel/envelope.php" target="_blank" rel="noopener">Editar envelope</a>
           <a class="tool" href="/painel/?sair=1">Sair</a>
         </div>
       </header>
