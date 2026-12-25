@@ -28,7 +28,7 @@
     letterDx: 0,
     letterDy: 0,
     letterRot: -1.5,
-    pocketSide: 45.8,
+    pocketSide: 0,
     pocketDip: 65.8,
     markBottom: 8
   };
@@ -80,7 +80,7 @@
     {
       title: "Bolso frontal",
       controls: [
-        { key: "pocketSide", label: "Laterais Y", min: 28, max: 62, step: 0.5, unit: "%" },
+        { key: "pocketSide", label: "Laterais Y", min: 0, max: 62, step: 0.5, unit: "%" },
         { key: "pocketDip", label: "Centro Y", min: 35, max: 88, step: 0.5, unit: "%" }
       ]
     },
