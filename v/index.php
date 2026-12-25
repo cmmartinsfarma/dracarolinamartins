@@ -24,7 +24,7 @@ const COOKIE_PATH = '/';
 
 date_default_timezone_set('America/Sao_Paulo');
 
-function voucher_render(string $html, array $config): string
+function voucher_render(string $html, array $config, bool $editMode = false): string
 {
     $whatsapp = preg_replace('/\D+/', '', $config['whatsapp']);
     if (!is_string($whatsapp) || $whatsapp === '') {
@@ -53,6 +53,9 @@ function voucher_render(string $html, array $config): string
         '{{EVENTO_FIM}}' => $esc($config['eventoFim']),
         '{{WA_URL}}' => $esc($waUrl),
         '{{CONFIG_JSON}}' => $json,
+        '{{EDITOR_BOOT}}' => $editMode ? '<script>window.__vEditMode = true;</script>' : '',
+        '{{EDITOR_HEAD}}' => $editMode ? '<link rel="stylesheet" href="editor.css?v=1">' : '',
+        '{{EDITOR_SCRIPTS}}' => $editMode ? '<script src="editor.js?v=1"></script>' : '',
     ]);
 }
 
@@ -76,6 +79,30 @@ if (!is_string($previewKey) || $previewKey === '') {
 $now = new DateTimeImmutable('now');
 $hasCookie = isset($_COOKIE[COOKIE_NAME]) && $_COOKIE[COOKIE_NAME] === '1';
 
+$editRequested = (($_GET['edit'] ?? '') === '1');
+$editAuthorized = false;
+if ($editRequested) {
+    $editKey = is_string($_GET['key'] ?? null) ? $_GET['key'] : '';
+    if ($previewKey !== '' && $editKey !== '' && hash_equals($previewKey, $editKey)) {
+        $editAuthorized = true;
+    }
+    if (!$editAuthorized && isset($_COOKIE['qn_painel'])) {
+        session_name('qn_painel');
+        if (@session_start()) {
+            $editAuthorized = !empty($_SESSION['painel_ok']);
+            session_write_close();
+        }
+    }
+    if (!$editAuthorized) {
+        http_response_code(403);
+        header('X-Robots-Tag: noindex, nofollow');
+        header('Cache-Control: no-store, max-age=0');
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor do envelope</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#4C0D16;color:#FFF8F3;font-family:system-ui,sans-serif;text-align:center;padding:24px"><main><h1 style="font-weight:500">Editor do envelope</h1><p>Entre no painel para editar o envelope.</p><p><a style="color:#E4C48B" href="/painel/?next=%2Fv%2F%3Fedit%3D1">Ir para o login do painel</a></p></main></body></html>';
+        exit;
+    }
+}
+
 $preview = null;
 if ($previewKey !== '' && isset($_GET['preview_state'])) {
     $state = $_GET['preview_state'];
@@ -86,9 +113,11 @@ if ($previewKey !== '' && isset($_GET['preview_state'])) {
 }
 
 $inWindow = $now <= $end;
-$allowed = $preview !== null ? $preview === 'active' : ($inWindow || $hasCookie);
+$allowed = $editAuthorized ? true : ($preview !== null ? $preview === 'active' : ($inWindow || $hasCookie));
 
-if ($preview !== null) {
+if ($editAuthorized) {
+    $source = 'edit';
+} elseif ($preview !== null) {
     $source = $preview === 'active' ? 'preview-active' : 'preview-locked';
 } elseif ($inWindow) {
     $source = 'window';
@@ -105,7 +134,7 @@ header('X-V-End: ' . $end->format('c'));
 header('Cache-Control: private, no-store, max-age=0');
 header('Vary: Cookie');
 
-if ($allowed && !$hasCookie && $preview === null) {
+if ($allowed && !$hasCookie && $preview === null && !$editAuthorized) {
     setcookie(COOKIE_NAME, '1', [
         'expires' => time() + COOKIE_TTL,
         'path' => COOKIE_PATH,
@@ -145,4 +174,4 @@ if (!$allowed) {
 }
 
 header('Content-Type: text/html; charset=utf-8');
-echo $allowed ? voucher_render($raw, $config) : $raw;
+echo $allowed ? voucher_render($raw, $config, $editAuthorized) : $raw;

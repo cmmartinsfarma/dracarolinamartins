@@ -18,18 +18,21 @@
   <meta property="og:description"
     content="Alguém especial escolheu este cuidado pra você. Um voucher-presente para usar em qualquer procedimento.">
   <meta property="og:locale" content="pt_BR">
+  {{EDITOR_BOOT}}
   <script>
     (() => {
       const params = new URLSearchParams(location.search);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const editMode = window.__vEditMode === true;
       let seen = false;
       try {
         seen = sessionStorage.getItem("v:envelope") === "v1";
       } catch (_) { }
       const forced = params.get("abertura");
-      const show = !reduce && (forced === "1" || (forced !== "0" && !seen));
+      const show = editMode || (!reduce && (forced === "1" || (forced !== "0" && !seen)));
       window.__vEnvelope = show;
       document.documentElement.classList.toggle("has-envelope", show);
+      document.documentElement.classList.toggle("v-edit", editMode);
       if (!show) document.documentElement.classList.add("is-revealed");
     })();
   </script>
@@ -2649,6 +2652,24 @@
        Abertura: envelope lacrado
        ============================================================ */
     .reveal {
+      --env-max-w: 430px;
+      --env-ratio: 1.7;
+      --env-x: 0px;
+      --env-y: 0px;
+      --flap-h: 66%;
+      --flap-open-scale: -.8;
+      --seal-size: 60px;
+      --seal-x: 50%;
+      --seal-y: 50%;
+      --letter-w: 84%;
+      --letter-h: 84%;
+      --letter-bottom: 8%;
+      --letter-dx: 0px;
+      --letter-dy: 0px;
+      --letter-rot: -1.5deg;
+      --mark-bottom: 8%;
+      --pocket-side: 45.8%;
+      --pocket-dip: 65.8%;
       position: fixed;
       inset: 0;
       z-index: 180;
@@ -2713,8 +2734,8 @@
     .reveal__envelope {
       position: relative;
       display: block;
-      width: min(430px, 82vw);
-      aspect-ratio: 1.7;
+      width: min(var(--env-max-w), 82vw);
+      aspect-ratio: var(--env-ratio);
       margin: 0;
       padding: 0;
       border: 1px solid rgba(128, 97, 62, .38);
@@ -2729,6 +2750,7 @@
         inset 0 -1px 0 rgba(120, 90, 55, .16);
       cursor: pointer;
       isolation: isolate;
+      transform: translate(var(--env-x), var(--env-y));
       transition: transform .55s var(--ease), box-shadow .55s var(--ease);
       -webkit-tap-highlight-color: transparent;
     }
@@ -2759,14 +2781,14 @@
       z-index: 2;
       border-radius: 3px;
       pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F6ECDD'/%3E%3Cstop offset='1' stop-color='%23E4D3BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 110 L200 158 L400 110 L400 240 L0 240 Z' fill='url(%23g)'/%3E%3Cpath d='M0 110 L200 158 L400 110 L400 122 L200 171 L0 122 Z' fill='%235C3F22' opacity='.10'/%3E%3Cpath d='M0 110 L200 158 L400 110' fill='none' stroke='%23B0946A' stroke-opacity='.62' stroke-width='1.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      background: var(--pocket-bg, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F6ECDD'/%3E%3Cstop offset='1' stop-color='%23E4D3BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 110 L200 158 L400 110 L400 240 L0 240 Z' fill='url(%23g)'/%3E%3Cpath d='M0 110 L200 158 L400 110 L400 122 L200 171 L0 122 Z' fill='%235C3F22' opacity='.10'/%3E%3Cpath d='M0 110 L200 158 L400 110' fill='none' stroke='%23B0946A' stroke-opacity='.62' stroke-width='1.6'/%3E%3C/svg%3E")) center / 100% 100% no-repeat;
       filter: drop-shadow(0 -3px 4px rgba(74, 47, 25, .24));
     }
 
     .reveal__envelope-mark {
       position: absolute;
       left: 50%;
-      bottom: 8%;
+      bottom: var(--mark-bottom);
       z-index: 5;
       display: inline-flex;
       align-items: center;
@@ -2801,7 +2823,7 @@
     }
 
     .reveal__envelope:hover {
-      transform: translateY(-2px) rotate(-.25deg);
+      transform: translate(var(--env-x), calc(var(--env-y) - 2px)) rotate(-.25deg);
       box-shadow:
         0 40px 80px -26px rgba(10, 0, 2, .84),
         0 14px 26px -14px rgba(10, 0, 2, .48),
@@ -2810,7 +2832,7 @@
     }
 
     .reveal__envelope:active {
-      transform: translateY(0) scale(.985);
+      transform: translate(var(--env-x), var(--env-y)) scale(.985);
     }
 
     .reveal__envelope:focus-visible {
@@ -2820,15 +2842,15 @@
 
     .reveal__letter {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 8%;
+      left: calc((100% - var(--letter-w)) / 2);
+      bottom: var(--letter-bottom);
       z-index: 1;
       display: grid;
       align-content: center;
       justify-items: center;
       gap: 3px;
-      height: 84%;
+      width: var(--letter-w);
+      height: var(--letter-h);
       padding: 14px;
       border: 1px solid rgba(164, 128, 82, .55);
       border-radius: 2px;
@@ -2872,7 +2894,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 66%;
+      height: var(--flap-h);
       z-index: 3;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FAF2E4'/%3E%3Cstop offset='1' stop-color='%23EADBC5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 H400 L218 122 Q200 137 182 122 Z' fill='url(%23g)'/%3E%3Cpath d='M0 0 L182 122 Q200 137 218 122 L400 0' fill='none' stroke='%23B0946A' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
       transform-origin: top center;
@@ -2882,13 +2904,13 @@
 
     .reveal__seal {
       position: absolute;
-      top: 50%;
-      left: 50%;
+      top: var(--seal-y);
+      left: var(--seal-x);
       z-index: 4;
       display: grid;
       place-items: center;
-      width: 60px;
-      height: 60px;
+      width: var(--seal-size);
+      height: var(--seal-size);
       border-radius: 48% 52% 50% 50% / 51% 49% 52% 48%;
       transform: translate(-50%, -50%);
       background:
@@ -2901,14 +2923,14 @@
         inset 0 0 0 4px rgba(255, 248, 243, .07),
         inset 0 0 0 5px rgba(210, 174, 108, .25);
       color: #E4C48B;
-      font-size: .95rem;
+      font-size: calc(var(--seal-size) * .016);
       transition: transform .6s var(--ease), opacity .5s .05s var(--ease);
     }
 
     .reveal__seal::before {
       content: "";
       position: absolute;
-      inset: 7px;
+      inset: calc(var(--seal-size) * .117);
       border-radius: 50%;
       border: 1px solid rgba(228, 196, 139, .34);
       box-shadow:
@@ -2998,12 +3020,12 @@
     .reveal.is-open .reveal__letter {
       z-index: 3;
       opacity: 1;
-      transform: translateY(-40%) rotate(-1.5deg);
+      transform: translate(var(--letter-dx), var(--letter-dy)) translateY(-40%) rotate(var(--letter-rot));
     }
 
     .reveal.is-open .reveal__flap {
       z-index: 2;
-      transform: scaleY(-.8);
+      transform: scaleY(var(--flap-open-scale));
       filter: brightness(.92) drop-shadow(0 -5px 8px rgba(15, 3, 6, .24));
     }
 
@@ -3626,6 +3648,7 @@
       }
     }
   </style>
+  {{EDITOR_HEAD}}
 </head>
 
 <body>
@@ -3813,6 +3836,7 @@
     (() => {
       const reveal = document.getElementById("reveal");
       if (!reveal) return;
+      if (window.__vEditMode) return;
       const root = document.documentElement;
       if (!window.__vEnvelope) {
         reveal.remove();
@@ -3936,6 +3960,7 @@
       });
     }
   </script>
+  {{EDITOR_SCRIPTS}}
 </body>
 
 </html>

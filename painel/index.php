@@ -27,12 +27,17 @@ if (isset($_GET['sair'])) {
     exit;
 }
 
+$next = (string) ($_POST['next'] ?? $_GET['next'] ?? '');
+if ($next === '' || preg_match('#^/(?!/)[A-Za-z0-9/_?=&%.\-]*$#', $next) !== 1) {
+    $next = '';
+}
+
 $erro = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['senha'])) {
     if (password_verify((string) $_POST['senha'], PAINEL_HASH)) {
         session_regenerate_id(true);
         $_SESSION['painel_ok'] = true;
-        header('Location: /painel/');
+        header('Location: ' . ($next !== '' ? $next : '/painel/'));
         exit;
     }
     $erro = 'Senha incorreta.';
@@ -574,6 +579,7 @@ $nomeMes = static function (string $ym) use ($meses): string {
           <form method="post" action="/painel/" autocomplete="off">
             <label for="senha">Senha</label>
             <input id="senha" name="senha" type="password" required autofocus>
+            <input type="hidden" name="next" value="<?= h($next) ?>">
             <button class="btn" type="submit">Entrar</button>
             <?php if ($erro !== ''): ?>
               <p class="erro"><?= h($erro) ?></p>
@@ -602,6 +608,7 @@ $nomeMes = static function (string $ym) use ($meses): string {
             </form>
           <?php endif; ?>
           <a class="tool" href="/painel/voucher.php">Editar voucher-presente</a>
+          <a class="tool" href="/v/?edit=1" target="_blank" rel="noopener">Editar envelope</a>
           <a class="tool" href="/painel/?sair=1">Sair</a>
         </div>
       </header>

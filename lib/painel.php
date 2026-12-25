@@ -16,7 +16,7 @@ function painel_session_start(): void
     session_name('qn_painel');
     session_set_cookie_params([
         'lifetime' => 0,
-        'path'     => '/painel/',
+        'path'     => '/',
         'secure'   => $https,
         'httponly' => true,
         'samesite' => 'Lax',

@@ -54,7 +54,25 @@ Tudo que muda de campanha fica neste arquivo; o PHP e o Node leem o mesmo arquiv
 
 > Os valores acima são um exemplo inicial. Ajuste antes de publicar.
 
-### Edição pelo painel (recomendado)
+### Editor visual do envelope
+
+Com a sessão do painel aberta, acesse: `https://dracarolinamartins.com.br/v/?edit=1`
+(também disponível pelo botão **Editar envelope** no `/painel/`). Fora do painel,
+também é possível liberar com `&key=CHAVE` quando `V_PREVIEW_KEY` estiver definida.
+
+O editor aparece por cima da tela de abertura e permite:
+
+- alternar entre **Fechado** e **Aberto**
+- arrastar envelope, selo, aba ou carta direto na prévia
+- ajustar envelope, aba, selo, carta, bolso e marca por sliders
+- clicar em **Copiar CSS** para copiar o bloco `.reveal { ... }` com as variáveis
+
+O editor **não grava no servidor**: ele gera o CSS com as variáveis. Para aplicar,
+cole o bloco copiado no lugar das variáveis `.reveal` no `<style>` de `v/index.html`.
+Os arquivos `v/editor.css` e `v/editor.js` só são carregados quando o editor está
+autorizado.
+
+## Edição pelo painel (recomendado)
 
 Entre em `https://dracarolinamartins.com.br/painel/` com a senha do painel e abra
 **Editar voucher-presente** (ou acesse `/painel/voucher.php`). O formulário altera valor, aplicação,
@@ -112,6 +130,7 @@ O `.htaccess` da raiz bloqueia acesso direto a `v/index.html`, `v/locked.html` e
 | Arquivo | Função |
 | --- | --- |
 | `v/index.html` | Template da página do voucher (valores substituídos pelo gate) |
+| `v/editor.css`, `v/editor.js` | Editor visual do envelope (carregado só com `/v/?edit=1` autorizado) |
 | `v/index.php` | Gate em PHP (produção) |
 | `v/locked.html` | Tela “Ativação do voucher encerrada” |
 | `v/config.json` | Valor, aplicação, validade, WhatsApp e fim da janela (padrão do repositório) |

@@ -104,7 +104,7 @@ function voucherActivationEnd(config) {
   return end;
 }
 
-function renderVoucherHtml(html, config) {
+function renderVoucherHtml(html, config, editMode = false) {
   const digits = String(config.whatsapp || '').replace(/\D/g, '');
   const whatsapp = digits || V_DEFAULT_CONFIG.whatsapp;
   const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(config.mensagemWhatsapp)}`;
@@ -129,6 +129,9 @@ function renderVoucherHtml(html, config) {
     EVENTO_FIM: esc(config.eventoFim),
     WA_URL: esc(waUrl),
     CONFIG_JSON: json,
+    EDITOR_BOOT: editMode ? '<script>window.__vEditMode = true;</script>' : '',
+    EDITOR_HEAD: editMode ? '<link rel="stylesheet" href="editor.css?v=1">' : '',
+    EDITOR_SCRIPTS: editMode ? '<script src="editor.js?v=1"></script>' : '',
   };
   return html.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) =>
     Object.prototype.hasOwnProperty.call(values, key) ? values[key] : match
@@ -428,6 +431,10 @@ function decideAccess(req, url, options = {}) {
   const now = Date.now();
   const inWindow = now <= activationEnd.getTime();
 
+  if (options.editAuthorized) {
+    return { allowed: true, hasCookie, inWindow, preview: null, edit: true, source: 'edit', now };
+  }
+
   let preview = null;
   const requested = url.searchParams.get('preview_state');
   if (requested === 'locked' || requested === 'active') {
@@ -459,6 +466,7 @@ async function serveGift(req, res, url, options = {}) {
     cookieName: options.cookieName || COOKIE_NAME,
     activationEnd,
     previewKey: options.previewKey,
+    editAuthorized: Boolean(options.editAuthorized),
   };
   const decision = decideAccess(req, url, gateOptions);
   const nowIso = new Date(decision.now).toISOString();
@@ -491,7 +499,7 @@ async function serveGift(req, res, url, options = {}) {
 
   if (!decision.allowed) headers[`${headerPrefix}-Locked`] = '1';
 
-  if (decision.allowed && !decision.hasCookie && !decision.preview) {
+  if (decision.allowed && !decision.hasCookie && !decision.preview && !decision.edit) {
     const cookie = [
       `${gateOptions.cookieName}=1`,
       `Max-Age=${COOKIE_MAX_AGE}`,
@@ -1144,6 +1152,23 @@ async function handle(req, res) {
   // Voucher: janela de ativação (config em v/config.json)
   if (rel === 'v' || rel === 'v/index.html' || rel === 'v/locked.html') {
     if (rel === 'v/locked.html') return notFound(res, req.method, true);
+    const editRequested = url.searchParams.get('edit') === '1';
+    let editAuthorized = false;
+    if (editRequested) {
+      const editKey = url.searchParams.get('key') || '';
+      if (V_PREVIEW_KEY && editKey && safeEqual(editKey, V_PREVIEW_KEY)) {
+        editAuthorized = true;
+      }
+      if (!editAuthorized) {
+        return sendText(
+          res,
+          403,
+          '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor do envelope</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#4C0D16;color:#FFF8F3;font-family:system-ui,sans-serif;text-align:center;padding:24px"><main><h1 style="font-weight:500">Editor do envelope</h1><p>Use a chave do painel/preview para abrir o editor.</p></main></body></html>',
+          req.method,
+          { 'X-Robots-Tag': 'noindex, nofollow' }
+        );
+      }
+    }
     const voucherConfig = readVoucherConfig();
     return serveGift(req, res, url, {
       dir: 'v',
@@ -1152,7 +1177,8 @@ async function handle(req, res) {
       activationEnd: voucherActivationEnd(voucherConfig),
       previewKey: V_PREVIEW_KEY,
       headerPrefix: 'X-V',
-      render: (html) => renderVoucherHtml(html, voucherConfig),
+      editAuthorized,
+      render: (html) => renderVoucherHtml(html, voucherConfig, editAuthorized),
     });
   }
 

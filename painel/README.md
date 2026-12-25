@@ -8,8 +8,10 @@ Painel protegido por senha com duas telas:
   bloqueado pelo `.htaccess`), com prioridade sobre `v/config.json`.
 
 - **Login:** senha única, verificada contra o hash em `lib/painel.php` (`PAINEL_HASH`).
-  A sessão é de servidor, com cookie `HttpOnly` restrito a `/painel/` — o mesmo login vale
-  para a medição e para o editor do voucher.
+  A sessão é de servidor, com cookie `HttpOnly` restrito ao domínio (`/`) — o mesmo login vale
+  para a medição, para o editor do voucher e para o editor visual do envelope (`/v/?edit=1`).
+- **Editar envelope:** botão no cabeçalho do painel abre `/v/?edit=1` com o editor visual;
+  o resultado é um bloco de CSS para copiar e aplicar no template.
 - **Sem senha não há dado:** as páginas entregam só o formulário; o log não é lido nem citado.
 - **`noindex,nofollow`** por meta tag e por `X-Robots-Tag`, com `Cache-Control: no-store`.
 
