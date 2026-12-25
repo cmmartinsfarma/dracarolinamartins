@@ -17,19 +17,19 @@
     flapH: 66,
     flapScale: 0.8,
     flapTipX: 50,
-    flapTipY: 98,
+    flapTipY: 100,
     flapCurve: 4.5,
     sealSize: 60,
     sealX: 50,
     sealY: 50,
     letterW: 84,
-    letterH: 84,
+    letterH: 92,
     letterBottom: 8,
     letterDx: 0,
     letterDy: 0,
     letterRot: -1.5,
     pocketSide: 0,
-    pocketDip: 65.8,
+    pocketDip: 64,
     markBottom: 8
   };
 
