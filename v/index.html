@@ -2720,7 +2720,7 @@
       border: 1px solid rgba(128, 97, 62, .38);
       border-radius: 3px;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E") repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") repeat,
         linear-gradient(158deg, #FCF7EC 0%, #F3E9D9 55%, #E9DBC7 100%);
       box-shadow:
         0 34px 70px -26px rgba(10, 0, 2, .8),
@@ -2759,8 +2759,41 @@
       z-index: 2;
       border-radius: 3px;
       pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F5EBDB'/%3E%3Cstop offset='1' stop-color='%23E4D3BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 110 L200 158 L400 110 L400 240 L0 240 Z' fill='url(%23g)'/%3E%3Cpath d='M0 110 L200 158 L400 110' fill='none' stroke='%23B0946A' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F6ECDD'/%3E%3Cstop offset='1' stop-color='%23E4D3BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 110 L200 158 L400 110 L400 240 L0 240 Z' fill='url(%23g)'/%3E%3Cpath d='M0 110 L200 158 L400 110 L400 122 L200 171 L0 122 Z' fill='%235C3F22' opacity='.10'/%3E%3Cpath d='M0 110 L200 158 L400 110' fill='none' stroke='%23B0946A' stroke-opacity='.62' stroke-width='1.6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
       filter: drop-shadow(0 -3px 4px rgba(74, 47, 25, .24));
+    }
+
+    .reveal__envelope-mark {
+      position: absolute;
+      left: 50%;
+      bottom: 8%;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateX(-50%);
+      font-family: var(--sans);
+      font-size: .5rem;
+      font-weight: 600;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: #7E5B2C;
+      opacity: .7;
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+    }
+
+    .reveal__envelope-mark::before,
+    .reveal__envelope-mark::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(176, 138, 79, .6));
+    }
+
+    .reveal__envelope-mark::after {
+      transform: scaleX(-1);
     }
 
     .reveal.is-open .reveal__envelope::after {
@@ -2870,6 +2903,17 @@
       color: #E4C48B;
       font-size: .95rem;
       transition: transform .6s var(--ease), opacity .5s .05s var(--ease);
+    }
+
+    .reveal__seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(228, 196, 139, .34);
+      box-shadow:
+        inset 0 1px 2px rgba(20, 3, 6, .4),
+        0 1px 0 rgba(255, 248, 243, .12);
     }
 
     .reveal__hint {
@@ -3600,6 +3644,7 @@
         </span>
         <span class="reveal__flap" aria-hidden="true"></span>
         <span class="reveal__seal" aria-hidden="true">✦</span>
+        <span class="reveal__envelope-mark" aria-hidden="true">Voucher-presente</span>
         <span class="reveal__sparks" aria-hidden="true"></span>
       </button>
       <p class="reveal__hint">Toque para abrir <span aria-hidden="true">→</span></p>
